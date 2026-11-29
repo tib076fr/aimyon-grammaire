@@ -38,7 +38,40 @@ function chansonsDe(point) {
   return [...new Set(point.exemples.filter((e) => e.chanson).map((e) => e.chanson))];
 }
 
-// Même logique que la recherche des fiches : titre (kana, romaji), puis résumé
+// ---------- Recherche dans les paroles citées ----------
+// Chaque extrait de chanson, tel qu'affiché (kanji) et lu en kana (furigana),
+// pour retrouver une fiche à partir d'un mot de la chanson : 泣いている, ないている…
+const JAPONAIS_RECHERCHE = /[\u3040-\u30ff\u4e00-\u9fff\u3005]/;
+const LIGNES = new Map();
+function lignesDe(point) {
+  if (!LIGNES.has(point.titre)) {
+    LIGNES.set(point.titre, point.exemples.filter((e) => e.chanson).map((e) => {
+      const brut = e.japonais.replace(/[{}]/g, "");
+      return {
+        affiche: brut.replace(/([一-龯々0-9]+)\[([^\]]+)\]/g, "$1"),
+        kana: brut.replace(/([一-龯々0-9]+)\[([^\]]+)\]/g, "$2"),
+      };
+    }));
+  }
+  return LIGNES.get(point.titre);
+}
+// La ligne de chanson qui contient le texte cherché (ou null)
+function ligneTrouvee(point) {
+  const cherche = etat.texte.replace(/[\s　]/g, "");
+  if (!cherche || !JAPONAIS_RECHERCHE.test(cherche)) return null;
+  return lignesDe(point).find((l) => l.affiche.includes(cherche) || l.kana.includes(cherche)) || null;
+}
+// L'extrait trouvé, avec le texte cherché mis en évidence quand il y figure tel quel
+function htmlLigne(ligne) {
+  const cherche = etat.texte.replace(/[\s　]/g, "");
+  const i = ligne.affiche.indexOf(cherche);
+  const html = i < 0 ? echapper(ligne.affiche)
+    : echapper(ligne.affiche.slice(0, i)) + `<mark>${echapper(cherche)}</mark>` + echapper(ligne.affiche.slice(i + cherche.length));
+  return `<span class="carte-parole" lang="ja">« ${html} »</span>`;
+}
+
+// Même logique que la recherche des fiches : titre (kana, romaji), puis résumé,
+// puis les paroles citées
 function noterRecherche(point) {
   if (!etat.texte) return 1;
   const cherche = sansAccents(etat.texte);
@@ -51,7 +84,8 @@ function noterRecherche(point) {
   }
   if (sansAccents(point.titre.toLowerCase()).includes(cherche)) return 2;
   const texte = sansAccents([point.resume, CATEGORIE_DE[point.titre] || "", ...chansonsDe(point)].join(" ").toLowerCase());
-  return texte.includes(cherche) ? 1 : 0;
+  if (texte.includes(cherche)) return 1;
+  return ligneTrouvee(point) ? 1 : 0;
 }
 
 function correspond(point) {
@@ -81,6 +115,7 @@ function creerCarte(point) {
       <span class="carte-niveau">${point.niveau}</span>
       <span class="carte-titre" lang="ja">${echapper(point.titre)}</span>
       <span class="carte-resume">${echapper(point.resume)}</span>
+      ${etat.texte && ligneTrouvee(point) ? htmlLigne(ligneTrouvee(point)) : ""}
       <span class="carte-pied">${pied}</span>
     </a>`;
 }

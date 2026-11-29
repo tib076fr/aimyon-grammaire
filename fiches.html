@@ -5,13 +5,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf6ef">
   <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
   <link rel="apple-touch-icon" href="icone.png">
   <link rel="icon" href="icone.png">
   <title>Fiche — Aimyon 文法</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -27,11 +27,15 @@
 
   <header class="tete-fiche">
     <p class="fil-ariane"><a href="index.html">← Sommaire</a><span id="theme-fiche" class="theme-fiche"></span></p>
-    <label class="interrupteur interrupteur-compact">
-      <input type="checkbox" class="case-furigana" checked>
-      <span class="interrupteur-piste" aria-hidden="true"></span>
-      Furigana
-    </label>
+    <div class="outils-fiche">
+      <button type="button" class="bouton-partager lien-hasard" title="Partager ou copier le lien de cette fiche"><span aria-hidden="true">🔗</span> Partager</button>
+      <label class="interrupteur interrupteur-compact">
+        <input type="checkbox" class="case-furigana" checked>
+        <span class="interrupteur-piste" aria-hidden="true"></span>
+        Furigana
+      </label>
+      <span id="statut-partage" class="statut-partage" role="status"></span>
+    </div>
   </header>
 
   <main id="contenu" tabindex="-1">

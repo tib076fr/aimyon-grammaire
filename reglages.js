@@ -10,6 +10,8 @@ const REGLAGES = {
 };
 const CLE_LANGUE = "aimyon-grammaire:langue";
 const CLE_TITRES_REGLAGE = "aimyon-grammaire:titres"; // "international" ou "original"
+// Apparence, lue par theme.js : nom du groupe de boutons radio -> valeur par défaut
+const APPARENCE = { mode: "auto", ambiance: "souci", taille: "normal", police: "gothique" };
 
 function lireReglage(cle) {
   try { return localStorage.getItem(cle); } catch (e) { return null; }
@@ -37,6 +39,10 @@ function afficherReglages() {
     document.getElementById(id).checked = lireReglage(cle) !== "1";
   }
   document.getElementById("reglage-titres").checked = lireReglage(CLE_TITRES_REGLAGE) === "international";
+  for (const [nom, defaut] of Object.entries(APPARENCE)) {
+    const valeur = lireReglage("aimyon-grammaire:" + nom) || defaut;
+    for (const radio of document.querySelectorAll(`input[name="${nom}"]`)) radio.checked = radio.value === valeur;
+  }
   const langue = lireReglage(CLE_LANGUE) === "en" ? "en" : "fr";
   for (const radio of document.querySelectorAll('input[name="langue"]')) radio.checked = radio.value === langue;
   document.getElementById(REGLAGES.surlignage.id).disabled = !document.getElementById(REGLAGES.loupe.id).checked;
@@ -53,6 +59,15 @@ for (const { cle, id } of Object.values(REGLAGES)) {
 document.getElementById("reglage-titres").addEventListener("change", (e) => {
   annoncer(ecrireReglage(CLE_TITRES_REGLAGE, e.target.checked ? "international" : "original"));
 });
+for (const [nom, defaut] of Object.entries(APPARENCE)) {
+  for (const radio of document.querySelectorAll(`input[name="${nom}"]`)) {
+    radio.addEventListener("change", () => {
+      // La valeur par défaut n'est pas stockée : « rien » = défaut
+      annoncer(ecrireReglage("aimyon-grammaire:" + nom, radio.value === defaut ? null : radio.value));
+      window.appliquerApparence();
+    });
+  }
+}
 for (const radio of document.querySelectorAll('input[name="langue"]')) {
   radio.addEventListener("change", () => annoncer(ecrireReglage(CLE_LANGUE, radio.value)));
 }
@@ -61,6 +76,8 @@ document.getElementById("reglages-defaut").addEventListener("click", () => {
   for (const { cle } of Object.values(REGLAGES)) ok = ecrireReglage(cle, null) && ok;
   ok = ecrireReglage(CLE_LANGUE, null) && ok;
   ok = ecrireReglage(CLE_TITRES_REGLAGE, null) && ok;
+  for (const nom of Object.keys(APPARENCE)) ok = ecrireReglage("aimyon-grammaire:" + nom, null) && ok;
+  window.appliquerApparence();
   appliquerFurigana(false);
   afficherReglages();
   annoncer(ok);

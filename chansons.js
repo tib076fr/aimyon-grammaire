@@ -68,6 +68,13 @@ function correspond(titre, album) {
   if (!filtres.texte) return true;
   const cherche = sansAccentsMin(filtres.texte);
   if (sansAccentsMin(titre).includes(cherche)) return true;
+  // un mot des paroles citées dans les fiches (« 泣いている », ou en kana)
+  const sansEspaces = filtres.texte.replace(/[\s　]/g, "");
+  if (/[\u3040-\u30ff\u4e00-\u9fff\u3005]/.test(sansEspaces) && (PAR_CHANSON[titre] || []).some(({ ex }) => {
+    const brut = ex.japonais.replace(/[{}]/g, "");
+    return brut.replace(/([一-龯々0-9]+)\[([^\]]+)\]/g, "$1").includes(sansEspaces)
+      || brut.replace(/([一-龯々0-9]+)\[([^\]]+)\]/g, "$2").includes(sansEspaces);
+  })) return true;
   // le titre international officiel aussi (« marigold »)
   const international = typeof TITRES_INTERNATIONAUX !== "undefined" && TITRES_INTERNATIONAUX[titre];
   if (international && sansAccentsMin(international).includes(cherche)) return true;

@@ -5,13 +5,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf6ef">
   <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
   <link rel="apple-touch-icon" href="icone.png">
   <link rel="icon" href="icone.png">
   <title>Réglages — Aimyon 文法</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -32,6 +32,33 @@
 
   <main id="contenu" tabindex="-1">
     <section class="reglages">
+      <h2>Apparence</h2>
+      <fieldset class="reglage-choix choix-segmente">
+        <legend>Mode</legend>
+        <label><input type="radio" name="mode" value="auto"> Automatique</label>
+        <label><input type="radio" name="mode" value="clair"> Clair</label>
+        <label><input type="radio" name="mode" value="sombre"> Sombre</label>
+        <p class="reglage-aide">« Automatique » suit le réglage de ton téléphone ou de ton ordinateur.</p>
+      </fieldset>
+      <fieldset class="reglage-choix choix-segmente">
+        <legend>Couleurs</legend>
+        <label><input type="radio" name="ambiance" value="souci"> <span class="pastille-ambiance ambiance-souci" aria-hidden="true"></span> Souci</label>
+        <label><input type="radio" name="ambiance" value="sakura"> <span class="pastille-ambiance ambiance-sakura" aria-hidden="true"></span> Sakura</label>
+        <label><input type="radio" name="ambiance" value="encre"> <span class="pastille-ambiance ambiance-encre" aria-hidden="true"></span> Encre</label>
+        <p class="reglage-aide">Souci : l'orange de マリーゴールド. Sakura : le rose de 桜が降る夜は. Encre : noir et blanc, le plus sobre.</p>
+      </fieldset>
+      <fieldset class="reglage-choix choix-segmente">
+        <legend>Taille du texte</legend>
+        <label><input type="radio" name="taille" value="normal"> Normale</label>
+        <label><input type="radio" name="taille" value="grand"> <span class="texte-grand">Grande</span></label>
+      </fieldset>
+      <fieldset class="reglage-choix choix-segmente">
+        <legend>Police japonaise</legend>
+        <label><input type="radio" name="police" value="gothique"> Gothique <span class="exemple-police police-gothique" lang="ja">文法</span></label>
+        <label><input type="radio" name="police" value="mincho"> Mincho <span class="exemple-police police-mincho" lang="ja">文法</span></label>
+        <p class="reglage-aide">Le mincho est la police des livres et des sous-titres ; s'habituer aux deux aide à reconnaître les kanji partout. Il utilise les polices installées sur l'appareil.</p>
+      </fieldset>
+
       <h2>Fiches</h2>
       <label class="interrupteur">
         <input type="checkbox" id="reglage-furigana">
@@ -60,7 +87,7 @@
         Surligner en jaune le mot trouvé
       </label>
 
-      <fieldset class="reglage-choix">
+      <fieldset class="reglage-choix choix-segmente">
         <legend>Langue des explications de la loupe</legend>
         <label><input type="radio" name="langue" value="fr"> Français si possible, sinon anglais</label>
         <label><input type="radio" name="langue" value="en"> Anglais</label>

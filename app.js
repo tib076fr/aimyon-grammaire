@@ -212,5 +212,28 @@ function afficherFiche(titre) {
   return true;
 }
 
+// Partager : la feuille de partage du téléphone si elle existe,
+// sinon le lien est copié dans le presse-papiers.
+const statutPartage = document.getElementById("statut-partage");
+let minuteriePartage = null;
+function annoncerPartage(texte) {
+  statutPartage.textContent = texte;
+  clearTimeout(minuteriePartage);
+  minuteriePartage = setTimeout(() => { statutPartage.textContent = ""; }, 4000);
+}
+document.querySelector(".bouton-partager").addEventListener("click", async () => {
+  const adresse = location.href;
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url: adresse }); } catch (e) { /* partage annulé */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(adresse);
+    annoncerPartage("✓ Lien copié");
+  } catch (e) {
+    annoncerPartage("Copie impossible ici : " + adresse);
+  }
+});
+
 // Sans fiche demandée (ou fiche inconnue), on va au Sommaire.
 if (!afficherFiche(new URLSearchParams(location.search).get("p"))) location.replace("index.html");

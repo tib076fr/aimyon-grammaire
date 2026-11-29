@@ -8,10 +8,11 @@
   --accent-doux: #fbe9d5;
   --bord: #e8dfd2;
   --sur-accent: #ffffff;    /* texte posé sur la couleur d'accent */
+  --fleur-ext: #e8892c; --fleur-int: #f4b45f; --fleur-coeur: #a15513;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* thème sombre */
+:root[data-sombre] {
     --fond: #1b1917;
     --carte: #262320;
     --texte: #f0ebe4;
@@ -21,9 +22,10 @@
     --bord: #3a3531;
     --sur-accent: #1b1917;
   }
-}
 
 * { box-sizing: border-box; }
+
+html { font-size: calc(16px * var(--echelle, 1)); }
 
 body {
   margin: 0;
@@ -199,7 +201,7 @@ p.contexte { font-size: 1rem; line-height: 2; color: var(--discret); }
 .exemples blockquote { margin: 0; }
 
 @media (min-width: 1000px) {
-  html { font-size: 17px; }
+  html { font-size: calc(17px * var(--echelle, 1)); }
   header, main, footer { max-width: 1180px; }
   header { padding-top: 56px; }
   h1 { font-size: 2.4rem; }
@@ -215,7 +217,7 @@ p.contexte { font-size: 1rem; line-height: 2; color: var(--discret); }
 }
 
 @media (min-width: 1500px) {
-  html { font-size: 18px; }
+  html { font-size: calc(18px * var(--echelle, 1)); }
   header, main, footer { max-width: 1320px; }
 }
 
@@ -289,8 +291,8 @@ blockquote.modele cite { display: block; }
   --ombre: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 20px rgba(60, 40, 20, 0.07);
   --ombre-forte: 0 2px 4px rgba(60, 40, 20, 0.08), 0 14px 34px rgba(60, 40, 20, 0.14);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* thème sombre */
+:root[data-sombre] {
     --n5: #6fcf94; --n5-doux: #1d3326;
     --n4: #6db6e6; --n4-doux: #182c3a;
     --n3: #f0a04b; --n3-doux: #3d2e1e;
@@ -300,7 +302,6 @@ blockquote.modele cite { display: block; }
     --ombre: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
     --ombre-forte: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 34px rgba(0, 0, 0, 0.4);
   }
-}
 
 .nav {
   position: sticky; top: 0; z-index: 10;
@@ -346,7 +347,7 @@ blockquote.modele cite { display: block; }
 .hero { padding-top: 48px; padding-bottom: 28px; text-align: center; }
 .hero-sur-titre { margin: 0 0 10px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
 .hero-fleur { display: block; margin: 0 auto 12px; }
-.fleur-ext { fill: #e8892c; } .fleur-int { fill: #f4b45f; } .fleur-coeur { fill: #a15513; }
+.fleur-ext { fill: var(--fleur-ext); } .fleur-int { fill: var(--fleur-int); } .fleur-coeur { fill: var(--fleur-coeur); }
 @media (max-width: 600px) { .hero-fleur { width: 64px; height: 64px; margin-bottom: 8px; } }
 .hero-titre { margin: 0; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; }
 .hero-titre span { color: var(--accent); }
@@ -354,8 +355,8 @@ blockquote.modele cite { display: block; }
 .bouton-principal, .bouton-secondaire {
   display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none;
 }
-.bouton-principal { background: var(--accent); color: #fff; box-shadow: var(--ombre); }
-@media (prefers-color-scheme: dark) { .bouton-principal { color: #1b1917; } }
+.bouton-principal { background: var(--accent); color: var(--sur-accent); box-shadow: var(--ombre); }
+/* thème sombre */
 .bouton-secondaire { background: var(--carte); color: var(--texte); border: 1px solid var(--bord); }
 .bouton-principal:hover, .bouton-secondaire:hover { transform: translateY(-1px); }
 
@@ -386,11 +387,13 @@ blockquote.modele cite { display: block; }
 .puce-N1[aria-pressed="true"] { background: var(--n1); border-color: var(--n1); color: #fff; }
 .puce-Hors-JLPT[aria-pressed="true"] { background: var(--hj); border-color: var(--hj); color: #fff; }
 .puce[aria-pressed="true"] .pastille { background: #fff; }
-@media (prefers-color-scheme: dark) {
-  .puce-N5[aria-pressed="true"], .puce-N4[aria-pressed="true"],
-  .puce-N3[aria-pressed="true"], .puce-N2[aria-pressed="true"],
-  .puce-N1[aria-pressed="true"], .puce-Hors-JLPT[aria-pressed="true"] { color: #141210; }
-}
+/* thème sombre */
+:root[data-sombre] .puce-N5[aria-pressed="true"],
+:root[data-sombre] .puce-N4[aria-pressed="true"],
+:root[data-sombre] .puce-N3[aria-pressed="true"],
+:root[data-sombre] .puce-N2[aria-pressed="true"],
+:root[data-sombre] .puce-N1[aria-pressed="true"],
+:root[data-sombre] .puce-Hors-JLPT[aria-pressed="true"] { color: #141210; }
 
 .ligne-bas-filtres { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .interrupteur { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.95rem; min-height: 40px; }
@@ -491,7 +494,8 @@ blockquote.modele cite { display: block; }
 
 /* Le point de grammaire et sa traduction partagent la même couleur */
 :root { --point: #cd3168; }
-@media (prefers-color-scheme: dark) { :root { --point: #ff7aa2; } }
+/* thème sombre */
+:root[data-sombre] { --point: #ff7aa2; }
 mark { color: var(--point); border-bottom: 0; font-weight: 700; }
 .traduction mark { font-weight: 600; }
 
@@ -505,8 +509,8 @@ mark { color: var(--point); border-bottom: 0; font-weight: 700; }
 .construction ul { margin: 6px 0 0; padding-left: 1.2em; }
 .construction li { margin: 2px 0; font-size: 0.95rem; }
 .attention { margin: 0 0 14px; font-size: 0.95rem; }
-.attention .etiquette { background: #fde7d3; color: #a94e08; }
-@media (prefers-color-scheme: dark) { .attention .etiquette { background: #3d2a1a; color: #f0a04b; } }
+.attention .etiquette { background: var(--accent-doux); color: var(--accent); }
+/* thème sombre */
 .voir-aussi { margin: 14px 0 0; font-size: 0.95rem; line-height: 1.9; }
 .voir-aussi a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .voir-aussi a:hover { text-decoration: underline; }
@@ -534,7 +538,9 @@ mark { color: var(--point); border-bottom: 0; font-weight: 700; }
 .verdict { margin: 16px 0 0; }
 .verdict-bon { color: #2b7e4f; }
 .verdict-faux { color: #c2410c; }
-@media (prefers-color-scheme: dark) { .verdict-bon { color: #6fcf94; } .verdict-faux { color: #f08a5d; } }
+/* thème sombre */
+:root[data-sombre] .verdict-bon { color: #6fcf94; }
+:root[data-sombre] .verdict-faux { color: #f08a5d; }
 .verdict a { color: inherit; font-weight: 700; }
 #suivante { border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 12px; }
 @media (max-width: 480px) { .choix { grid-template-columns: minmax(0, 1fr); } }
@@ -661,7 +667,8 @@ button.bouton-secondaire { font: inherit; cursor: pointer; }
 .mot-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .mot-forme { font-size: 1.45rem; color: var(--accent); line-height: 1.2; }
 .mot-lecture { font-size: 1.05rem; color: #2a7e4f; }
-@media (prefers-color-scheme: dark) { .mot-lecture { color: #7fd1a0; } }
+/* thème sombre */
+:root[data-sombre] .mot-lecture { color: #7fd1a0; }
 .mot-courant {
   font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--discret);
   border: 1px solid var(--bord); border-radius: 6px; padding: 0 5px;
@@ -784,3 +791,64 @@ main:focus { outline: none; }
   .hero-actions > * { flex: 1 1 0; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
   .hero-actions { margin-top: 16px; }
 }
+
+/* ============================================================
+   APPARENCE (page Réglages) : mode clair / sombre, ambiance,
+   taille du texte, police japonaise. Les attributs sont posés sur
+   <html> par theme.js avant l'affichage. Chaque ambiance garde un
+   contraste d'au moins 4,5:1 (RGAA 3.2), en clair comme en sombre.
+   ============================================================ */
+:root[data-ambiance="sakura"] {
+  --fond: #fbf6f7; --carte: #ffffff; --texte: #2b2427; --discret: #665a5f;
+  --accent: #a32f5b; --accent-doux: #f8e3eb; --bord: #ecdde2; --sur-accent: #ffffff;
+  --point: #1f6a86; --fleur-ext: #e8a0b8; --fleur-int: #f6cad8; --fleur-coeur: #a32f5b;
+}
+:root[data-ambiance="sakura"][data-sombre] {
+  --fond: #1c1719; --carte: #272023; --texte: #f3eaee; --discret: #ac9ea4;
+  --accent: #f29ab8; --accent-doux: #40242f; --bord: #3c3036; --sur-accent: #1c1719;
+  --point: #7cc7e8; --fleur-ext: #e889a9; --fleur-int: #f6c1d3; --fleur-coeur: #8f2a51;
+}
+:root[data-ambiance="encre"] {
+  --fond: #f7f7f5; --carte: #ffffff; --texte: #1c1c1c; --discret: #595957;
+  --accent: #1c1c1c; --accent-doux: #e9e9e6; --bord: #dededa; --sur-accent: #ffffff;
+  --point: #b3261e; --fleur-ext: #3a3a3a; --fleur-int: #9a9a97; --fleur-coeur: #b3261e;
+}
+:root[data-ambiance="encre"][data-sombre] {
+  --fond: #121212; --carte: #1d1d1d; --texte: #ededed; --discret: #a6a6a6;
+  --accent: #ededed; --accent-doux: #2e2e2e; --bord: #333333; --sur-accent: #121212;
+  --point: #ff8a7a; --fleur-ext: #d6d6d6; --fleur-int: #8a8a8a; --fleur-coeur: #ff8a7a;
+}
+:root[data-sombre] { color-scheme: dark; }
+/* Texte plus grand */
+:root[data-taille="grand"] { --echelle: 1.15; }
+/* Police japonaise : mincho (police des livres) au lieu de la gothique */
+:root[data-police="mincho"] :is(.japonais, .fiche-tete [lang="ja"], .carte-titre, .carte-parole, .mot-forme, .loupe-kanji, .loupe-element, .titre-original, .chanson-titre, .origine-titre) {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "MS PMincho", serif;
+}
+
+/* Réglages : choix présentés comme des boutons côte à côte */
+.choix-segmente { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix-segmente legend { width: 100%; }
+.choix-segmente label {
+  min-height: 44px; padding: 6px 14px; border: 1px solid var(--bord); border-radius: 999px;
+  background: var(--fond); gap: 8px;
+}
+.choix-segmente label:has(input:checked) { border-color: var(--accent); background: var(--accent-doux); font-weight: 600; }
+.choix-segmente .reglage-aide { width: 100%; margin-top: 2px; }
+.pastille-ambiance { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 1px solid var(--discret); }
+.ambiance-souci { background: #e8892c; } .ambiance-sakura { background: #e8a0b8; } .ambiance-encre { background: #1c1c1c; }
+.texte-grand { font-size: 1.15em; }
+.exemple-police { font-size: 1.25rem; }
+.police-gothique { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+:root .police-mincho, :root[data-police] .police-mincho { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "MS PMincho", serif; }
+:root[data-police="mincho"] .police-gothique { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+
+/* Page d'une fiche : Partager + Furigana */
+.outils-fiche { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; }
+.outils-fiche .lien-hasard { padding: 4px 12px; font-size: 0.88rem; }
+.statut-partage { width: 100%; text-align: right; font-size: 0.85rem; color: var(--discret); overflow-wrap: anywhere; }
+.statut-partage:empty { display: none; }
+
+/* Sommaire : extrait de chanson trouvé par la recherche */
+.carte-parole { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--texte); }
+.carte-parole mark { background: var(--accent-doux); color: inherit; font-weight: 700; border-radius: 3px; padding: 0 2px; }
