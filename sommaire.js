@@ -197,14 +197,4 @@ boutonReinitialiser.addEventListener("click", () => {
   afficherSommaire();
 });
 
-// Chiffres clés sous le titre
-const nbIllustres = POINTS.filter((p) => chansonsDe(p).length).length;
-const nbChansons = new Set(POINTS.flatMap(chansonsDe)).size;
-document.getElementById("chiffres").innerHTML = [
-  [POINTS.length, "points"],
-  [nbIllustres, "illustrés par Aimyon"],
-  [nbChansons, "chansons"],
-  [Object.keys(CATEGORIES).length, "thèmes"],
-].map(([n, l]) => `<li><strong>${n}</strong> ${l}</li>`).join("");
-
 afficherSommaire();
