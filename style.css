@@ -345,6 +345,8 @@ blockquote.modele cite { display: block; }
 
 .hero { padding-top: 48px; padding-bottom: 28px; text-align: center; }
 .hero-sur-titre { margin: 0 0 10px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+.hero-titre { margin: 0; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+.hero-titre span { color: var(--accent); }
 .hero-actions { margin: 26px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .bouton-principal, .bouton-secondaire {
   display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none;
