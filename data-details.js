@@ -2463,7 +2463,7 @@ const DETAILS = {
   "construction": [
    "わざわざ + Proposition"
   ],
-  "attention": "わざと veut seulement dire « exprès » (souvent pour mal faire) ; わざわざ, « en se donnant la peine »."
+  "attention": "わざと veut seulement dire « exprès » ; わざわざ, « en se donnant la peine »."
  },
  "いきなり": {
   "construction": [
@@ -3121,7 +3121,7 @@ const DETAILS = {
    "Adjectif en な + ってば。",
    "Nom + ってば。"
   ],
-  "attention": "Directement après un nom de personne : « ah, celui-là ! », avec une agacement souvent affectueux."
+  "attention": "Directement après un nom de personne : « ah, celui-là ! », avec un agacement souvent affectueux."
  },
  "〜と同時に": {
   "construction": [

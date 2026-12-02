@@ -70,7 +70,7 @@ point("N3", "〜っけ", "Chercher à se rappeler : « c'était quoi, déjà ? �
   aimyon("どうやって　{眠[ねむ]るんだっけ}かな",
     "Comment on fait pour dormir, {déjà} ?", "泣き出しそうだよ", 2016,
     "眠るんだ + っけ (+ かな) : on cherche à se souvenir. Texte et musique de Yōjirō Noda ; RADWIMPS feat. あいみょん, album « 人間開花 » (2016)."));
-point("N3", "〜って (thème)", "Forme orale de は (ou de というのは) : marque familièrement le thème de la phrase.",
+point("N3", "〜って (thème)", "Forme orale de は : marque familièrement le thème de la phrase.",
   modele("東京[とうきょう]{って}、人[ひと]が多[おお]いですね。", "{Tokyo,} il y a du monde, hein."),
   aimyon("結局[けっきょく]この世[よ]の表現[ひょうげん]{って}のは",
     "Au fond, {l'expression,} en ce monde,", "いつまでも", null,
@@ -296,7 +296,7 @@ point("N3", "〜てごらん", "« Essaie donc de… », « regarde donc… » :
   modele("もう一度[いちど]{やってごらん}。", "{Essaie} encore une fois, {pour voir}."));
 point("N3", "Particule + の", "からの, への, での, との, までの : la particule garde son sens et の rattache le tout au nom qui suit.",
   modele("母[はは]{からの}手紙[てがみ]を読[よ]んだ。", "J'ai lu la lettre {de} ma mère."));
-point("N3", "〜である", "Copule de l'écrit : équivalent formel de だ, d'un ton affirmé.",
+point("N3", "〜である", "Équivalent écrit et formel de だ, d'un ton affirmé.",
   modele("吾輩[わがはい]は猫[ねこ]{である}。", "Je {suis} un chat."),
   aimyon("あなたの最後[さいご]の記憶[きおく]は 私[わたし]{である}はずよね",
     "ton dernier souvenir, ce {serait} forcément moi, n'est-ce pas ?", "貴方解剖純愛歌 ～死ね～", 2015,

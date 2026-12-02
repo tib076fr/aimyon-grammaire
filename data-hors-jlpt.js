@@ -41,7 +41,7 @@ point("Hors JLPT", "〜むず", "Auxiliaire de la langue classique (aussi んず
   modele("我[われ]、都[みやこ]へ{行[ゆ]かむず}。", "Je {m'en irai} à la capitale."));
 
 // ---- Dialecte du Kansai (la région d'Aimyon, née à Nishinomiya) ----
-point("Hors JLPT", "〜や (Kansai)", "Dans le dialecte du Kansai, la copule だ devient や.",
+point("Hors JLPT", "〜や (Kansai)", "Dans le dialecte du Kansai, だ (« être ») devient や.",
   modele("これ、ほんま{や}。", "C'{est} vrai, ça."));
 point("Hors JLPT", "〜で / 〜わ (Kansai)", "Particules finales d'insistance du Kansai, à la place de よ.",
   modele("めっちゃおいしい{で}。", "C'est super bon, {tu sais}."));
@@ -49,7 +49,7 @@ point("Hors JLPT", "〜やん (Kansai)", "Équivalent de だよね, でしょう
   modele("それ、ええ{やん}。", "C'est bien, ça, {non} ?"),
   aimyon("お互[たが]い様[さま]{やん}それ お互[たが]い様[さま]やん",
     "On est pareils{, non} ? Tous les deux pareils.", "お互い様やん", 2015,
-    "やん, du Kansai, cherche l'accord comme じゃん ou でしょう."));
+    "やん, du Kansai, cherche l'accord comme だよね ou でしょう."));
 point("Hors JLPT", "〜やんか (Kansai)", "Équivalent de じゃないか : « mais enfin… », « tu vois bien que… ».",
   modele("昨日[きのう]言[い]うた{やんか}。", "Je te l'ai dit hier, {enfin} !"));
 point("Hors JLPT", "〜ねん / 〜てん (Kansai)", "Équivalent explicatif de のだ / んだ : ねん au présent, てん au passé (たんだ) ou pour ているんだ.",

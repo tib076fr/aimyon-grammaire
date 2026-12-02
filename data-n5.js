@@ -1,7 +1,7 @@
 // ===================== NIVEAU N5 =====================
 // Le niveau de chaque fiche est celui indiqué par Bunpro.
 
-point("N5", "〜です", "Copule polie : placée après un nom ou un adjectif, elle affirme « A est B ». Ce n'est pas un verbe, même si on la traduit souvent par « être ».",
+point("N5", "〜です", "Placé après un nom ou un adjectif, です affirme poliment « A est B » ; on le traduit souvent par « être ». C'est la forme polie de だ.",
   modele("私[わたし]は学生[がくせい]{です}。", "Je {suis} étudiant."),
   aimyon("人[ひと]になれない人[ひと]{です}",
     "Je {suis} quelqu'un qui ne sait pas devenir quelqu'un.", "インタビュー", null,
@@ -258,7 +258,7 @@ point("N5", "〜すぎる", "« Trop ». Base du verbe ou radical de l'adjectif 
     "揺さぶります → 揺さぶりすぎる (« secouer trop »). La forme en て laisse la phrase en suspens. 強さ : voir la fiche 〜さ."));
 
 // ---- Points ajoutés depuis Bunpro (phrases modèles seulement) ----
-point("N5", "〜だ", "Copule neutre : « A est B » en style familier. S'emploie après un nom ou un adjectif en な, jamais après un adjectif en い.",
+point("N5", "〜だ", "Forme familière de です : « A est B ». S'emploie après un nom ou un adjectif en な, jamais après un adjectif en い.",
   modele("これは本[ほん]{だ}。", "C'{est} un livre."));
 point("N5", "いい / よい", "Adjectif en い « bon, bien », irrégulier : ses autres formes partent de よ (よくない, よかった).",
   modele("今日[きょう]は天気[てんき]が{いい}です。", "Aujourd'hui, il fait {beau}."));

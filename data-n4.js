@@ -444,7 +444,7 @@ point("N4", "〜てくれない？ / 〜てもらえない？", "Demande famili�
   modele("ちょっと{手伝[てつだ]ってくれない}？", "{Tu ne voudrais pas m'aider} un peu ?"),
   aimyon("誰[だれ]か{拾[ひろ]ってくれん}かな",
     "Quelqu'un {ne viendrait pas me ramasser}, je me demande ?", "サラバ", 2020,
-    "拾って + くれん : くれない avec la négation ん, familière (et courante dans l'Ouest du Japon), puis かな. Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."));
+    "拾って + くれん : くれない avec la négation familière ん, puis かな. Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."));
 point("N4", "〜のだろうか", "« Je me demande si… » : question que l'on se pose à soi-même.",
   modele("彼[かれ]は本当[ほんとう]に来[く]る{のだろうか}。", "Viendra-t-il vraiment, {je me le demande}."),
   aimyon("どこまでも楽[らく]になれる{のだろうか}",
