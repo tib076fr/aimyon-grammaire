@@ -56,7 +56,8 @@ point("N1", "〜まみれ", "Nom + まみれ : « couvert de… », « maculé d
   modele("子供[こども]たちは{泥[どろ]まみれ}になって遊[あそ]んだ。", "Les enfants ont joué jusqu'à être {couverts de boue}."),
   aimyon("{泥[どろ]まみれ}の過去[かこ]が",
     "Un passé {couvert de boue}", "さよならの今日に", 2020,
-    "泥 + まみれ : « tout couvert de boue »."));
+    "泥 + まみれ : « tout couvert de boue »."),
+  autre("{埃[ほこり]まみれ}ドーナツ盤[ばん]には", "sur le 45-tours {couvert de poussière},", "君はロックを聴かない", 2017));
 point("N1", "〜ようが / 〜ようと (〜まいが)", "Volitif + が ou と : « quoi que… », « que… ou non » (formel).",
   modele("誰[だれ]が何[なん]と{言[い]おうが}、私[わたし]は行[い]く。", "{Quoi qu'on en dise}, j'irai."),
   aimyon("相手[あいて]が{誰[だれ]だろうと}構[かま]わない",

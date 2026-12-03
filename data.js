@@ -28,6 +28,12 @@ function aimyon(japonais, traduction, chanson, annee, note) {
   return { japonais, traduction, chanson, annee, note };
 }
 
+// Extrait secondaire d'une autre chanson : une ligne et sa traduction,
+// affichées repliées sous l'extrait principal (« ＋ 2 autres chansons »).
+function autre(japonais, traduction, chanson, annee) {
+  return { japonais, traduction, chanson, annee, court: true };
+}
+
 function point(niveau, titre, resume, ...exemples) {
   POINTS.push({ niveau, titre, resume, exemples });
 }

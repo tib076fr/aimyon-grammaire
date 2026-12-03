@@ -34,7 +34,7 @@ function sansFurigana(texte) {
 }
 
 // Fabrique le HTML d'un exemple (extrait d'Aimyon ou phrase modèle)
-function creerExemple(ex) {
+function creerExemple(ex, autres = []) {
   let source;
   if (ex.chanson) {
     const estAlbum = ex.chanson.includes("(album)");
@@ -96,7 +96,33 @@ function creerExemple(ex) {
       <p class="traduction">${ligneFr(contexte.avant)}<span>${traduction(ex.traduction)}</span>${ligneFr(contexte.apres)}</p>
       ${source}
       ${note}
+      ${creerAutres(autres)}
     </blockquote>`;
+}
+
+// Extraits d'autres chansons (data : autre(...)) : repliés sous l'extrait
+// principal, une ligne et sa traduction chacun. Réglage « toujours déplier ».
+const CLE_AUTRES_OUVERTS = "aimyon-grammaire:autres-ouverts";
+function autresOuverts() {
+  try { return localStorage.getItem(CLE_AUTRES_OUVERTS) === "1"; } catch (e) { return false; }
+}
+function creerAutres(autres) {
+  if (!autres.length) return "";
+  const titres = autres.map((ex) => htmlTitre(ex.chanson)).join(" · ");
+  const lignes = autres.map((ex) => {
+    const ecouter = "https://www.youtube.com/results?search_query=" + encodeURIComponent("あいみょん " + ex.chanson);
+    return `
+      <div class="autre-extrait">
+        <p class="japonais" lang="ja">${furigana(ex.japonais)}</p>
+        <p class="traduction">${traduction(ex.traduction)}</p>
+        <p class="autre-source"><span lang="ja">♪ ${htmlTitre(ex.chanson)}</span>${ex.annee ? ` (${ex.annee})` : ""} · <a href="${echapper(urlSure(ecouter))}" target="_blank" rel="noopener">Écouter ↗</a></p>
+      </div>`;
+  }).join("");
+  return `
+    <details class="autres-chansons"${autresOuverts() ? " open" : ""}>
+      <summary><span class="autres-titre">＋ ${autres.length} autre${autres.length > 1 ? "s" : ""} chanson${autres.length > 1 ? "s" : ""}</span><span class="autres-liste" lang="ja">${titres}</span></summary>
+      ${lignes}
+    </details>`;
 }
 
 // Fabrique la ligne « Sources » d'une fiche, à partir de data-sources.js
@@ -139,7 +165,9 @@ function creerVoirAussi(point) {
 // Fabrique le HTML d'une fiche
 function creerFiche(point, balise = "h2") {
   // Les extraits de chansons d'abord, les phrases modèles ensuite
-  const exemples = [...point.exemples].sort(
+  // Les extraits courts (autres chansons) se rangent sous le premier extrait.
+  const autres = point.exemples.filter((ex) => ex.court);
+  const exemples = point.exemples.filter((ex) => !ex.court).sort(
     (a, b) => (b.chanson ? 1 : 0) - (a.chanson ? 1 : 0)
   );
 
@@ -151,7 +179,7 @@ function creerFiche(point, balise = "h2") {
       </div>
       <p class="resume">${echapper(point.resume)}</p>
       ${creerConstruction(point)}
-      <div class="exemples">${exemples.map(creerExemple).join("")}</div>
+      <div class="exemples">${exemples.map((ex, i) => creerExemple(ex, i === 0 && ex.chanson ? autres : [])).join("")}</div>
       ${creerVoirAussi(point)}
       <div class="fiche-pied">
         ${creerSources(point)}

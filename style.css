@@ -852,3 +852,19 @@ main:focus { outline: none; }
 /* Sommaire : extrait de chanson trouvé par la recherche */
 .carte-parole { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--texte); }
 .carte-parole mark { background: var(--accent-doux); color: inherit; font-weight: 700; border-radius: 3px; padding: 0 2px; }
+
+/* ---------- Extraits d'autres chansons (repliés sous l'extrait principal) ---------- */
+.autres-chansons { margin-top: 14px; border: 1px dashed var(--bord); border-radius: 12px; }
+.autres-chansons > summary {
+  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: baseline; gap: 4px 12px; padding: 10px 12px; font-weight: 700; color: var(--accent);
+}
+.autres-chansons > summary::-webkit-details-marker { display: none; }
+.autres-liste { font-size: 0.82rem; font-weight: 600; color: var(--discret); }
+.autres-liste::after { content: " ▾"; }
+.autres-chansons[open] .autres-liste::after { content: " ▴"; }
+.autre-extrait { border-left: 3px solid var(--accent-doux); margin: 0 12px 12px; padding: 4px 0 4px 12px; }
+.autre-extrait .japonais { font-size: 1.1rem; margin: 0; padding: 0; border: 0; }
+.autre-extrait .traduction { margin: 4px 0 0; padding: 0; font-size: 0.92rem; }
+.autre-source { margin: 4px 0 0; font-size: 0.82rem; color: var(--discret); }
+.autre-source a { color: var(--accent); font-weight: 600; }

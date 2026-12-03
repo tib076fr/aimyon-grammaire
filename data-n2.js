@@ -43,7 +43,8 @@ point("N2", "せめて", "« Au moins », « ne serait-ce que… » : le minimum
   modele("{せめて}一言[ひとこと]言[い]ってほしかった。", "J'aurais voulu que tu me dises {au moins} un mot."),
   aimyon("{せめて} それまでは",
     "{Au moins} jusque-là,", "ノット・オーケー", 2023,
-    "せめて : le minimum que l'on demande."));
+    "せめて : le minimum que l'on demande."),
+  autre("{せめて}神棚[かみだな]に添[そ]えて欲[ほ]しいわよ", "{Au moins}, pose-moi sur l'autel familial !", "マトリョーシカ", 2017));
 point("N2", "どうやら", "« Apparemment », « on dirait bien que… », souvent avec ようだ, らしい, みたいだ.",
   modele("{どうやら}道[みち]を間違[まちが]えたようだ。", "{On dirait bien que} je me suis trompé de chemin."));
 point("N2", "何やら", "« Quelque chose (je ne sais quoi) », « on ne sait trop quoi ».",
@@ -54,7 +55,8 @@ point("N2", "確かに", "« Certes », « effectivement », « c'est vrai que�
   modele("{確[たし]かに}高[たか]いが、質[しつ]はいい。", "{Certes}, c'est cher, mais la qualité est bonne."),
   aimyon("{確[たし]かに}100年[ねん]繋[つな]がってるんだ",
     "sont {bel et bien} reliés pour cent ans.", "スケッチ", 2025,
-    "確かに : « assurément », « bel et bien »."));
+    "確かに : « assurément », « bel et bien »."),
+  autre("届[とど]く気[き]がしたんだ{確[たし]かに}", "J'ai senti que je l'atteindrais, {vraiment}.", "空の青さを知る人よ", 2019));
 point("N2", "一応", "« Au cas où », « par précaution » ; aussi « en gros », « pour l'instant », « plus ou moins ».",
   modele("{一応[いちおう]}傘[かさ]を持[も]っていこう。", "Prenons un parapluie, {au cas où}."));
 point("N2", "〜に相違ない", "« Sans aucun doute », « à coup sûr » : équivalent formel de 〜に違いない.",
@@ -71,7 +73,9 @@ point("N2", "それなら", "« Dans ce cas », « si c'est comme ça ».",
   modele("{それなら}、私[わたし]も行[い]きます。", "{Dans ce cas}, j'y vais aussi."),
   aimyon("ねえ {それなら} 今[いま]針[はり]を飲[の]める?",
     "Dis, {dans ce cas}, tu peux avaler une aiguille, là ?", "幸せになりたい", 2015,
-    "それなら reprend ce qui vient d'être dit : « si c'est comme ça… »."));
+    "それなら reprend ce qui vient d'être dit : « si c'est comme ça… »."),
+  autre("{それなら} 辞[や]めてしまいたいけれど", "{Dans ce cas}, j'aimerais bien tout arrêter, mais…", "さよならの今日に", 2020),
+  autre("{それなら}私[わたし]も来世[らいせ]が楽[たの]しみになる", "{Dans ce cas}, j'attends moi aussi ma prochaine vie avec impatience.", "どうせ死ぬなら", 2015));
 point("N2", "〜ものなら", "Verbe au potentiel + ものなら : « si seulement il était possible de… » (souhait peu réalisable).",
   modele("{戻[もど]れるものなら}、あの日[ひ]に戻[もど]りたい。", "{Si je pouvais revenir en arrière}, je retournerais à ce jour-là."));
 point("N2", "〜を〜に任せる", "« Confier… à… », « s'en remettre à… pour… ».",
@@ -99,7 +103,8 @@ point("N2", "〜中を", "Nom + の中を : « dans… », « à l'intérieur de
   modele("雨[あめ]の{中[なか]を}歩[ある]いて帰[かえ]った。", "Je suis rentré à pied {sous} la pluie."),
   aimyon("暗闇[くらやみ]{の中[なか]を}",
     "{À travers} l'obscurité,", "おばけがでるぞ", 2025,
-    "の中を : le lieu que l'on traverse (ici en marchant)."));
+    "の中を : le lieu que l'on traverse (ici en marchant)."),
+  autre("いざゆけ!{愛[あい]の中[なか]を}!", "En avant ! {À travers} l'amour !", "マシマロ", 2020));
 point("N2", "〜のもとで", "« Sous… » (la direction, la protection, la condition de…).",
   modele("有名[ゆうめい]な先生[せんせい]{のもとで}勉強[べんきょう]した。", "J'ai étudié {sous la direction d'}un professeur célèbre."));
 point("N2", "あと〜 (restant)", "あと + quantité : « encore… », « plus que… » ; あとの + nom : « le reste de… ».",
@@ -220,7 +225,8 @@ point("N2", "〜ては", "« Si… » suivi d'une conséquence fâcheuse ; rép�
   modele("そんなに{食[た]べては}、体[からだ]に悪[わる]い。", "{Manger} autant, c'est mauvais pour la santé."),
   aimyon("見[み]たくないものを{見[み]ては} 泣[な]いちゃうし",
     "{chaque fois que je vois} ce que je ne voudrais pas voir, je pleure,", "19歳になりたくない", 2015,
-    "見ては : quand cela arrive, la suite (pénible) se répète."));
+    "見ては : quand cela arrive, la suite (pénible) se répète."),
+  autre("{恋[こい]をしては}傷[きず]つき憎[にく]んだり いい思[おも]い出[で]は最初[さいしょ]だけ", "{Chaque fois que} j'aime, je suis blessée, je hais ; les bons souvenirs, il n'y en a qu'au début.", "幸せになりたい", 2015));
 point("N2", "〜もまた", "« … aussi », « … également », avec plus d'emphase que も seul (formel).",
   modele("これ{もまた}人生[じんせい]だ。", "Cela {aussi}, c'est la vie."));
 point("N2", "〜て以来", "« Depuis que… », « depuis… » (et jusqu'à maintenant).",
@@ -253,7 +259,8 @@ point("N2", "いつの間にか", "« Sans qu'on s'en aperçoive », « à mon i
   modele("{いつの間[ま]にか}、外[そと]は暗[くら]くなっていた。", "{Sans que je m'en aperçoive}, la nuit était tombée."),
   aimyon("{いつの間[ま]にか} A B C D.....",
     "{Sans que je m'en aperçoive} : A, B, C, D…", "おっぱい", 2015,
-    "いつの間にか : le changement s'est fait sans qu'on le remarque."));
+    "いつの間にか : le changement s'est fait sans qu'on le remarque."),
+  autre("{いつの間[ま]にか}腐[くさ]ってるし", "{sans qu'on s'en aperçoive}, ça a pourri,", "die die die", 2023));
 point("N2", "一旦", "« Une fois que… » ; aussi « momentanément », « pour l'instant ».",
   modele("{一旦[いったん]}決[き]めたら、変[か]えられない。", "{Une fois} la décision prise, on ne peut plus changer."));
 point("N2", "〜はもとより", "« Sans parler de… », « non seulement… , cela va de soi, mais aussi… » (formel).",
@@ -450,7 +457,8 @@ point("N2", "それなのに", "« Et pourtant », « malgré cela » (souvent a
   modele("一生懸命[いっしょうけんめい]勉強[べんきょう]した。{それなのに}、不合格[ふごうかく]だった。", "J'ai travaillé d'arrache-pied. {Et pourtant}, j'ai échoué."),
   aimyon("{それなのに}何故[なぜ]だろう 君[きみ]が遠[とお]い",
     "{Et pourtant}, pourquoi donc ? Tu es loin.", "あのね", 2023,
-    "それなのに : ce qui suit contredit ce qu'on attendait."));
+    "それなのに : ce qui suit contredit ce qu'on attendait."),
+  autre("進[すす]みたい {それなのに}脅[おど]されている", "Je veux avancer, {et pourtant} on me menace.", "ざらめ", 2024));
 point("N2", "いわゆる", "Devant un nom : « ce qu'on appelle… », « le fameux… », « soi-disant ».",
   modele("彼[かれ]は{いわゆる}天才[てんさい]だ。", "Il est {ce qu'on appelle} un génie."),
   aimyon("{いわゆる}関係[かんけい]が落[お]ち着[つ]いたってやつかも",
@@ -464,7 +472,8 @@ point("N2", "〜でしかない", "« N'être que… », « rien de plus que… 
   modele("それは夢[ゆめ]{でしかない}。", "Ce {n'est qu'}un rêve."),
   aimyon("結局[けっきょく]腐[くさ]りやすい生物[せいぶつ]{でしかない}から",
     "Au fond, nous {ne sommes que} des êtres vite périssables,", "いつまでも", 2017,
-    "Nom + でしかない : « n'être rien de plus que… »."));
+    "Nom + でしかない : « n'être rien de plus que… »."),
+  autre("私[わたし]{でしかない}よ", "{Ce n'est que} moi.", "わかってない", 2018));
 point("N2", "何しろ", "« C'est que… », « il faut dire que… », « de toute façon ».",
   modele("{何[なに]しろ}時間[じかん]がないので、急[いそ]ぎましょう。", "{C'est que} nous n'avons pas le temps : dépêchons-nous."));
 point("N2", "〜はともかく", "« Laissons de côté… », « … passe encore, mais… ».",

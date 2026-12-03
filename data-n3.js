@@ -12,7 +12,8 @@ point("N3", "〜ために", "« Pour », « afin de » : le but. Aussi « à cau
   modele("日本[にほん]で働[はたら]く{ために}、日本語[にほんご]を勉強[べんきょう]しています。", "J'étudie le japonais {pour} travailler au Japon."),
   aimyon("あなたの{為[ため]に}もう尽[つ]くせないわ",
     "Je ne peux plus me dévouer {pour} toi.", "チカ", null,
-    "Nom + のために = « pour (quelqu'un) »."));
+    "Nom + のために = « pour (quelqu'un) »."),
+  autre("{あなたのために}泣[な]いた夜[よる]", "les nuits où j'ai pleuré {pour toi}", "あなたのために", 2018));
 point("N3", "〜ことにする", "« Décider de… » (décision personnelle).",
   modele("毎朝[まいあさ]{走[はし]ることにしました}。", "{J'ai décidé de courir} tous les matins."));
 point("N3", "〜ことになる", "« Il a été décidé que… » ; ou « il se trouve que… », « cela revient à… » (résultat).",
@@ -29,7 +30,9 @@ point("N3", "〜なんか / 〜なんて", "Minimiser, déprécier ou s'étonner
 point("N3", "〜まま", "« Tel quel », « en restant dans cet état ».",
   modele("電気[でんき]をつけた{まま}寝[ね]てしまいました。", "Je me suis endormi {en laissant la lumière allumée}."),
   aimyon("今夜[こんや]この{まま}", "Ce soir, restons {ainsi}.", "今夜このまま", 2018,
-    "このまま = « tel que c'est maintenant », sans rien changer."));
+    "このまま = « tel que c'est maintenant », sans rien changer."),
+  autre("{刺[さ]さったまま}溶[と]けあいたいわ", "{restés} plantés l'un dans l'autre, je voudrais qu'on se fonde.", "二人だけの国", 2019),
+  autre("You {黙[だま]ったままで}", "Toi, tu {restes} muet.", "ハッピー", 2017));
 point("N3", "〜っぽい", "« Qui fait… », « qui tire sur… », « qui a tendance à… ».",
   modele("彼[かれ]は{忘[わす]れっぽい}です。", "Il est {du genre à tout oublier}."),
   aimyon("{安[やす]っぽい}ものを最後[さいご]まで信[しん]じてみたい",
@@ -49,7 +52,9 @@ point("N3", "〜だらけ", "« Plein de… », « couvert de… » (quelque cho
   modele("この作文[さくぶん]は{間違[まちが]いだらけ}です。", "Cette rédaction est {pleine de fautes}."),
   aimyon("心[こころ]の壁[かべ]も{穴[あな]だらけ}で",
     "les murs de mon cœur sont {criblés de trous}.", "今夜このまま", 2018,
-    "穴 + だらけ = « criblé de trous »."));
+    "穴 + だらけ = « criblé de trous »."),
+  autre("叶[かな]わない{ことだらけ}", "{Plein de} choses qui ne se réalisent pas.", "さながらロンリー", 2026),
+  autre("この街[まち]は どこに行[い]っても{カワイコチャンだらけ}", "dans cette ville, où qu'on aille, {c'est plein de} jolies filles.", "ナウなヤングにバカウケするのは当たり前だのクラッ歌", 2015));
 point("N3", "〜ふりをする", "« Faire semblant de… ».",
   modele("彼[かれ]は知[し]らない{ふりをしました}。", "Il {a fait semblant de} ne pas savoir."),
   aimyon("どん底[ぞこ]に落[お]ちた女[おんな]の{ふりして}",
@@ -59,7 +64,8 @@ point("N3", "〜くせに", "« Alors que… pourtant » : reproche ou mépris."
   modele("知[し]っている{くせに}、教[おし]えてくれない。", "Il le sait très bien, {et pourtant} il ne me dit rien."),
   aimyon("僕[ぼく]のことなんも知[し]らない{くせに}ふざけんな",
     "Tu ne sais rien de moi, {alors} ne te fiche pas de moi.", "風のささやき", null,
-    "知らないくせに = « alors que tu ne sais rien » (reproche). ふざけんな = ふざけるな, interdiction brutale."));
+    "知らないくせに = « alors que tu ne sais rien » (reproche). ふざけんな = ふざけるな, interdiction brutale."),
+  autre("好[す]きな人[ひと]の前[まえ]ではわんわん{泣[な]くくせに}", "{alors que} tu pleures à chaudes larmes devant celui que tu aimes.", "RING DING", 2017));
 point("N3", "〜もの / 〜もん", "En fin de phrase : donne une raison personnelle sur un ton familier (« parce que… »). もん, plus relâché, peut sonner enfantin ou mignon.",
   modele("だって、知[し]らなかったんだ{もん}。", "{Mais enfin}, je ne savais pas, {moi}."),
   aimyon("目[め]を閉[と]じているんだ{もの}",
@@ -69,7 +75,8 @@ point("N3", "〜っけ", "Chercher à se rappeler : « c'était quoi, déjà ? �
   modele("試験[しけん]はいつだ{っけ}。", "C'était quand {déjà}, l'examen ?"),
   aimyon("どうやって　{眠[ねむ]るんだっけ}かな",
     "Comment on fait pour dormir, {déjà} ?", "泣き出しそうだよ", 2016,
-    "眠るんだ + っけ (+ かな) : on cherche à se souvenir. Texte et musique de Yōjirō Noda ; RADWIMPS feat. あいみょん, album « 人間開花 » (2016)."));
+    "眠るんだ + っけ (+ かな) : on cherche à se souvenir. Texte et musique de Yōjirō Noda ; RADWIMPS feat. あいみょん, album « 人間開花 » (2016)."),
+  autre("歌[うた]いたいこと{なんだっけ}", "ce que je voulais chanter, c'était quoi{, déjà} ?", "1995", null));
 point("N3", "〜って (thème)", "Forme orale de は : marque familièrement le thème de la phrase.",
   modele("東京[とうきょう]{って}、人[ひと]が多[おお]いですね。", "{Tokyo,} il y a du monde, hein."),
   aimyon("結局[けっきょく]この世[よ]の表現[ひょうげん]{って}のは",
@@ -79,7 +86,8 @@ point("N3", "まるで〜ようだ", "« Exactement comme si… ».",
   modele("{まるで}夢[ゆめ]{のようです}。", "C'est {tout à fait comme} un rêve."),
   aimyon("{まるで}僕[ぼく]たち{のようだ}ね",
     "{on dirait} nous deux, n'est-ce pas.", "ジェニファー", null,
-    "まるで renforce のようだ."));
+    "まるで renforce のようだ."),
+  autre("{まるで 天使[てんし]のように} 高[たか]く舞[ま]い上[あ]がるの", "{tel} un ange, tu t'envoles haut.", "ハッピー", 2017));
 point("N3", "なかなか", "Avec une négation : « ne… pas facilement ». Avec un positif : « plutôt… ».",
   modele("バスが{なかなか}来[き]ません。", "Le bus n'arrive {vraiment pas}."));
 point("N3", "決して〜ない / めったに〜ない / 全く〜ない", "« Jamais (au grand jamais) » / « rarement » / « pas du tout ».",
@@ -115,7 +123,8 @@ point("N3", "〜べきだ", "« Il faudrait », « on devrait » (devoir moral).
   modele("約束[やくそく]は{守[まも]るべき}です。", "On {doit tenir} ses promesses."),
   aimyon("今[いま]{伝[つた]えるべき}なのか",
     "est-ce maintenant {qu'il faut le dire} ?", "桜が降る夜は", null,
-    "伝える + べき = « devoir dire »."));
+    "伝える + べき = « devoir dire »."),
+  autre("{憎[にく]むべき}じゃないけど", "je ne {devrais} pas haïr, mais…", "ペルソナの記憶", 2022));
 point("N3", "〜ことだ", "Conseil appuyé : « ce qu'il faut, c'est… ».",
   modele("上手[じょうず]になりたければ、毎日[まいにち]練習[れんしゅう]{することだ}。", "Si tu veux progresser, {il faut t'entraîner} tous les jours."));
 point("N3", "〜ものだ", "Présente quelque chose comme admis de tous ; avec 〜たものだ, évoque un souvenir (« autrefois, je… »).",
@@ -143,7 +152,8 @@ point("N3", "〜うちに", "« Pendant que… », « avant que cela ne change �
   modele("{熱[あつ]いうちに}食[た]べてください。", "Mangez {pendant que c'est chaud}."),
   aimyon("{近[ちか]いうちに}愛[あい]されるかな私[わたし]、私[わたし]",
     "Serai-je aimée {bientôt}, moi, moi ?", "マトリョーシカ", null,
-    "近いうちに = « dans un avenir proche », expression figée avec うちに."));
+    "近いうちに = « dans un avenir proche », expression figée avec うちに."),
+  autre("だから{今[いま]のうちに}会[あ]っておいてよ", "alors viens me voir {tant qu'il est encore temps}.", "チカ", 2020));
 point("N3", "〜最中に", "« En plein milieu de… ».",
   modele("会議[かいぎ]の{最中[さいちゅう]に}携帯[けいたい]が鳴[な]りました。", "Mon portable a sonné {en pleine} réunion."));
 point("N3", "〜たとたん", "« À l'instant même où… ».",
@@ -207,7 +217,8 @@ point("N3", "〜くらい / 〜ほど", "Degré : « au point de… », « à pe
     "死にそうなくらい = « au point d'en mourir »."),
   aimyon("うつむいてる{くらい}がちょうどいい",
     "Garder la tête baissée, {à peu près}, c'est très bien comme ça.", "栞", 2018,
-    "うつむいてる + くらい : « à peu près à ce degré ». Texte et musique de Sekaiozaki (Creephyp) ; chanson chantée à plusieurs voix, dont celle d'Aimyon (Radio Bestsellers, 2018)."));
+    "うつむいてる + くらい : « à peu près à ce degré ». Texte et musique de Sekaiozaki (Creephyp) ; chanson chantée à plusieurs voix, dont celle d'Aimyon (Radio Bestsellers, 2018)."),
+  autre("初[はじ]めての{時[とき]くらい}痛[いた]い", "ça fait {presque} aussi mal {que} la première fois.", "猫にジェラシー", 2024));
 point("N3", "〜ほど〜ない", "« Pas aussi… que… ».",
   modele("今年[ことし]の冬[ふゆ]は去年[きょねん]{ほど}{寒[さむ]くない}。", "Cet hiver {n'est pas aussi froid que} celui de l'an dernier."),
   aimyon("吐[は]き出[だ]せる{ほど}強[つよ]くはない",
@@ -217,12 +228,15 @@ point("N3", "〜ば〜ほど", "« Plus… plus… ».",
   modele("練習[れんしゅう]{すればするほど}上手[じょうず]になります。", "{Plus on s'entraîne, meilleur} on devient."),
   aimyon("{会[あ]えば会[あ]うほど}に",
     "{Plus on se voit},", "ユラユラ", null,
-    "会えば会うほど : le même verbe, d'abord en 〜ば, puis au dictionnaire + ほど."));
+    "会えば会うほど : le même verbe, d'abord en 〜ば, puis au dictionnaire + ほど."),
+  autre("近[ちか]くに{いればいるほど}", "{Plus} on est proches, {plus}…", "ハート", 2021));
 point("N3", "〜さえ", "« Même… » (cas extrême).",
   modele("忙[いそが]しくて、寝[ね]る時間[じかん]{さえ}ありません。", "Je suis si occupé que je n'ai {même pas} le temps de dormir."),
   aimyon("涙[なみだ]{さえ}も味方[みかた]に",
     "et fais {même} des larmes tes alliées.", "葵", null,
-    "さえも = « même » ; le verbe (する) est sous-entendu."));
+    "さえも = « même » ; le verbe (する) est sous-entendu."),
+  autre("みんなの少[すこ]しの{嘘[うそ]さえも}", "{même} les petits mensonges de chacun,", "さながらロンリー", 2026),
+  autre("汽笛[きてき]の{音[おと]さえ}誰[だれ]かが遮[さえぎ]る", "{même} le sifflet du train, quelqu'un le couvre.", "いちについて", 2025));
 point("N3", "〜さえ〜ば", "« Il suffit que… ».",
   modele("君[きみ]{さえいれば}、何[なに]もいらない。", "{Il suffit que tu sois là}, je n'ai besoin de rien d'autre."));
 point("N3", "〜こそ", "Mise en relief : « c'est justement… ».",
@@ -266,7 +280,8 @@ point("N3", "〜合う", "Base + 合[あ]う : faire mutuellement.",
   modele("困[こま]ったときは{助[たす]け合[あ]いましょう}。", "{Entraidons-nous} dans les moments difficiles."),
   aimyon("{ぶつかり合[あ]う}日々[ひび]をやめよう",
     "cessons ces jours passés à {nous heurter}.", "テレパしい", null,
-    "ぶつかる → ぶつかり合う = « se heurter l'un l'autre »."));
+    "ぶつかる → ぶつかり合う = « se heurter l'un l'autre »."),
+  autre("そう{語[かた]り合[あ]う} 微妙[びみょう]な距離[きょり]の2人[ふたり]", "se disent-ils {l'un à l'autre}, deux êtres à la distance incertaine.", "桜が降る夜は", 2021));
 point("N3", "〜込む", "Base + 込[こ]む : aller ou mettre à l'intérieur ; ou faire à fond.",
   modele("彼[かれ]は急[いそ]いで電車[でんしゃ]に{飛[と]び込[こ]みました}。", "Il {s'est précipité dans} le train."),
   aimyon("あまり{考[かんが]え込[こ]む}のは好[す]きじゃないんだ",
@@ -300,7 +315,8 @@ point("N3", "〜である", "Équivalent écrit et formel de だ, d'un ton affir
   modele("吾輩[わがはい]は猫[ねこ]{である}。", "Je {suis} un chat."),
   aimyon("あなたの最後[さいご]の記憶[きおく]は 私[わたし]{である}はずよね",
     "ton dernier souvenir, ce {serait} forcément moi, n'est-ce pas ?", "貴方解剖純愛歌 ～死ね～", 2015,
-    "である à la place de だ devant はず : ton solennel, affirmé."));
+    "である à la place de だ devant はず : ton solennel, affirmé."),
+  autre("同[おな]じ{であります}ように", "Pourvu que nos sentiments {soient} les mêmes.", "マリーゴールド", 2018));
 point("N3", "ところで", "« Au fait », « à propos » : changer de sujet.",
   modele("{ところで}、週末[しゅうまつ]は何[なに]をしますか。", "{Au fait}, que faites-vous ce week-end ?"));
 point("N3", "では / それでは / じゃあ", "« Bon, alors », « dans ce cas » : じゃあ est familier, それでは plus poli.",
@@ -347,7 +363,8 @@ point("N3", "ちゃんと / きちんと", "« Comme il faut », « correctement
   modele("{ちゃんと}朝[あさ]ご飯[はん]を食[た]べなさい。", "Prends ton petit-déjeuner {comme il faut}."),
   aimyon("{ちゃんと}鍵[かぎ]はポストの中[なか]",
     "la clé est {bien sagement} dans la boîte aux lettres.", "朝が嫌い", 2024,
-    "ちゃんと : « comme il faut »."));
+    "ちゃんと : « comme il faut »."),
+  autre("{ちゃんと}笑[わら]えていたのが自分[じぶん]です", "c'était moi, celui qui arrivait à sourire {comme il faut}.", "インタビュー", 2022));
 point("N3", "そのため(に)", "« Pour cette raison », « c'est pourquoi » ; aussi « dans ce but ».",
   modele("雪[ゆき]が降[ふ]った。{そのため}、電車[でんしゃ]が遅[おく]れた。", "Il a neigé. {C'est pourquoi} le train a eu du retard."));
 point("N3", "どんなに〜ても / いくら〜ても", "« Peu importe à quel point… », « on a beau… ».",
@@ -372,12 +389,15 @@ point("N3", "だって", "Familier. En début de phrase : « mais c'est que… �
   modele("{だって}、知[し]らなかったんだもん。", "{Mais} je ne savais pas, {moi} !"),
   aimyon("{私[わたし]だって}誰[だれ]かに愛[あい]されたいの尽[つ]くされたいの",
     "{Moi aussi}, je veux qu'on m'aime, qu'on se dévoue pour moi.", "幸せになりたい", 2015,
-    "だって après un nom : « même… », « … aussi » (familier)."));
+    "だって après un nom : « même… », « … aussi » (familier)."),
+  autre("その背中[せなか]には{いつだって}", "sur ton dos, {toujours},", "プレゼント", 2019),
+  autre("事実[じじつ]上[じょう]の負[ま]け感[かん]じた{時[とき]だって}", "{même} quand je me sentais vaincu, de fait,", "インタビュー", 2022));
 point("N3", "〜んだって", "« Il paraît que… », « on m'a dit que… » (familier).",
   modele("彼[かれ]、来月[らいげつ]結婚[けっこん]する{んだって}。", "{Il paraît qu'}il se marie le mois prochain."),
   aimyon("お前[まえ]結婚[けっこん]した{んだって}な",
     "{il paraît que} tu t'es mariée.", "ほろ酔い", 2015,
-    "んだって rapporte ce qu'on a entendu dire ; な final : ton masculin."));
+    "んだって rapporte ce qu'on a entendu dire ; な final : ton masculin."),
+  autre("公園[こうえん]で{泣[な]いてるんだって}ね", "{il paraît que} tu pleures au parc.", "分かってくれよ", 2015));
 point("N3", "〜に関係がある", "« Avoir un rapport avec… », « être lié à… » ; au négatif, « n'avoir rien à voir avec… ».",
   modele("この問題[もんだい]は私[わたし]{に関係[かんけい]がない}。", "Ce problème {ne me concerne pas}."));
 point("N3", "〜は〜くらいだ", "« Il n'y a guère que… qui… », « le seul… c'est… ».",
@@ -414,7 +434,8 @@ point("N3", "〜としたら / 〜とすれば / 〜とすると", "« À suppos
   modele("宝[たから]くじが{当[あ]たったとしたら}、何[なに]を買[か]う？", "{À supposer que tu gagnes} au loto, tu achètes quoi ?"),
   aimyon("僕[ぼく]が生[い]きる{とすれば}",
     "{à supposer que} j'y vive,", "ら、のはなし", 2019,
-    "Verbe + とすれば : hypothèse, « en admettant que… »."));
+    "Verbe + とすれば : hypothèse, « en admettant que… »."),
+  autre("失[うしな]うものが{君[きみ]だとしたら}", "{à supposer que} ce que je perde, ce soit toi,", "あした世界が終わるとしても", 2019));
 point("N3", "〜にしては", "« Pour… » : le résultat ne correspond pas à ce qu'on attendrait.",
   modele("彼[かれ]は初[はじ]めて{にしては}上手[じょうず]だ。", "{Pour} une première fois, il se débrouille bien."));
 point("N3", "〜にしても", "« Même si… », « même pour… », « quand bien même… ».",
@@ -478,7 +499,9 @@ point("N3", "〜ずつ", "Après une quantité : « … chacun », « … à la 
   modele("一人[ひとり]{ずつ}入[はい]ってください。", "Entrez une personne {à la fois}."),
   aimyon("少[すこ]し{ずつ}変[か]わっていったね",
     "tu as changé{, petit à petit}.", "MIO", 2017,
-    "少しずつ : « petit à petit »."));
+    "少しずつ : « petit à petit »."),
+  autre("{少[すこ]しずつ}忍[しの]び、夜[よる]", "la nuit se glisse {peu à peu},", "おじゃまします", 2025),
+  autre("{ひとつずつ} ひとつずつ 白[しろ]くなる", "{un à un}, un à un, ils blanchissent.", "会いに行くのに", 2024));
 point("N3", "ずっと (de loin)", "Devant un adjectif, dans une comparaison : « bien plus… », « de loin ».",
   modele("こっちのほうが{ずっと}安[やす]い。", "Celui-ci est {bien} moins cher."));
 point("N3", "もっとも", "En début de phrase : « cela dit », « il est vrai que… » : nuancer ce qu'on vient de dire.",
@@ -591,7 +614,8 @@ point("N3", "まさか", "« Jamais je n'aurais cru… », « ne me dis pas que�
   modele("{まさか}彼[かれ]が犯人[はんにん]だとは思[おも]わなかった。", "{Jamais} je n'aurais pensé qu'il était le coupable."),
   aimyon("{まさか}破裂[はれつ]しちゃうんじゃないかって",
     "{Ils ne vont quand même pas} finir par éclater ?", "おっぱい", 2015,
-    "まさか : ce qu'on n'ose pas croire, ici devant んじゃないか."));
+    "まさか : ce qu'on n'ose pas croire, ici devant んじゃないか."),
+  autre("そんなバナナ{まさか}浮気[うわき]がバレてただなんて", "Sans blague ! {Jamais je n'aurais cru} qu'on avait découvert ma liaison !", "ナウなヤングにバカウケするのは当たり前だのクラッ歌", 2015));
 point("N3", "前者は〜後者は", "« Le premier…, le second… », « celui-là…, celui-ci… ».",
   modele("犬[いぬ]と猫[ねこ]がいる。{前者[ぜんしゃ]は}大[おお]きく、{後者[こうしゃ]は}小[ちい]さい。", "J'ai un chien et un chat. {Le premier} est grand, {le second} petit."));
 point("N3", "つい", "« Sans le vouloir », « malgré soi », souvent avec 〜てしまう.",

@@ -20,7 +20,9 @@ point("N4", "〜とき", "« Quand », « au moment où ».",
   modele("子供[こども]{のとき}、よく海[うみ]で泳[およ]ぎました。", "{Quand j'étais} enfant, je nageais souvent dans la mer."),
   aimyon("私[わたし]笑[わら]える{時[とき]}は笑[わら]ってたい",
     "{Quand} je peux rire, je veux rire.", "ねむい", null,
-    "笑える時 = « les moments où je peux rire » (potentiel de 笑う). 笑ってたい = 笑っていたい."));
+    "笑える時 = « les moments où je peux rire » (potentiel de 笑う). 笑ってたい = 笑っていたい."),
+  autre("いつかの灯[あか]り思[おも]い出[だ]す{とき}", "{quand} je repense aux lumières d'autrefois,", "ハルノヒ", 2019),
+  autre("欲望[よくぼう]ならどんな{とき}も", "ce désir-là, {à chaque instant},", "朝陽", 2020));
 point("N4", "Forme potentielle", "« Pouvoir faire ». Verbes en -u : finale en -e + る (書く → 書ける). Verbes en -ru : 〜られる (食べる → 食べられる).",
   modele("漢字[かんじ]が{読[よ]めます}。", "Je {sais lire} les kanji."),
   aimyon("君[きみ]がいない夜[よる]を{越[こ]えられ}やしない", "Les nuits sans toi, jamais je ne {saurai les traverser}.", "君がいない夜を越えられやしない", 2022,
@@ -60,22 +62,29 @@ point("N4", "〜なさい", "Ordre adouci, d'un parent ou d'un professeur.",
   modele("早[はや]く{寝[ね]なさい}。", "Va vite {te coucher}."),
   aimyon("ジュリアナ東京[とうきょう]を{見[み]てみなさい}",
     "{regarde donc} le Juliana's Tokyo.", "ナウなヤングにバカウケするのは当たり前だのクラッ歌", null,
-    "見てみる (essayer de regarder) + なさい : un ordre adouci."));
+    "見てみる (essayer de regarder) + なさい : un ordre adouci."),
+  autre("いい加減[かげん]に{諦[あきら]めなさい}なんて", "« {Abandonne} donc, à la fin », ce genre de choses,", "恋をしたから", 2019),
+  autre("「今[いま]ある命[いのち]を精一杯[せいいっぱい]{生[い]きなさい}」なんて", "« {Vis} pleinement la vie qui t'est donnée », ce genre de phrase…", "生きていたんだよな", 2016));
 point("N4", "〜てみる", "« Essayer de faire » pour voir ce que ça donne.",
   modele("この服[ふく]を{着[き]てみて}もいいですか。", "Puis-je {essayer} ce vêtement ?"),
   aimyon("{問[と]いかけてみた}けれど",
     "{J'ai bien essayé de te le demander},", "ハッピー", null,
-    "問いかける → 問いかけてみた = « j'ai essayé de demander »."));
+    "問いかける → 問いかけてみた = « j'ai essayé de demander »."),
+  autre("ああ今日[きょう]は{泣[な]いてみよう}かな", "Ah, aujourd'hui, je vais peut-être {essayer de pleurer}.", "風のささやき", 2017),
+  autre("おへその渦[うず]に{甘[あま]えてみたい}のだ", "je voudrais {essayer de} me blottir dans le tourbillon de ton nombril.", "神秘の領域へ", 2022));
 point("N4", "〜ておく", "Faire quelque chose à l'avance, en prévision.",
   modele("旅行[りょこう]の前[まえ]にホテルを{予約[よやく]しておきます}。", "{Je réserve} l'hôtel avant le voyage."),
   aimyon("メモ書[が]きは{残[のこ]しておいた}でしょ",
     "Je t'{ai bien laissé} un mot, non ?", "チカ", null,
-    "残す → 残しておいた : fait à l'avance, en prévision."));
+    "残す → 残しておいた : fait à l'avance, en prévision."),
+  autre("言[い]える場所[ばしょ]は{とっておく}ぜ", "un endroit où le dire, je te le {garde de côté}.", "葵", 2019),
+  autre("キスは{我慢[がまん]しておこう}", "Pour le baiser, je vais {me retenir}, cette fois.", "GOOD NIGHT BABY", 2019));
 point("N4", "〜てしまう", "Action achevée complètement, ou faite par mégarde (regret). Forme orale : 〜ちゃう.",
   modele("財布[さいふ]を{忘[わす]れてしまいました}。", "{J'ai oublié} mon portefeuille {(zut)}."),
   aimyon("{飽[あ]きてしまった}の？",
     "Tu {t'en es lassé} ?", "3636", null,
-    "飽きる → 飽きてしまった : c'est fait, et c'est regrettable."));
+    "飽きる → 飽きてしまった : c'est fait, et c'est regrettable."),
+  autre("すぐに{終[お]わってしまう}な", "Tout {sera} vite {fini}, hélas.", "愛を知るまでは", 2021));
 point("N4", "〜てくる / 〜ていく", "Changement ou action qui se rapproche du présent (てくる) ou s'en éloigne vers l'avenir (ていく).",
   modele("だんだん寒[さむ]く{なってきました}。", "Il {s'est mis à faire} de plus en plus froid."),
   aimyon("{憧[あこが]れてきた}んだ", "Je vous {ai toujours admirés}.", "憧れてきたんだ", 2017,
@@ -88,7 +97,8 @@ point("N4", "〜てあげる / 〜てくれる / 〜てもらう", "Rendre servi
     "守ってあげる = « protéger (pour toi) », à la forme en 〜たい."),
   aimyon("きっと　{抱[だ]きしめてもらえない}でしょう",
     "Sûrement que {personne ne me serrera dans ses bras}.", "キスだけで", 2019,
-    "抱きしめて + もらえない (potentiel négatif de もらう) : « ne pas pouvoir obtenir qu'on me serre dans ses bras ». Chanson écrite par Aimyon pour Masaki Suda."));
+    "抱きしめて + もらえない (potentiel négatif de もらう) : « ne pas pouvoir obtenir qu'on me serre dans ses bras ». Chanson écrite par Aimyon pour Masaki Suda."),
+  autre("傘[かさ]を{さしてくれる}人[ひと]が", "quelqu'un qui {me tienne} un parapluie,", "皐月", 2022));
 point("N4", "〜てある", "État résultant d'une action faite volontairement par quelqu'un.",
   modele("窓[まど]が{開[あ]けてあります}。", "La fenêtre {a été ouverte (et l'est restée)}."),
   aimyon("助[たす]けが来[く]るシステムに{してあるよ}",
@@ -101,12 +111,14 @@ point("N4", "〜ないで / 〜ずに", "« Sans faire… ». ずに est plus é
     "焦る → 焦らずに = « sans s'impatienter »."),
   aimyon("そんなの{気[き]にせず}歩[ある]く",
     "Je marche {sans m'en soucier}.", "サラバ", 2020,
-    "する → せず : 気にせず = 気にしないで, « sans y prêter attention ». Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."));
+    "する → せず : 気にせず = 気にしないで, « sans y prêter attention ». Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."),
+  autre("いつの間[ま]に声[こえ]も{出[だ]せずに}潰[つぶ]れる", "sans que je m'en rende compte, j'étouffe {sans} même {pouvoir} crier.", "ざらめ", 2024));
 point("N4", "〜たら", "« Si… », « quand… » : une fois la première action réalisée.",
   modele("雨[あめ]が{降[ふ]ったら}、家[いえ]にいます。", "{S'il pleut}, je resterai à la maison."),
   aimyon("これが夢[ゆめ]{だったら}",
     "{Si tout cela était} un rêve,", "会いに行くのに", 2024,
-    "Nom + だったら = « si c'était… »."));
+    "Nom + だったら = « si c'était… »."),
+  autre("「そんなこと{できたら}なぁ」", "« {Si seulement} je pouvais faire ça… »", "真夏の夜の匂いがする", 2019));
 point("N4", "〜ば", "Conditionnel général : « si… ». Finale en -e + ば (行く → 行けば) ; adjectifs : 〜ければ.",
   modele("{安[やす]ければ}買[か]います。", "{Si ce n'est pas cher}, j'achète."),
   aimyon("明日[あした]に{なれば}私[わたし]",
@@ -117,7 +129,8 @@ point("N4", "〜なら", "« Si c'est… », « s'il s'agit de… » : reprend u
   aimyon("満月[まんげつ]の夜[よる]{なら}", "{Si c'est} une nuit de pleine lune…", "満月の夜なら", 2018,
     "Nom + なら : « s'il s'agit de… ». La phrase reste en suspens, à l'auditeur d'imaginer la suite."),
   aimyon("どうせ死[し]ぬ{なら}", "{Quitte à} mourir…", "どうせ死ぬなら", null,
-    "Verbe + なら : « si (de toute façon) on doit… ». どうせ (N2) = « de toute façon » : ce qui suit est présenté comme inévitable."));
+    "Verbe + なら : « si (de toute façon) on doit… ». どうせ (N2) = « de toute façon » : ce qui suit est présenté comme inévitable."),
+  autre("夢[ゆめ]で終[お]わる{夢[ゆめ]ならば}", "{Si c'est} un rêve qui ne restera qu'un rêve,", "愛を知るまでは", 2021));
 point("N4", "〜と (conséquence)", "« Quand / si… alors toujours… » : conséquence automatique.",
   modele("春[はる]に{なると}、桜[さくら]が咲[さ]きます。", "{Quand le printemps arrive}, les cerisiers fleurissent."),
   aimyon("覚悟[かくご]はあると言[い]う{と}嘘[うそ]になる",
@@ -127,12 +140,15 @@ point("N4", "〜ても", "« Même si… ».",
   modele("雨[あめ]が{降[ふ]っても}行[い]きます。", "J'irai {même s'il pleut}."),
   aimyon("{泳[およ]いでも} {もがいても}",
     "{J'ai beau nager}, {j'ai beau me débattre},", "森のくまさん", null,
-    "泳ぐ → 泳いでも ; la répétition 〜ても〜ても insiste : « quoi que je fasse »."));
+    "泳ぐ → 泳いでも ; la répétition 〜ても〜ても insiste : « quoi que je fasse »."),
+  autre("涙[なみだ]{流[なが]しても}乾[かわ]いてしまう", "{même si} je pleure, mes larmes sèchent.", "あなたのために", 2018),
+  autre("何度[なんど]好[す]きと{書[か]いても}蒸発[じょうはつ]して", "{j'ai beau} écrire « je t'aime » encore et encore, ça s'évapore.", "青春と青春と青春", 2017));
 point("N4", "〜のに", "« Alors que », « bien que » : exprime surprise ou déception.",
   modele("たくさん勉強[べんきょう]した{のに}、試験[しけん]に落[お]ちました。", "J'ai raté l'examen {alors que} j'avais beaucoup étudié."),
   aimyon("俺[おれ]だったらいい{のに}",
     "{si seulement} c'était moi.", "ミニスカートとハイライト", null,
-    "〜たらいいのに exprime un souhait irréalisé."));
+    "〜たらいいのに exprime un souhait irréalisé."),
+  autre("求[もと]めて{ないのに}な、いらない", "{alors que} je ne la demande pas. Je n'en veux pas.", "猫にジェラシー", 2024));
 point("N4", "〜し", "Énumérer plusieurs raisons : « et puis… ».",
   modele("この店[みせ]は安[やす]い{し}、おいしい{し}、よく来[き]ます。", "Ce restaurant est bon marché, {et puis} c'est bon {: alors} j'y viens souvent."),
   aimyon("あまり優[やさ]しくない{し}",
@@ -142,17 +158,23 @@ point("N4", "〜と思う", "« Je pense que… ». Précédé de la forme neutr
   modele("明日[あした]は晴[は]れる{と思[おも]います}。", "{Je pense qu'}il fera beau demain."),
   aimyon("それでも恋[こい]をしたい{と思[おも]う}",
     "Et malgré tout, {je crois que} je veux aimer.", "漂白", null,
-    "恋をしたい (vouloir aimer) + と思う."));
+    "恋をしたい (vouloir aimer) + と思う."),
+  autre("別[べつ]の誰[だれ]か{だと思[おも]う}の", "{Je pense que} c'est quelqu'un d'autre.", "偽者", 2024),
+  autre("\"良[よ]い事[こと]をした\"{と思[おも]えば}", "si l'on {se dit} « j'ai fait une bonne action »,", "今日の芸術", 2016));
 point("N4", "〜かもしれない", "« Peut-être », « il se peut que… ».",
   modele("午後[ごご]は雨[あめ]が降[ふ]る{かもしれません}。", "{Il se peut qu'}il pleuve cet après-midi."),
   aimyon("一緒[いっしょ]に捨[す]ててしまった{かもしれない}",
     "je les ai {peut-être} jetées, elles aussi.", "ねむい", null,
-    "捨ててしまった (jeté par mégarde) + かもしれない."));
+    "捨ててしまった (jeté par mégarde) + かもしれない."),
+  autre("待[ま]っている{かもしれない}けど", "attend {peut-être}, mais…", "おじゃまします", 2025),
+  autre("私[わたし]もすぐに乗[の]り換[か]える{かもしれない}よ？", "{il se peut} que moi aussi je passe vite à un autre, tu sais ?", "森のくまさん", 2021));
 point("N4", "〜はずだ", "« Normalement », « devrait » : attente fondée sur une raison.",
   modele("彼[かれ]は今日[きょう]来[く]る{はず}です。", "Il {devrait} venir aujourd'hui."),
   aimyon("二人[ふたり]は完璧[かんぺき]な{はず}だった",
     "Nous deux, nous {devions} être parfaits.", "強がりました", null,
-    "Adjectif en な + な + はず. Au passé (はずだった) : ce qui aurait dû être, mais ne l'a pas été."));
+    "Adjectif en な + な + はず. Au passé (はずだった) : ce qui aurait dû être, mais ne l'a pas été."),
+  autre("ああ 私[わたし]{こんなはずじゃなかった}", "Ah, ça ne {devait} pas se passer comme ça pour moi.", "チカ", 2020),
+  autre("最高[さいこう]の財宝[ざいほう]がきっとここに{あるはず}", "le plus grand trésor {doit} sûrement être ici.", "真夏の夜の匂いがする", 2019));
 point("N4", "〜そうだ (apparence)", "Base du verbe / radical de l'adjectif + そう : « avoir l'air… », « être sur le point de… ».",
   modele("このケーキは{おいしそう}です。", "Ce gâteau {a l'air délicieux}."),
   modele("雨[あめ]が{降[ふ]りそう}です。", "{On dirait qu'il va pleuvoir}."),
@@ -169,7 +191,9 @@ point("N4", "〜らしい", "« Il semble que… » d'après ce qu'on a entendu 
   modele("あの店[みせ]は来月[らいげつ]閉[し]まる{らしい}。", "{Il paraît que} ce magasin ferme le mois prochain."),
   aimyon("俺[おれ]なんかじゃない{らしい}",
     "ce n'est pas un type comme moi, {paraît-il}.", "ミニスカートとハイライト", null,
-    "らしい : conclusion tirée de ce qu'on a vu ou entendu. なんか (N3) déprécie : « un type comme moi »."));
+    "らしい : conclusion tirée de ce qu'on a vu ou entendu. なんか (N3) déprécie : « un type comme moi »."),
+  autre("酒[さけ]と俺[おれ]は気[き]が{合[あ]うらしい}", "{On dirait} que l'alcool et moi, on s'entend bien.", "ほろ酔い", 2015),
+  autre("私[わたし]の夢[ゆめ]は{叶[かな]わないらしい}", "{Il paraît que} mon rêve ne se réalisera pas.", "朝が嫌い", 2024));
 point("N4", "〜かどうか / question indirecte", "« Si… ou non ». Avec un mot interrogatif, か seul suffit.",
   modele("彼[かれ]が来[く]る{かどうか}分[わ]かりません。", "Je ne sais pas {s'il viendra ou non}."),
   modele("駅[えき]がどこにある{か}教[おし]えてください。", "Dites-moi {où} se trouve la gare, s'il vous plaît."));
@@ -177,7 +201,8 @@ point("N4", "〜ように", "« De façon que », « pour que » : but que l'on 
   modele("{忘[わす]れないように}、メモを書[か]きます。", "Je prends des notes {pour ne pas oublier}."),
   aimyon("私[わたし]が{濡[ぬ]れないように}",
     "{pour que je ne sois pas mouillée},", "皐月", null,
-    "Verbe négatif + ように = « de façon à ne pas… »."));
+    "Verbe négatif + ように = « de façon à ne pas… »."),
+  autre("この長[なが]い森[もり]の道[みち]を 正[ただ]しく{歩[ある]けるように}", "{pour pouvoir} suivre droit ce long chemin dans la forêt.", "ざらめ", 2024));
 point("N4", "〜ようになる", "« En venir à… », « se mettre à pouvoir… » : changement progressif.",
   modele("日本語[にほんご]が{話[はな]せるようになりました}。", "{Je suis devenu capable de parler} japonais."));
 point("N4", "〜ことができる", "« Pouvoir », « être capable de ».",
@@ -201,19 +226,22 @@ point("N4", "〜ながら", "« Tout en… » : deux actions simultanées. L'act
   modele("音楽[おんがく]を{聞[き]きながら}勉強[べんきょう]します。", "J'étudie {en écoutant} de la musique."),
   aimyon("君[きみ]との恋[こい]を{望[のぞ]みながら}",
     "{Tout en espérant} un amour avec toi,", "ら、のはなし", null,
-    "望む → 望みながら."));
+    "望む → 望みながら."),
+  autre("{迷[まよ]いながら}", "{tout en} hésitant,", "リズム64", 2024));
 point("N4", "〜しか〜ない", "« Ne… que » (insiste sur le peu). Toujours avec une négation.",
   modele("百円[ひゃくえん]{しか}ありません。", "Je {n'ai que} cent yens."),
   aimyon("ふたりだけに{しか}分[わ]からない話[はなし]がしたい",
     "je veux qu'on se dise ce que {nous seuls} pouvons comprendre.", "姿", null,
-    "しか + 分からない : « que personne d'autre ne comprend »."));
+    "しか + 分からない : « que personne d'autre ne comprend »."),
+  autre("好[す]き{としか書[か]いてない}のにな", "il n'y a écrit {que} « je t'aime », pourtant.", "あなたのために", 2018));
 point("N4", "〜ところ", "Situe l'action dans le temps : sur le point de (verbe au présent + ところ), en train de (〜ているところ), venir juste de (forme en た + ところ).",
   modele("今[いま]から{出[で]かけるところ}です。", "Je suis {sur le point de sortir}."));
 point("N4", "〜間 / 〜間に", "« Pendant tout le temps que… » (間) ou « à un moment pendant que… » (間に).",
   modele("留守[るす]の{間[あいだ]に}、荷物[にもつ]が届[とど]きました。", "Un colis est arrivé {pendant} mon absence."),
   aimyon("知[し]らない{間[あいだ]に} 食[た]べてるそれは何[なに]？",
     "Qu'est-ce que tu manges là, {à mon insu} ?", "私に見せてよ", null,
-    "知らない間に = « pendant que je ne le savais pas »."));
+    "知らない間に = « pendant que je ne le savais pas »."),
+  autre("{知[し]らない間[あいだ]に}潰[つぶ]されそうな", "{sans que je m'en aperçoive}, prêts à être écrasés,", "葵", 2019));
 point("N4", "〜までに", "« D'ici… », « avant (une échéance) ».",
   modele("金曜日[きんようび]{までに}出[だ]してください。", "Rendez-le {d'ici} vendredi."),
   aimyon("この香[かお]りにたどり着[つ]く{までに}",
@@ -233,7 +261,8 @@ point("N4", "〜とか", "Donner des exemples : « … ou … par exemple ». Fa
   modele("休[やす]みの日[ひ]は映画[えいが]{とか}買[か]い物[もの]{とか}に行[い]きます。", "Les jours de repos, je vais au cinéma, faire les magasins, {ce genre de choses}."),
   aimyon("胸[むね]のやわらかさ{とか}吐息[といき]{とか}",
     "La douceur de ta poitrine, ton souffle{, tout ça}…", "君がいない夜を越えられやしない", 2022,
-    "とか… とか énumère des exemples. やわらかさ : adjectif + さ."));
+    "とか… とか énumère des exemples. やわらかさ : adjectif + さ."),
+  autre("肉食[にくしょく]系[けい]のその{喋[しゃべ]り方[かた]とか}", "ta façon de parler de prédateur{, tout ça},", "炎曜日", 2024));
 point("N4", "〜でも", "« Même… » ; ou proposition légère : « … ou autre chose ».",
   modele("お茶[ちゃ]{でも}飲[の]みませんか。", "On ne prendrait pas un thé, {ou quelque chose} ?"),
   aimyon("小[ちい]さな傷[きず]{でも} 私[わたし]に見[み]せてよ",
@@ -245,7 +274,8 @@ point("N4", "Langage honorifique (敬語)", "お + base + になる élève l'ac
 point("N4", "〜がする", "Percevoir une odeur, un son, un goût, une impression : 匂い / 音 / 味 / 気 + がする.",
   modele("隣[となり]の部屋[へや]から音[おと]{がします}。", "{On entend du bruit} dans la pièce d'à côté."),
   aimyon("真夏[まなつ]の夜[よる]の匂[にお]い{がする}", "{Cela sent} la nuit de plein été.", "真夏の夜の匂いがする", 2019,
-    "匂いがする = « il y a une odeur de… ». Trois noms reliés par の : 真夏の夜の匂い."));
+    "匂いがする = « il y a une odeur de… ». Trois noms reliés par の : 真夏の夜の匂い."),
+  autre("けど 今[いま]で十分[じゅうぶん]な{気[き]がする}", "mais {j'ai l'impression} que maintenant, ça suffit.", "19歳になりたくない", 2015));
 point("N4", "〜かな", "Se demander à soi-même : « je me demande si… ».",
   modele("明日[あした]は晴[は]れる{かな}。", "{Je me demande s'}il fera beau demain."),
   aimyon("出会[であ]うことは可能[かのう]なの{かな}",
@@ -257,7 +287,9 @@ point("N4", "〜てほしい", "Vouloir que quelqu'un d'autre fasse quelque chos
   modele("もっとゆっくり{話[はな]してほしい}です。", "{J'aimerais que vous parliez} plus lentement."),
   aimyon("心[こころ]を読[よ]み{聞[き]かせて欲[ほ]しい}",
     "{je voudrais que tu me lises} ton cœur, comme un conte :", "ビーナスベルト", null,
-    "読み聞かせる (lire à voix haute pour quelqu'un) + てほしい."));
+    "読み聞かせる (lire à voix haute pour quelqu'un) + てほしい."),
+  autre("{わかってほしい} 全部[ぜんぶ]", "{Je voudrais que tu comprennes}, tout.", "わかってない", 2018),
+  autre("{思[おも]い出[だ]してほしい}よ", "{Je voudrais que tu} t'en souviennes.", "ジェニファー", 2017));
 point("N4", "〜ようにする", "« Faire en sorte de… », « s'efforcer de… ».",
   modele("毎日[まいにち]野菜[やさい]を{食[た]べるようにしています}。", "{Je m'efforce de manger} des légumes tous les jours."));
 point("N4", "〜たばかり", "« Venir tout juste de… ».",
@@ -277,7 +309,8 @@ point("N4", "だんだん", "« Peu à peu », « progressivement » : un change
   modele("{だんだん}暖[あたた]かくなってきました。", "Il se met à faire {peu à peu} plus doux."),
   aimyon("{だんだん}息[いき]もできなくなって",
     "{Peu à peu}, je n'arrive même plus à respirer,", "今夜このまま", 2018,
-    "だんだん : un changement progressif."));
+    "だんだん : un changement progressif."),
+  autre("{だんだん}ソファに沈[しず]んでいくだけ", "je m'enfonce {peu à peu} dans le canapé, c'est tout.", "愛を伝えたいだとか", 2017));
 point("N4", "どんどん", "« De plus en plus », « à toute allure » : un changement rapide et continu (だんだん est plus graduel).",
   modele("日本語[にほんご]が{どんどん}上手[じょうず]になる。", "Mon japonais s'améliore {à vue d'œil}."));
 point("N4", "〜ら", "Pluriel après un pronom : 彼ら « eux », 僕ら « nous ». Familier ; peut sembler rude envers quelqu'un.",
@@ -313,7 +346,8 @@ point("N4", "〜ていた", "Passé de 〜ている : « était en train de… �
   modele("その時[とき]、本[ほん]を{読[よ]んでいた}。", "À ce moment-là, je {lisais} un livre."),
   aimyon("涙[なみだ]こらえ{聞[き]いていた}のは 大好[だいす]きな五[いつ]つの音[おと]",
     "ce que {j'écoutais} en retenant mes larmes, c'étaient cinq sons que j'aime tant.", "夜行バス", 2015,
-    "聞いていた : passé de 聞いている, une action qui durait."));
+    "聞いていた : passé de 聞いている, une action qui durait."),
+  autre("この歌[うた]の結末[けつまつ]を{分[わ]かっていた}", "la fin de cette chanson, je la {connaissais}.", "炎曜日", 2024));
 point("N4", "に (fréquence)", "Période + に + nombre de fois : « … fois par… ».",
   modele("一週間[いっしゅうかん]{に}二回[にかい]泳[およ]ぎます。", "Je nage deux fois {par} semaine."));
 point("N4", "とうとう", "« Finalement », « pour finir », après une longue attente ou un long processus.",
@@ -343,17 +377,23 @@ point("N4", "〜くする / 〜にする (rendre)", "Adjectif en い → 〜く�
   modele("部屋[へや]を{きれいにしました}。", "J'ai {rangé} la chambre."),
   aimyon("ほろ酔[よ]いは 俺[おれ]を {ダメな男[おとこ]にする}",
     "L'ivresse légère {fait de moi un pauvre type}.", "ほろ酔い", 2015,
-    "A を B にする : « faire de A un B »."));
+    "A を B にする : « faire de A un B »."),
+  autre("{言葉[ことば]にする}ことで", "en {mettant} les choses {en mots},", "テレパしい", 2019),
+  autre("そんなものすり潰[つぶ]して{液体[えきたい]にする}", "ce genre de choses, je les broie et j'en {fais} du liquide.", "今日の芸術", 2016));
 point("N4", "〜くは", "Adjectif en い à la forme く + は : met l'adjectif en relief ou en contraste, surtout avant une négation.",
   modele("{高[たか]くは}ないが、安[やす]くもない。", "Ce n'est pas {vraiment cher}, mais pas bon marché non plus."),
   aimyon("{強[つよ]くは}なりたい でも弱[よわ]くもありたい",
     "{Forte}, je veux bien le devenir ; mais je veux aussi rester fragile.", "19歳になりたくない", 2015,
-    "強く + は : met l'adjectif en contraste avec 弱くも."));
+    "強く + は : met l'adjectif en contraste avec 弱くも."),
+  autre("{したくは}ないよ", "{Ça}, je n'ai pas envie de le faire.", "MIO", 2017),
+  autre("あるとは{信[しん]じたくは}ないんだよ", "je ne veux pas croire{, non,} qu'il y en ait.", "あのね", 2023));
 point("N4", "〜といい", "« J'espère que… », « ce serait bien que… » ; adressé à quelqu'un : « tu devrais… ».",
   modele("明日[あした]晴[は]れる{といい}ですね。", "{J'espère qu'}il fera beau demain."),
   aimyon("叶[かな]う{といい}けどなぁ",
     "{j'aimerais tant qu'}il se réalise…", "ラッキーカラー", 2024,
-    "叶う + といい : souhait, « ce serait bien que… »."));
+    "叶う + といい : souhait, « ce serait bien que… »."),
+  autre("{いるといいな} いるといいな", "{j'aimerais qu'il y ait} quelqu'un, {j'aimerais tant},", "皐月", 2022),
+  autre("死体[したい]が二[ふた]つに{ならないといいね} だから", "{Espérons qu'}il n'y aura pas deux cadavres, alors.", "好きって言ってよ", 2015));
 point("N4", "毎〜のように", "毎日のように, 毎週のように… : « presque chaque… ».",
   modele("{毎日[まいにち]のように}雨[あめ]が降[ふ]る。", "Il pleut {presque tous les jours}."));
 point("N4", "〜じゃないか", "« N'est-ce pas ? », « tu vois bien que… » : chercher l'accord, ou marquer la surprise ou le reproche.",
@@ -366,7 +406,8 @@ point("N4", "見える", "« On voit… », « être visible » ; aussi « avoir
   modele("窓[まど]から海[うみ]が{見[み]える}。", "De la fenêtre, {on voit} la mer."),
   aimyon("青[あお]く波打[なみう]つ海[うみ]が{見[み]えた}気[き]がした",
     "J'ai cru {voir} une mer bleue et houleuse.", "神秘の領域へ", 2022,
-    "見える : ce qui apparaît à la vue, sans qu'on le cherche."));
+    "見える : ce qui apparaît à la vue, sans qu'on le cherche."),
+  autre("潰[つぶ]してしまうから{見[み]えない}", "on les écrase, alors on ne les {voit} pas.", "スーパーガール", 2020));
 point("N4", "〜代", "Après une dizaine : tranche d'âge (二十代 « la vingtaine ») ; 年代 pour une décennie.",
   modele("母[はは]は{五十代[ごじゅうだい]}です。", "Ma mère a {la cinquantaine}."));
 point("N4", "かかる (temps, argent)", "« Prendre » (du temps), « coûter » (de l'argent).",
@@ -396,12 +437,15 @@ point("N4", "ずっと", "« Tout le temps », « sans arrêt », « depuis touj
   modele("朝[あさ]から{ずっと}雨[あめ]が降[ふ]っている。", "Il pleut {sans arrêt} depuis ce matin."),
   aimyon("君[きみ]が現[あらわ]れた時[とき]から{ずっと}",
     "depuis ton arrivée, {sans jamais cesser}.", "スケッチ", 2025,
-    "〜からずっと : « depuis…, sans interruption »."));
+    "〜からずっと : « depuis…, sans interruption »."),
+  autre("これからも{ずっと}内緒[ないしょ]ね", "ça restera notre secret, {pour toujours}.", "漂白", 2017),
+  autre("誰[だれ]かに{ずっと}ぎゅっと", "{toujours} serrée fort contre quelqu'un,", "ひかりもの", 2019));
 point("N4", "だいたい", "« À peu près », « dans l'ensemble », « la plupart du temps ».",
   modele("話[はなし]は{だいたい}分[わ]かりました。", "J'ai {à peu près} compris l'histoire."),
   aimyon("{だいたい}のことでは傷[きず]ついてきた",
     "J'ai été blessée par {à peu près tout} :", "ひかりもの", 2019,
-    "だいたいのこと : « la plupart des choses »."));
+    "だいたいのこと : « la plupart des choses »."),
+  autre("{だいたい}普通[ふつう]でいたいはずなのに", "{Au fond}, je voudrais juste être normal, pourtant,", "夢追いベンガル", 2019));
 point("N4", "〜の中で", "« Parmi… », « au sein de… » : désigne un élément à l'intérieur d'un groupe ; aussi « dans… » (un lieu).",
   modele("果物[くだもの]{の中[なか]で}何[なに]が一番[いちばん]好[す]きですか。", "{Parmi} les fruits, lequel préférez-vous ?"),
   aimyon("夢[ゆめ]{の中[なか]で}悪魔[あくま]が唱[とな]えた",
@@ -444,12 +488,14 @@ point("N4", "〜てくれない？ / 〜てもらえない？", "Demande famili�
   modele("ちょっと{手伝[てつだ]ってくれない}？", "{Tu ne voudrais pas m'aider} un peu ?"),
   aimyon("誰[だれ]か{拾[ひろ]ってくれん}かな",
     "Quelqu'un {ne viendrait pas me ramasser}, je me demande ?", "サラバ", 2020,
-    "拾って + くれん : くれない avec la négation familière ん, puis かな. Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."));
+    "拾って + くれん : くれない avec la négation familière ん, puis かな. Chanson du CD bonus « 風とリボン » (édition limitée de « おいしいパスタがあると聞いて », 2020) ; texte absent des sites de paroles, transcrit à la main et non vérifié sur une source publique."),
+  autre("一緒[いっしょ]にお風呂[ふろ]に{入[はい]ってくれない}の?", "{Tu ne veux plus} prendre ton bain avec moi ?", "おっぱい", 2015));
 point("N4", "〜のだろうか", "« Je me demande si… » : question que l'on se pose à soi-même.",
   modele("彼[かれ]は本当[ほんとう]に来[く]る{のだろうか}。", "Viendra-t-il vraiment, {je me le demande}."),
   aimyon("どこまでも楽[らく]になれる{のだろうか}",
     "tout deviendrait-il infiniment plus léger{, je me le demande} ?", "いちについて", 2025,
-    "のだろうか : question que l'on se pose à soi-même."));
+    "のだろうか : question que l'on se pose à soi-même."),
+  autre("変[へん]な呪文[じゅもん]が{消[き]えるのだろうか}", "cette étrange formule va-t-elle disparaître{, je me demande} ?", "初恋が泣いている", 2022));
 point("N4", "〜ていただけませんか", "Demande très polie (langage d'humilité) : « pourriez-vous… s'il vous plaît ? ».",
   modele("もう一度[いちど]{説明[せつめい]していただけませんか}。", "{Pourriez-vous m'expliquer} encore une fois ?"));
 point("N4", "ほかに", "« D'autre », « à part cela », « en plus ».",
@@ -462,14 +508,16 @@ point("N4", "そんなに", "« À ce point », « tant que ça » ; avec une n�
   modele("{そんなに}食[た]べられません。", "Je ne peux pas manger {autant que ça}."),
   aimyon("{そんなに}変[か]わってないのに",
     "et rien n'a {tellement} changé, pourtant.", "会いに行くのに", 2024,
-    "そんなに + négation : « pas tant que ça »."));
+    "そんなに + négation : « pas tant que ça »."),
+  autre("{そんなに}多[おお]くはいらないから", "je n'ai pas besoin de {tant} que ça", "今夜このまま", 2018));
 point("N4", "例えば", "« Par exemple ».",
   modele("{例[たと]えば}、寿司[すし]や天[てん]ぷらが好[す]きです。", "{Par exemple}, j'aime les sushis et les tempuras."));
 point("N4", "〜んだけど / 〜んですが", "Pose le contexte avant une demande ou une question, souvent en laissant la suite en suspens.",
   modele("ちょっと聞[き]きたい{んですが}。", "{C'est que} j'aurais une question…"),
   aimyon("幸[しあわ]せの味付[あじつ]けを調[しら]べてみた{んだけど}",
     "J'ai bien cherché comment assaisonner le bonheur{, mais voilà} :", "3636", 2022,
-    "んだけど pose le contexte avant ce qui suit."));
+    "んだけど pose le contexte avant ce qui suit."),
+  autre("って、話[はなし]{なんだけど}さ。", "Bref, c'est l'histoire{, mais voilà}.", "ら、のはなし", 2019));
 point("N4", "〜ないと", "« Il faut que… » : version familière et abrégée de 〜ないといけない.",
   modele("もう{帰[かえ]らないと}。", "{Il faut que je rentre}, maintenant."),
   aimyon("「人生[じんせい]は{楽[たの]しまないと}ネ!」",
@@ -479,12 +527,15 @@ point("N4", "〜かい", "Marque de question familière, d'un ton plutôt mascul
   modele("元気[げんき]{かい}？", "Ça va {?}"),
   aimyon("少[すこ]しだけいい{かい}?",
     "Juste un peu, tu veux bien{, dis} ?", "from 四階の角部屋", 2019,
-    "かい : marque de question familière."));
+    "かい : marque de question familière."),
+  autre("そこに{いるのかい}?", "Tu es là{, dis} ?", "ジェニファー", 2017));
 point("N4", "もし", "« Si jamais… » : annonce et renforce une condition (〜たら, 〜ば, 〜なら, 〜ても).",
   modele("{もし}雨[あめ]が降[ふ]ったら、行[い]きません。", "{Si jamais} il pleut, je n'irai pas."),
   aimyon("{もし}私[わたし]に彼氏[かれし]ができた冬休[ふゆやす]みは",
     "{Si jamais} j'ai un petit ami, ces vacances d'hiver-là,", "私に彼氏ができない理由", 2015,
-    "もし annonce l'hypothèse."));
+    "もし annonce l'hypothèse."),
+  autre("{もしも}この夜[よる]があの子[こ]を奪[うば]うなら", "{Si jamais} cette nuit me la prenait,", "初恋が泣いている", 2022),
+  autre("{もしも} 今僕[いまぼく]が", "{Si jamais}, maintenant, je…", "満月の夜なら", 2018));
 point("N4", "〜でできる / 〜からできる", "« Être fait en… », « être fait à partir de… ».",
   modele("この机[つくえ]は木[き]{でできています}。", "Ce bureau {est fait en} bois."));
 point("N4", "〜と〜と、どちらが", "« Entre… et…, lequel est le plus… ? ».",
@@ -508,7 +559,8 @@ point("N4", "〜に見える", "« Avoir l'air… », « paraître… ».",
   modele("彼[かれ]は元気[げんき]そう{に見[み]える}。", "Il {a l'air} en forme."),
   aimyon("いつになく遠[とお]く{遠[とお]くに見[み]える}",
     "{me paraît lointaine}, si lointaine, comme jamais.", "ハルノヒ", 2019,
-    "遠くに見える : « paraître loin »."));
+    "遠くに見える : « paraître loin »."),
+  autre("{遠[とお]くに見[み]える}", "{Tu me sembles} loin.", "桜が降る夜は", 2021));
 point("N4", "〜と見える", "« Il semble que… », « on dirait bien que… » : déduction à partir de ce que l'on constate.",
   modele("彼[かれ]は疲[つか]れている{と見[み]える}。", "{On dirait qu'}il est fatigué."));
 point("N4", "〜風", "Nom + 風 (lu ふう) : « de style… », « à la manière… ».",
@@ -523,12 +575,14 @@ point("N4", "それに", "« En plus », « et puis », « d'ailleurs ».",
   modele("この店[みせ]は安[やす]い。{それに}、おいしい。", "Ce restaurant est bon marché. {En plus}, c'est bon."),
   aimyon("{それに}割[わ]れてしまった目玉焼[めだまや]き",
     "{Et en plus}, un œuf au plat au jaune crevé.", "愛を伝えたいだとか", 2017,
-    "それに ajoute un élément à ce qui vient d'être dit."));
+    "それに ajoute un élément à ce qui vient d'être dit."),
+  autre("{それに}落[お]ち込[こ]んじゃって、ブルー", "{Et en plus}, ça me déprime, blue.", "強くなっちゃったんだ、ブルー", 2022));
 point("N4", "それで", "« C'est pourquoi », « du coup » ; en question : « et alors ? ».",
   modele("熱[ねつ]がありました。{それで}、学校[がっこう]を休[やす]みました。", "J'avais de la fièvre. {C'est pourquoi} j'ai manqué l'école."),
   aimyon("{それで}へらへら謝[あやま]ってきて",
     "{Et là-dessus} tu viens t'excuser avec ton sourire niais,", "お互い様やん", 2015,
-    "それで relie ce qui précède à sa suite : « et là-dessus », « du coup »."));
+    "それで relie ce qui précède à sa suite : « et là-dessus », « du coup »."),
+  autre("{それで}幸[さいわ]いです", "{Alors}, je serai heureuse.", "二人だけの国", 2019));
 point("N4", "それでも", "« Malgré cela », « et pourtant », « quand même ».",
   modele("雨[あめ]が降[ふ]っていた。{それでも}、出[で]かけた。", "Il pleuvait. Je suis sorti {quand même}."),
   aimyon("私[わたし]{それでも}恋[こい]をやめれない 女[おんな]の執念深[しゅうねんぶか]さよ",

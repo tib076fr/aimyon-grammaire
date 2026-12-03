@@ -9,6 +9,7 @@ const REGLAGES = {
   surlignage: { cle: "aimyon-grammaire:sans-surlignage", id: "reglage-surlignage" },
 };
 const CLE_LANGUE = "aimyon-grammaire:langue";
+const CLE_AUTRES = "aimyon-grammaire:autres-ouverts"; // "1" = extraits d'autres chansons dépliés
 const CLE_TITRES_REGLAGE = "aimyon-grammaire:titres"; // "international" ou "original"
 // Apparence, lue par theme.js : nom du groupe de boutons radio -> valeur par défaut
 const APPARENCE = { mode: "auto", ambiance: "souci", taille: "normal", police: "gothique" };
@@ -38,6 +39,7 @@ function afficherReglages() {
   for (const { cle, id } of Object.values(REGLAGES)) {
     document.getElementById(id).checked = lireReglage(cle) !== "1";
   }
+  document.getElementById("reglage-autres").checked = lireReglage(CLE_AUTRES) === "1";
   document.getElementById("reglage-titres").checked = lireReglage(CLE_TITRES_REGLAGE) === "international";
   for (const [nom, defaut] of Object.entries(APPARENCE)) {
     const valeur = lireReglage("aimyon-grammaire:" + nom) || defaut;
@@ -56,6 +58,9 @@ for (const { cle, id } of Object.values(REGLAGES)) {
     annoncer(ok);
   });
 }
+document.getElementById("reglage-autres").addEventListener("change", (e) => {
+  annoncer(ecrireReglage(CLE_AUTRES, e.target.checked ? "1" : null));
+});
 document.getElementById("reglage-titres").addEventListener("change", (e) => {
   annoncer(ecrireReglage(CLE_TITRES_REGLAGE, e.target.checked ? "international" : "original"));
 });
@@ -76,6 +81,7 @@ document.getElementById("reglages-defaut").addEventListener("click", () => {
   for (const { cle } of Object.values(REGLAGES)) ok = ecrireReglage(cle, null) && ok;
   ok = ecrireReglage(CLE_LANGUE, null) && ok;
   ok = ecrireReglage(CLE_TITRES_REGLAGE, null) && ok;
+  ok = ecrireReglage(CLE_AUTRES, null) && ok;
   for (const nom of Object.keys(APPARENCE)) ok = ecrireReglage("aimyon-grammaire:" + nom, null) && ok;
   window.appliquerApparence();
   appliquerFurigana(false);
