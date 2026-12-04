@@ -4,7 +4,7 @@
 point("N4", "〜なければならない", "Obligation : « il faut… », « je dois… ». Variante orale : 〜なきゃ.",
   modele("薬[くすり]を{飲[の]まなければなりません}。", "{Je dois prendre} mon médicament."),
   aimyon("{許[ゆる]していかなきゃ}",
-    "{il faudrait donc tout pardonner}.", "さながらロンリー", null,
+    "{il faudrait donc tout pardonner} ?", "さながらロンリー", null,
     "なきゃ est la contraction orale de なければ(ならない). 〜ていく indique une action qui se poursuit vers l'avenir."));
 point("N4", "〜なくてもいい", "Absence d'obligation : « ce n'est pas la peine de… ».",
   modele("明日[あした]は{来[こ]なくてもいい}です。", "Vous {n'avez pas besoin de venir} demain."),
@@ -439,7 +439,7 @@ point("N4", "ずっと", "« Tout le temps », « sans arrêt », « depuis touj
     "depuis ton arrivée, {sans jamais cesser}.", "スケッチ", 2025,
     "〜からずっと : « depuis…, sans interruption »."),
   autre("これからも{ずっと}内緒[ないしょ]ね", "ça restera notre secret, {pour toujours}.", "漂白", 2017),
-  autre("誰[だれ]かに{ずっと}ぎゅっと", "{toujours} serrée fort contre quelqu'un,", "ひかりもの", 2019));
+  autre("誰[だれ]かに{ずっと}ぎゅっと", "{toujours}, serré fort contre quelqu'un,", "ひかりもの", 2019));
 point("N4", "だいたい", "« À peu près », « dans l'ensemble », « la plupart du temps ».",
   modele("話[はなし]は{だいたい}分[わ]かりました。", "J'ai {à peu près} compris l'histoire."),
   aimyon("{だいたい}のことでは傷[きず]ついてきた",
@@ -517,7 +517,7 @@ point("N4", "〜んだけど / 〜んですが", "Pose le contexte avant une dem
   aimyon("幸[しあわ]せの味付[あじつ]けを調[しら]べてみた{んだけど}",
     "J'ai bien cherché comment assaisonner le bonheur{, mais voilà} :", "3636", 2022,
     "んだけど pose le contexte avant ce qui suit."),
-  autre("って、話[はなし]{なんだけど}さ。", "Bref, c'est l'histoire{, mais voilà}.", "ら、のはなし", 2019));
+  autre("って、話[はなし]{なんだけど}さ。", "… Voilà, c'est juste une histoire{, mais bon}.", "ら、のはなし", 2019));
 point("N4", "〜ないと", "« Il faut que… » : version familière et abrégée de 〜ないといけない.",
   modele("もう{帰[かえ]らないと}。", "{Il faut que je rentre}, maintenant."),
   aimyon("「人生[じんせい]は{楽[たの]しまないと}ネ!」",

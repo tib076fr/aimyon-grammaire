@@ -65,7 +65,7 @@ const CONTEXTE = {
   },
   "リズム64|何が分かるのか": {
     avant: { japonais: "あんたは誰[だれ]なの？", traduction: "Et toi, tu es qui ?" },
-    apres: { japonais: "インチキなんだよ", traduction: "Du vent, tout ça." }
+    apres: { japonais: "インチキなんだよ", traduction: "C'est de la triche, voilà." }
   },
   "スーパーガール|悲壮感や憂鬱も": {
     avant: { japonais: "僕[ぼく]は矛盾[むじゅん]と理屈[りくつ]で君[きみ]を締[し]め付[つ]けている", traduction: "Je t'enserre dans mes contradictions et mes raisonnements." },
@@ -179,7 +179,7 @@ const CONTEXTE = {
     apres: { japonais: "何[なん]だか生[い]きているって感[かん]じる", traduction: "tu me sembles, je ne sais pourquoi, plus vivant." }
   },
   "あのね|震えて何か言おうとしていた": {
-    avant: { japonais: "伸[の]びてく影[かげ]が少[すこ]しだけ", traduction: "L'ombre qui s'allongeait, un peu," },
+    avant: { japonais: "伸[の]びてく影[かげ]が少[すこ]しだけ", traduction: "L'ombre qui s'allonge, un tout petit peu," },
     apres: { japonais: "通[とお]り雨[あめ]は 君[きみ]の涙[なみだ]さえ", traduction: "L'averse m'aurait-elle caché jusqu'à tes larmes ?" }
   },
   "空の青さを知る人よ|一番弱い自分の影": {
@@ -210,7 +210,7 @@ const CONTEXTE = {
   },
   "おじゃまします|もう止められない": {
     avant: { japonais: "救[すく]えないところまでたどり着[つ]いたの", traduction: "Me voilà au point où plus rien ne peut être sauvé." },
-    apres: { japonais: "少[すこ]しずつ忍[しの]び、夜[よる]", traduction: "Peu à peu, à pas de loup, la nuit." }
+    apres: { japonais: "少[すこ]しずつ忍[しの]び、夜[よる]", traduction: "Peu à peu, à pas de loup, la nuit" }
   },
   "おじゃまします|覚悟はあると言うと嘘になる": {
     avant: { japonais: "今[いま]すぐそうする", traduction: "je le ferais sur-le-champ." },
@@ -222,7 +222,7 @@ const CONTEXTE = {
   },
   "あした世界が終わるとしても|抱えきれないものばかりで": {
     avant: { japonais: "やはり僕[ぼく]は1人[ひとり]では", traduction: "Décidément, moi, à moi seul," },
-    apres: { japonais: "強[つよ]くなれない身体[からだ]に", traduction: "et à ce corps qui ne sait pas être fort…" }
+    apres: { japonais: "強[つよ]くなれない身体[からだ]に", traduction: "et dans ce corps qui ne sait pas devenir fort…" }
   },
   "駅前喫茶ポプラ|話はやめよう": {
     avant: { japonais: "にっちもさっちも行[い]かないような", traduction: "Ces histoires qui ne mènent nulle part," },
@@ -249,7 +249,7 @@ const CONTEXTE = {
   },
   "ほろ酔い|忘れさせてくれ": {
     avant: { japonais: "今日[きょう]は酔[よ]いに酔[よ]ってお前[まえ]を", traduction: "Ce soir, ivre jusqu'à plus soif, toi," },
-    apres: { japonais: "行[い]きつけの店[みせ]で聞[き]いたよ", traduction: "Je l'ai appris au bar où j'ai mes habitudes." }
+    apres: { japonais: "行[い]きつけの店[みせ]で聞[き]いたよ", traduction: "Je l'ai appris au bar où j'ai mes habitudes :" }
   },
   "強がりました|通りすぎた過去の記憶に泣かされて": {
     avant: { japonais: "本当[ほんとう]の幸[しあわ]せを忘[わす]れてた", traduction: "J'en avais oublié le vrai bonheur." },
@@ -280,7 +280,7 @@ const CONTEXTE = {
   },
   "チカ|メモ書きは残しておいたでしょ": {
     avant: { japonais: "だから今[いま]のうちに会[あ]っておいてよ", traduction: "Alors viens me voir tant qu'il en est encore temps." },
-    apres: { japonais: "後[うし]ろ髪[がみ]を引[ひ]かれる思[おも]いで", traduction: "Si, le cœur tiré en arrière," }
+    apres: { japonais: "後[うし]ろ髪[がみ]を引[ひ]かれる思[おも]いで", traduction: "Si, déchirés de nous quitter," }
   },
   "チカ|あなたの為にもう尽くせないわ": {
     avant: { japonais: "きっとすぐ帰[かえ]れない", traduction: "Je ne rentrerai sûrement pas de sitôt." },
@@ -343,7 +343,7 @@ const CONTEXTE = {
   },
   "さよならの今日に|涙がでることは解る": {
     avant: { japonais: "河川敷[かせんしき]をなぞり歩[ある]く", traduction: "Je marche en suivant la berge." },
-    apres: { japonais: "気持[きも]ちが戻[もど]らないのも知[し]ってる", traduction: "Et je sais que le cœur ne reviendra pas." }
+    apres: { japonais: "気持[きも]ちが戻[もど]らないのも知[し]ってる", traduction: "Je sais aussi que mes sentiments ne reviendront pas." }
   },
   "さよならの今日に|できればやり直したいけれど": {
     avant: { japonais: "昨日[きのう]が戻[もど]らないのも知[し]ってる", traduction: "Je sais aussi qu'hier ne reviendra pas." },
@@ -409,7 +409,7 @@ const CONTEXTE = {
     apres: { japonais: "制御不能[せいぎょふのう] 結構[けっこう]不幸[ふこう]？", traduction: "Plus de contrôle. Plutôt malheureuse ?" }
   },
   "そんな風に生きている|どん底に落ちた女のふりして": {
-    avant: { japonais: "いつだって", traduction: "Quand on voudra." },
+    avant: { japonais: "いつだって", traduction: "Si cela te suffit, quand tu veux," },
     apres: { japonais: "適当[てきとう]に頭[あたま]を撫[な]でられ", traduction: "on me caresse distraitement la tête," }
   },
   "猫|出会うことは可能なのかな": {
@@ -501,14 +501,14 @@ const CONTEXTE = {
   },
   "君の夢を聞きながら、僕は笑えるアイデアを!|覚えたてのアイテムにも": {
     avant: { japonais: "眠[ねむ]たくなるまで遊[あそ]ぼう", traduction: "jouons jusqu'à tomber de sommeil." },
-    apres: { japonais: "飽[あ]きられちゃうくらい", traduction: "on finira par s'en lasser." }
+    apres: { japonais: "飽[あ]きられちゃうくらい", traduction: "jusqu'à s'en lasser." }
   },
   "君の夢を聞きながら、僕は笑えるアイデアを!|眠たくなるまで遊ぼう": {
     avant: { japonais: "伸[の]びた影[かげ]を追[お]いかけて", traduction: "À la poursuite de nos ombres qui s'allongent," },
     apres: { japonais: "覚[おぼ]えたてのアイテムにも", traduction: "Même les gadgets qu'on vient tout juste de découvrir," }
   },
   "愛の花|空が晴れずとも": {
-    avant: { japonais: "失[うしな]う未来[みらい]なんてこないで？", traduction: "Que ne vienne jamais l'avenir où on le perd." },
+    avant: { japonais: "失[うしな]う未来[みらい]なんてこないで？", traduction: "Que jamais ne vienne l'avenir où on le perd." },
     apres: { japonais: "愛[あい]を胸[むね]に祈[いの]るわ", traduction: "je prierai, l'amour au cœur." }
   },
   "愛の花|貴方の声が聴こえた気がする": {
@@ -517,7 +517,7 @@ const CONTEXTE = {
   },
   "愛の花|涙は枯れないわ": {
     avant: { japonais: "逢[あ]いに 逢[あ]いに来[き]て欲[ほ]しい", traduction: "viens, je voudrais que tu viennes me voir." },
-    apres: { japonais: "明日[あす]へと繋[つな]がる輪[わ]", traduction: "Un anneau qui relie à demain." }
+    apres: { japonais: "明日[あす]へと繋[つな]がる輪[わ]", traduction: "Un cercle qui nous relie à demain." }
   },
   "貴方解剖純愛歌 ～死ね～|あなたの最後の記憶は私であるはずよね": {
     avant: { japonais: "あなたの両目[りょうめ]をくり抜[ぬ]いて 私[わたし]のポッケに入[い]れたなら", traduction: "Si je t'arrachais les deux yeux pour les glisser dans ma poche," },
@@ -663,7 +663,7 @@ const CONTEXTE = {
     apres: { japonais: "で自信[じしん]がないの 今日[きょう]もこたつにうずくまる", traduction: "Et je manque d'assurance : aujourd'hui encore, je me blottis sous le kotatsu." }
   },
   "私に彼氏ができない理由|もうバレンタイン誰かにあげたい": {
-    avant: { japonais: "極度[きょくど]の人見知[ひとみし]りと 好[す]きな人[ひと]に気[き]づかない鈍感[どんかん]さかな?", traduction: "une timidité extrême, et cette lenteur à remarquer qui me plaît, peut-être ?" },
+    avant: { japonais: "極度[きょくど]の人見知[ひとみし]りと 好[す]きな人[ひと]に気[き]づかない鈍感[どんかん]さかな?", traduction: "une timidité extrême, et cet aveuglement qui m'empêche de voir qui j'aime, peut-être ?" },
     apres: { japonais: "私[わたし]にも今年[ことし]は愛[あい]する人[ひと]が", traduction: "Que cette année, pour moi aussi, quelqu'un à aimer" }
   },
   "私に彼氏ができない理由|もし私に彼氏ができた冬休みは": {
@@ -695,7 +695,7 @@ const CONTEXTE = {
     apres: { japonais: "誰[だれ]かと思[おも]えば運命[うんめい]の", traduction: "Je me demandais qui c'était : c'est le destin" }
   },
   "猫|昨日のことなど幻だと思おう": {
-    avant: { japonais: "家[いえ]まで帰[かえ]ろう 1人[ひとり]で帰[かえ]ろう", traduction: "Rentrons à la maison, rentrons seul." },
+    avant: { japonais: "家[いえ]まで帰[かえ]ろう 1人[ひとり]で帰[かえ]ろう", traduction: "Rentrer à la maison, rentrer seul." },
     apres: { japonais: "君[きみ]の顔[かお]なんて忘[わす]れてやるさ", traduction: "Ton visage, je l'oublierai, tu vas voir." }
   },
   "猫|猫になってでも現れてほしい": {
@@ -750,7 +750,7 @@ const CONTEXTE = {
   },
   "初恋が泣いている|夢の中で悪魔が唱えた": {
     avant: { japonais: "聞[き]こえてくる", traduction: "que j'entends monter," },
-    apres: { japonais: "変[へん]な呪文[じゅもん]が消[き]えるのだろうか", traduction: "cette étrange formule, quand s'effacera-t-elle ?" }
+    apres: { japonais: "変[へん]な呪文[じゅもん]が消[き]えるのだろうか", traduction: "cette étrange formule va-t-elle enfin s'effacer ?" }
   },
   "会いに行くのに|そんなに変わってないのに": {
     avant: { japonais: "あんなに近[ちか]くにいたのに", traduction: "Nous étions pourtant si proches," },
@@ -762,7 +762,7 @@ const CONTEXTE = {
   },
   "さながらロンリー|人生は楽しまないとネ!": {
     avant: { japonais: "「Let's go party night!」", traduction: "« Let's go party night ! »" },
-    apres: { japonais: "誰[だれ]かが言[い]った台詞[せりふ]になんかイラつくな", traduction: "Je ne sais pas pourquoi, la phrase de quelqu'un m'agace." }
+    apres: { japonais: "誰[だれ]かが言[い]った台詞[せりふ]になんかイラつくな", traduction: "Ces mots lancés par quelqu'un, je ne sais pourquoi, m'agacent." }
   },
   "from 四階の角部屋|少しだけいいかい?": {
     avant: { japonais: "from 四階[よんかい]の角部屋[かどべや]", traduction: "Depuis la chambre d'angle, au quatrième." },
@@ -794,7 +794,7 @@ const CONTEXTE = {
   },
   "スーパーガール|それでも君の世界とは離れがたい": {
     avant: { japonais: "僕[ぼく]は尖[とが]った台詞[せりふ]で君[きみ]を斬[き]りつけたりしているんだ", traduction: "Moi, je te lacère de répliques acérées." },
-    apres: { japonais: "僕[ぼく]は矛盾[むじゅん]と理屈[りくつ]で君[きみ]を締[し]め付[つ]けている", traduction: "Je t'enserre de contradictions et de raisonnements." }
+    apres: { japonais: "僕[ぼく]は矛盾[むじゅん]と理屈[りくつ]で君[きみ]を締[し]め付[つ]けている", traduction: "Je t'enserre dans mes contradictions et mes raisonnements." }
   },
   "満月の夜なら|イエスかノーかは別として": {
     avant: { japonais: "僕[ぼく]は見逃[みのが]さない", traduction: "je ne le laisse pas passer." },
@@ -805,7 +805,7 @@ const CONTEXTE = {
     apres: { japonais: "「ヘイ彼女[かのじょ] お茶[ちゃ]しない?」", traduction: "« Hé, mademoiselle, on va boire un thé ? »" }
   },
   "ねむい|洗濯物かなりめんどくさい": {
-    avant: { japonais: "なんで回[まわ]したんだろう", traduction: "Pourquoi ai-je lancé la machine ?" },
+    avant: { japonais: "なんで回[まわ]したんだろう", traduction: "Pourquoi ai-je lancé une lessive ?" },
     apres: { japonais: "彼[かれ]が脱[ぬ]いだ下着[したぎ]も", traduction: "Ses sous-vêtements qu'il a laissés là," }
   },
   "君はロックを聴かない|さあ腰を下ろしてよ": {
@@ -853,7 +853,7 @@ const CONTEXTE = {
     apres: { japonais: "ふたりで ふたりで", traduction: "tous les deux, tous les deux," }
   },
   "おばけがでるぞ|暗闇の中を": {
-    avant: { japonais: "おばけがでるぞ", traduction: "Un fantôme va sortir !" },
+    avant: { japonais: "おばけがでるぞ", traduction: "Un fantôme va surgir !" },
     apres: { japonais: "てかり ひかり", traduction: "ça luit, ça brille." }
   },
   "好きって言ってよ|貴方が謝らないかぎり私はあの子を狙い続ける": {
@@ -890,7 +890,7 @@ const CONTEXTE = {
   },
   "強くなっちゃったんだ、ブルー|1ミリたりとも揺れない": {
     avant: { japonais: "ジャックな心[こころ]", traduction: "Mon cœur de « Jack »" },
-    apres: { japonais: "それに落[お]ち込[こ]んじゃって、ブルー", traduction: "Et ça me déprime : blues." }
+    apres: { japonais: "それに落[お]ち込[こ]んじゃって、ブルー", traduction: "Et en plus, ça me déprime, blue." }
   },
   "憧れてきたんだ|ギターをまた握らせてやろう": {
     avant: { japonais: "掘[ほ]り起[お]こせ 掘[ほ]り起[お]こそう", traduction: "Déterrez-le, déterrons-le," },
@@ -948,11 +948,11 @@ const CONTEXTE = {
   },
   "from 四階の角部屋|触れてもいいかい?": {
     avant: { japonais: "少[すこ]しだけいいかい?", traduction: "Juste un peu, tu veux bien, dis ?" },
-    apres: { japonais: "from クソ野郎[やろう]の馬鹿野郎[ばかやろう]の手[て]の中[なか]", traduction: "From : la main d'un salaud, d'un abruti." }
+    apres: { japonais: "from クソ野郎[やろう]の馬鹿野郎[ばかやろう]の手[て]の中[なか]", traduction: "From : entre les mains d'un salaud, d'un crétin." }
   },
   "スケッチ|そんな事言ってもいいのかな": {
-    avant: { japonais: "嫌[いや]だって言[い]えるの?", traduction: "Est-ce que je pourrais dire « non » ?" },
-    apres: { japonais: "誰[だれ]かと思[おも]えば後悔[こうかい]の", traduction: "Et voilà que les pas du regret" }
+    avant: { japonais: "嫌[いや]だって言[い]えるの?", traduction: "Pourrais-je dire « je ne veux pas » ?" },
+    apres: { japonais: "誰[だれ]かと思[おも]えば後悔[こうかい]の", traduction: "Je me demandais qui c'était : les pas du regret" }
   },
   "ペルソナの記憶|忘れたい日のこと": {
     avant: { japonais: "そんなんしかない", traduction: "il n'y a que ça." },
@@ -964,7 +964,7 @@ const CONTEXTE = {
   },
   "シガレット|味わいましょう": {
     avant: { japonais: "もう仕方[しかた]なく身体[からだ]を投[な]げやるのです", traduction: "Alors, faute de mieux, je m'abandonne." },
-    apres: { japonais: "苦味[にがみ]も旨味[うまみ]も涙[なみだ]も笑[わら]いも", traduction: "L'amertume, la saveur, les larmes, les rires." }
+    apres: { japonais: "苦味[にがみ]も旨味[うまみ]も涙[なみだ]も笑[わら]いも", traduction: "L'amertume et la saveur, les larmes et les rires." }
   },
   "ユラユラ|心熱く溶け合いましょう": {
     avant: { japonais: "だから今日[きょう]も帰[かえ]ってきて", traduction: "Alors aujourd'hui encore, rentre à la maison," },
@@ -975,11 +975,11 @@ const CONTEXTE = {
     apres: { japonais: "心[こころ]の傷[きず]も酷[ひど]い言葉[ことば]も", traduction: "Les blessures du cœur, les mots cruels aussi…" }
   },
   "ポプリの葉|思い出があるよな": {
-    avant: { japonais: "まだだって 捨[す]てきれない", traduction: "Encore maintenant, je n'arrive pas à jeter" },
+    avant: { japonais: "まだだって 捨[す]てきれない", traduction: "Que je n'arrive toujours pas à jeter," },
     apres: { japonais: "もう一度[いちど] もう一度[いちど]", traduction: "Encore une fois, encore une fois," }
   },
   "マシマロ|神様がいたんだな": {
-    avant: { japonais: "チョコレイトで汚[よご]したい", traduction: "J'ai envie de te salir de chocolat." },
+    avant: { japonais: "チョコレイトで汚[よご]したい", traduction: "Je voudrais les barbouiller de chocolat." },
     apres: { japonais: "冴[さ]えないこの僕[ぼく]の身体[からだ]にも", traduction: "Même dans mon corps si terne…" }
   },
   "インタビュー|よく眠る前に唱えた": {
@@ -1008,7 +1008,7 @@ const CONTEXTE = {
   },
   "愛を知るまでは|あー、まだ咲ききれない": {
     avant: { japonais: "見[み]なくていいと 自分[じぶん]に言[い]い聞[き]かせた", traduction: "Je me suis dit de ne pas le regarder." },
-    apres: { japonais: "花[はな]のような毎日[まいにち]だなぁ", traduction: "Des journées comme une fleur." }
+    apres: { japonais: "花[はな]のような毎日[まいにち]だなぁ", traduction: "Mes journées sont comme une fleur pas encore éclose." }
   },
   "君のこゝろ|まだまだまだまだ見えない": {
     apres: { japonais: "君[きみ]のこゝろが", traduction: "ton cœur." }
@@ -1022,7 +1022,7 @@ const CONTEXTE = {
     apres: { japonais: "笑[わら]っているふりが得意[とくい]になっちゃった", traduction: "Je suis devenue douée pour faire semblant de rire." }
   },
   "ふたりの世界|コーヒーは分かってたつもりなのに": {
-    avant: { japonais: "私[わたし]あなたがいつもコンビニで買[か]う", traduction: "Toi, au konbini, tu achètes toujours" },
+    avant: { japonais: "私[わたし]あなたがいつもコンビニで買[か]う", traduction: "Moi, ce que tu prends toujours au konbini," },
     apres: { japonais: "間違[まちが]えちゃったことがショックで", traduction: "Je suis sous le choc de m'être trompée." }
   },
   "彼氏有無|デートのつもりじゃなかったのに": {
@@ -1050,7 +1050,7 @@ const CONTEXTE = {
     apres: { japonais: "私[わたし]じゃないの あれはもう", traduction: "Ce n'est pas moi, ça, plus maintenant." }
   },
   "ハルノヒ|優しさに甘えすぎて": {
-    avant: { japonais: "いけないような気[き]がしたよ", traduction: "J'ai eu l'impression que ce n'était pas bien." },
+    avant: { japonais: "いけないような気[き]がしたよ", traduction: "J'ai senti qu'il fallait être franc." },
     apres: { japonais: "怯[おび]えすぎた男[おとこ]の背中[せなか]に", traduction: "Sur le dos d'un homme qui a eu bien trop peur," }
   },
   "ねむい|なんで回したんだろう": {
@@ -1082,7 +1082,7 @@ const CONTEXTE = {
   },
   "生きていたんだよな|今ある命を精一杯生きなさいなんて": {
     avant: { japonais: "消[き]えたくなっちゃうのかな", traduction: "Est-ce pour ça qu'on a envie de disparaître ?" },
-    apres: { japonais: "綺麗事[きれいごと]だな。", traduction: "Ce sont de belles paroles." }
+    apres: { japonais: "綺麗事[きれいごと]だな。", traduction: "Belles paroles, que tout ça." }
   },
   "風のささやき|ああ今日は泣いてみようかな": {
     avant: { japonais: "散歩[さんぽ]に行[い]くのも命[いのち]がけだな", traduction: "Même aller me promener, c'est risquer ma vie." },
@@ -1117,7 +1117,7 @@ const CONTEXTE = {
     apres: { japonais: "真夏[まなつ]の夜[よる]の匂[にお]いがする", traduction: "Cela sent la nuit de plein été." }
   },
   "愛を知るまでは|夢で終わる夢ならば": {
-    avant: { japonais: "幾千年[いくせんねん]の輝[かがや]きを失[うしな]いそう", traduction: "Elle semble perdre son éclat de plusieurs millénaires." },
+    avant: { japonais: "幾千年[いくせんねん]の輝[かがや]きを失[うしな]いそう", traduction: "Elle semble perdre son éclat millénaire." },
     apres: { japonais: "見[み]なくていいと 自分[じぶん]に言[い]い聞[き]かせた", traduction: "Je me suis dit de ne pas le regarder." }
   },
   "あなたのために|涙流しても乾いてしまう": {
@@ -1141,7 +1141,7 @@ const CONTEXTE = {
     apres: { japonais: "それはもう優[やさ]しさじゃない", traduction: "ce n'est déjà plus de la gentillesse." }
   },
   "おじゃまします|待っているかもしれないけど": {
-    avant: { japonais: "嘘[うそ]みたいな結末[けつまつ]が", traduction: "Une fin qui semble irréelle" },
+    avant: { japonais: "嘘[うそ]みたいな結末[けつまつ]が", traduction: "Une fin à peine croyable" },
     apres: { japonais: "鍵[かぎ]を開[あ]け息[いき]を飲[の]む", traduction: "J'ouvre la serrure et je retiens mon souffle." }
   },
   "森のくまさん|私もすぐに乗り換えるかもしれないよ？": {
@@ -1154,7 +1154,7 @@ const CONTEXTE = {
   },
   "真夏の夜の匂いがする|最高の財宝がきっとここにあるはず": {
     avant: { japonais: "根拠[こんきょ]のない台詞[せりふ]に騙[だま]されたら最期[さいご]", traduction: "Se laisser prendre à des paroles sans fondement, et c'est la fin." },
-    apres: { japonais: "フラつく脚[あし]が不思議[ふしぎ]とお菓子[かし]な家[うち]へ", traduction: "Mes jambes chancelantes, curieusement, vers la maison en sucreries." }
+    apres: { japonais: "フラつく脚[あし]が不思議[ふしぎ]とお菓子[かし]な家[うち]へ", traduction: "Mes jambes chancelantes m'emmènent, curieusement, vers une drôle de maison en sucreries." }
   },
   "ほろ酔い|酒と俺は気が合うらしい": {
     avant: { japonais: "タバコはやめれず灰皿[はいざら]は溢[あふ]れ", traduction: "Je n'arrive pas à arrêter la cigarette, le cendrier déborde." },
@@ -1170,14 +1170,14 @@ const CONTEXTE = {
   },
   "リズム64|迷いながら": {
     avant: { japonais: "選[えら]んできた 今[いま]までも", traduction: "J'ai choisi, jusqu'à présent," },
-    apres: { japonais: "そうやって ひとつ 犠牲[ぎせい]を作[つく]らなきゃ", traduction: "Comme ça, il faut faire un sacrifice." }
+    apres: { japonais: "そうやって ひとつ 犠牲[ぎせい]を作[つく]らなきゃ", traduction: "C'est ainsi : il faut toujours sacrifier quelque chose." }
   },
   "あなたのために|好きとしか書いてないのにな": {
     avant: { japonais: "嫌[きら]いと投[な]げた携帯[けいたい]には", traduction: "Le téléphone que j'ai jeté en criant « je te déteste »," },
     apres: { japonais: "あなたのためにのばした髪[かみ]は", traduction: "Mes cheveux, que j'ai laissés pousser pour toi," }
   },
   "葵|知らない間に潰されそうな": {
-    avant: { japonais: "汗[あせ]かいて大人[おとな]になった", traduction: "J'ai transpiré et je suis devenu adulte." },
+    avant: { japonais: "汗[あせ]かいて大人[おとな]になった", traduction: "À force de sueur, je suis devenu adulte." },
     apres: { japonais: "幸[しあわ]せや野[の]に芽吹[めぶ]く花[はな]が", traduction: "Le bonheur, et les fleurs qui bourgeonnent dans les champs," }
   },
   "炎曜日|肉食系のその喋り方とか": {
@@ -1190,7 +1190,7 @@ const CONTEXTE = {
   },
   "わかってない|わかってほしい全部": {
     avant: { japonais: "わかってないの全部[ぜんぶ] あなた", traduction: "Tu ne comprends rien, toi, à rien." },
-    apres: { japonais: "だって 今[いま]の私[わたし]は嘘[うそ]の私[わたし]よ", traduction: "Parce que la moi d'aujourd'hui est une fausse moi." }
+    apres: { japonais: "だって 今[いま]の私[わたし]は嘘[うそ]の私[わたし]よ", traduction: "Car celle que je suis aujourd'hui n'est qu'une fausse moi." }
   },
   "ジェニファー|思い出してほしいよ": {
     avant: { japonais: "君[きみ]の胸[むね]の中[なか]でもいつか", traduction: "Un jour, dans ton cœur aussi," },
@@ -1230,7 +1230,7 @@ const CONTEXTE = {
   },
   "スーパーガール|潰してしまうから見えない": {
     avant: { japonais: "罪悪感[ざいあくかん]や重圧[じゅうあつ]も2人[ふたり]の汗[あせ]で流[なが]して", traduction: "La culpabilité, la pression aussi, on les lave dans notre sueur à deux," },
-    apres: { japonais: "都合[つごう]よくて笑[わら]えちゃうのは", traduction: "Si ça m'arrange au point que j'en ris," }
+    apres: { japonais: "都合[つごう]よくて笑[わら]えちゃうのは", traduction: "C'est si commode que j'en rirais :" }
   },
   "漂白|これからもずっと内緒ね": {
     avant: { japonais: "私[わたし]との秘密[ひみつ]は", traduction: "Nos secrets à nous deux," },
@@ -1238,7 +1238,7 @@ const CONTEXTE = {
   },
   "ひかりもの|誰かにずっとぎゅっと": {
     avant: { japonais: "私[わたし]の身体[からだ]が", traduction: "Si mon corps" },
-    apres: { japonais: "触[ふ]れていたなら", traduction: "était resté ainsi," }
+    apres: { japonais: "触[ふ]れていたなら", traduction: "avait pu rester ainsi," }
   },
   "夢追いベンガル|だいたい普通でいたいはずなのに": {
     avant: { japonais: "ああ 今日[きょう]も愛[あい]されない", traduction: "Ah, aujourd'hui encore, je ne suis pas aimé." },
@@ -1253,12 +1253,12 @@ const CONTEXTE = {
     apres: { japonais: "初恋[はつこい]が泣[な]いている", traduction: "Mon premier amour pleure." }
   },
   "今夜このまま|そんなに多くはいらないから": {
-    avant: { japonais: "自暴自棄[じぼうじき] です。", traduction: "Je suis désespérée." },
+    avant: { japonais: "自暴自棄[じぼうじき] です。", traduction: "Je m'abandonne au désespoir." },
     apres: { japonais: "幸[しあわ]せの横棒[よこぼう]ひとつくらいで", traduction: "Juste un petit trait de bonheur en plus, ça me suffirait." }
   },
   "ら、のはなし|って、話なんだけどさ。": {
     avant: { japonais: "黙[だま]って見[み]てるのは嫌[いや]だから", traduction: "Je ne veux pas regarder ça sans rien dire," },
-    apres: { japonais: "これってやっぱり気持[きも]ち悪[わる]いかな", traduction: "C'est quand même un peu bizarre, non ?" }
+    apres: { japonais: "これってやっぱり気持[きも]ち悪[わる]いかな", traduction: "C'est quand même un peu malsain, non ?" }
   },
   "ジェニファー|そこにいるのかい?": {
     avant: { japonais: "クスクスと笑[わら]うのはどいつだい?", traduction: "Qui donc est-ce qui ricane, hein ?" },
@@ -1286,7 +1286,7 @@ const CONTEXTE = {
   },
   "あなたのために|あなたのために泣いた夜": {
     avant: { japonais: "あなたのために変[か]えた過去[かこ]", traduction: "Le passé que j'ai changé pour toi," },
-    apres: { japonais: "あなたのために悩[なや]んだ今日[きょう]", traduction: "Aujourd'hui, où je me suis tourmentée pour toi." }
+    apres: { japonais: "あなたのために悩[なや]んだ今日[きょう]", traduction: "cet aujourd'hui où je me suis tourmentée pour toi." }
   },
   "二人だけの国|刺さったまま溶けあいたいわ": {
     avant: { japonais: "深[ふか]く深[ふか]く", traduction: "Profondément, profondément," },
@@ -1297,15 +1297,15 @@ const CONTEXTE = {
     apres: { japonais: "目[め]を閉[と]じているんだもの", traduction: "puisque tu as les yeux clos." }
   },
   "さながらロンリー|叶わないことだらけ": {
-    avant: { japonais: "チャンスを探[さが]してる", traduction: "Je cherche une chance." },
-    apres: { japonais: "結[むす]べない糸[いと]切[き]れて", traduction: "Les fils qu'on ne peut pas nouer se sont rompus." }
+    avant: { japonais: "チャンスを探[さが]してる", traduction: "Je cherche ma chance." },
+    apres: { japonais: "結[むす]べない糸[いと]切[き]れて", traduction: "Les fils impossibles à nouer se sont rompus." }
   },
   "ナウなヤングにバカウケするのは当たり前だのクラッ歌|この街はどこに行ってもカワイコチャンだらけ": {
     avant: { japonais: "エッチスケッチワンタッチ", traduction: "« Ecchi, sketch, one touch » (vieille formule rigolote)," },
     apres: { japonais: "この星[ほし]は 増[ふ]やしすぎてるアイドルを", traduction: "Cette planète fabrique trop d'idoles." }
   },
   "RING DING|好きな人の前ではわんわん泣くくせに": {
-    avant: { japonais: "泣[な]き顔[がお]見[み]せたくないとか嘘[うそ]つき泥棒[どろぼう]のはじまり", traduction: "Ne pas vouloir montrer son visage en larmes, c'est le début du mensonge et du vol." },
+    avant: { japonais: "泣[な]き顔[がお]見[み]せたくないとか嘘[うそ]つき泥棒[どろぼう]のはじまり", traduction: "Refuser de montrer tes larmes, c'est mentir — et qui ment finira par voler." },
     apres: { japonais: "ぶりっ子[こ]かよ", traduction: "Tu joues les ingénues, ou quoi ?" }
   },
   "1995|歌いたいことなんだっけ": {
@@ -1317,11 +1317,11 @@ const CONTEXTE = {
     apres: { japonais: "白[しろ]い花[はな]をそっと添[そ]えるから", traduction: "car je déposerai doucement une fleur blanche." }
   },
   "ペルソナの記憶|憎むべきじゃないけど": {
-    avant: { japonais: "戻[もど]れない日[ひ]のこと", traduction: "Les jours où l'on ne peut pas revenir," },
+    avant: { japonais: "戻[もど]れない日[ひ]のこと", traduction: "Les jours vers lesquels on ne peut revenir," },
     apres: { japonais: "今[いま]の私[わたし]にできること", traduction: "Ce que je peux faire, moi, aujourd'hui," }
   },
   "チカ|だから今のうちに会っておいてよ": {
-    avant: { japonais: "可愛[かわい]くなって綺麗[きれい]になるの", traduction: "Je vais devenir mignonne et belle." },
+    avant: { japonais: "可愛[かわい]くなって綺麗[きれい]になるの", traduction: "… devient plus jolie, plus belle." },
     apres: { japonais: "メモ書[が]きは残[のこ]しておいたでしょ", traduction: "Je t'ai bien laissé un mot, non ?" }
   },
   "猫にジェラシー|初めての時くらい痛い": {
@@ -1345,15 +1345,15 @@ const CONTEXTE = {
     apres: { japonais: "どこかで聞[き]いた噂話[うわさばなし]に悩[なや]まされて", traduction: "Tourmentée par une rumeur entendue quelque part," }
   },
   "マリーゴールド|同じでありますように": {
-    avant: { japonais: "2人[ふたり]の想[おも]いが", traduction: "Que nos sentiments à tous les deux" },
+    avant: { japonais: "2人[ふたり]の想[おも]いが", traduction: "Ce que l'on ressent, toi et moi :" },
     apres: { japonais: "麦[むぎ]わらの帽子[ぼうし]の君[きみ]が", traduction: "Toi, avec ton chapeau de paille," }
   },
   "インタビュー|ちゃんと笑えていたのが自分です": {
     avant: { japonais: "事実[じじつ]上[じょう]の負[ま]け感[かん]じた時[とき]だって", traduction: "même quand je me sentais vaincu, de fait," },
-    apres: { japonais: "大人[おとな]だね", traduction: "Quel adulte, hein." }
+    apres: { japonais: "大人[おとな]だね", traduction: "« Comme tu es adulte ! »" }
   },
   "プレゼント|その背中にはいつだって": {
-    avant: { japonais: "愛[あい]を作[つく]っている", traduction: "fabriquent de l'amour." },
+    avant: { japonais: "愛[あい]を作[つく]っている", traduction: "se fabrique l'amour." },
     apres: { japonais: "立[た]ち上[あ]がれる呪文[じゅもん]を一[ひと]つ", traduction: "Une formule magique pour te relever." }
   },
   "インタビュー|事実上の負け感じた時だって": {
@@ -1361,7 +1361,8 @@ const CONTEXTE = {
     apres: { japonais: "ちゃんと笑[わら]えていたのが自分[じぶん]です", traduction: "c'était moi, celui qui arrivait à sourire comme il faut." }
   },
   "分かってくれよ|公園で泣いてるんだってね": {
-    avant: { japonais: "君[きみ]はケンカした夜[よる]に", traduction: "Le soir où l'on s'est disputés, toi," }
+    avant: { japonais: "君[きみ]はケンカした夜[よる]に", traduction: "Le soir où l'on s'est disputés, toi," },
+    apres: { japonais: "風[かぜ]の噂[うわさ]で聞[き]いたよ 僕[ぼく]にどうしっろて言[い]うの？", traduction: "Je l'ai su par ouï-dire ; que veux-tu que j'y fasse ?" }
   },
   "あした世界が終わるとしても|失うものが君だとしたら": {
     avant: { japonais: "最悪[さいあく]でも、僕[ぼく]だけはここにいるから", traduction: "Au pire, moi, en tout cas, je serai là." },
@@ -1388,8 +1389,8 @@ const CONTEXTE = {
     apres: { japonais: "回[まわ]り出[だ]す 襲[おそ]いかかる", traduction: "Ils se mettent à tourner, ils se jettent sur moi," }
   },
   "さよならの今日に|それなら辞めてしまいたいけれど": {
-    avant: { japonais: "気持[きも]ちが戻[もど]らないのも知[し]ってる", traduction: "Et je sais que le cœur ne reviendra pas." },
-    apres: { japonais: "残[のこ]された何[なに]かで今[いま]が変[か]わるなら", traduction: "Si quelque chose qui reste pouvait changer le présent," }
+    avant: { japonais: "気持[きも]ちが戻[もど]らないのも知[し]ってる", traduction: "Je sais aussi que mes sentiments ne reviendront pas." },
+    apres: { japonais: "残[のこ]された何[なに]かで今[いま]が変[か]わるなら", traduction: "Si ce qui me reste pouvait changer le présent," }
   },
   "どうせ死ぬなら|それなら私も来世が楽しみになる": {
     avant: { japonais: "HAPPYを歌[うた]って", traduction: "Chante « HAPPY »," },
@@ -1404,11 +1405,11 @@ const CONTEXTE = {
     apres: { japonais: "親[おや]にだって心配[しんぱい]もかけてる 大丈夫[だいじょうぶ]が口癖[くちぐせ]", traduction: "J'inquiète même mes parents ; « ça va » est devenu mon refrain." }
   },
   "die die die|いつの間にか腐ってるし": {
-    avant: { japonais: "やっぱもう私[わたし]達[たち]", traduction: "Finalement, nous deux, c'est déjà" },
+    avant: { japonais: "やっぱもう私[わたし]達[たち]", traduction: "Finalement, nous deux, déjà," },
     apres: { japonais: "そんな関係[かんけい]になっちゃってる", traduction: "Voilà le genre de relation qu'on est devenus." }
   },
   "ざらめ|進みたいそれなのに脅されている": {
-    avant: { japonais: "そう唱[とな]えて また 閉[と]じ込[こ]める", traduction: "Je me répète ça, et de nouveau je m'enferme." },
+    avant: { japonais: "そう唱[とな]えて また 閉[と]じ込[こ]める", traduction: "Je me le récite comme une formule, et j'enferme tout à nouveau." },
     apres: { japonais: "今[いま]闘[たたか]うべきものは 呪[のろ]われた自分[じぶん]の身体[からだ]", traduction: "Ce que je dois combattre maintenant, c'est mon propre corps maudit." }
   },
   "わかってない|私でしかないよ": {
@@ -1416,8 +1417,8 @@ const CONTEXTE = {
     apres: { japonais: "わかってない わかってない", traduction: "Tu ne comprends pas, tu ne comprends pas." }
   },
   "君はロックを聴かない|埃まみれドーナツ盤には": {
-    avant: { japonais: "僕[ぼく]なりの精一杯[せいいっぱい]", traduction: "Mon maximum, à ma façon." },
-    apres: { japonais: "あの日[ひ]の夢[ゆめ]が踊[おど]る", traduction: "Les rêves de ce jour-là dansent." }
+    avant: { japonais: "僕[ぼく]なりの精一杯[せいいっぱい]", traduction: "Je fais de mon mieux, à ma façon." },
+    apres: { japonais: "あの日[ひ]の夢[ゆめ]が踊[おど]る", traduction: "dansent les rêves de ce jour-là." }
   },
   "栞|うつむいてるくらいがちょうどいい": {
     avant: { japonais: "｢ちょっといたい もっといたい ずっといたいのにな｣", traduction: "« Rester un peu, rester plus, rester toujours… j'aimerais tant. »" },

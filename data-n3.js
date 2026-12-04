@@ -500,7 +500,7 @@ point("N3", "〜ずつ", "Après une quantité : « … chacun », « … à la 
   aimyon("少[すこ]し{ずつ}変[か]わっていったね",
     "tu as changé{, petit à petit}.", "MIO", 2017,
     "少しずつ : « petit à petit »."),
-  autre("{少[すこ]しずつ}忍[しの]び、夜[よる]", "la nuit se glisse {peu à peu},", "おじゃまします", 2025),
+  autre("{少[すこ]しずつ}忍[しの]び、夜[よる]", "{Peu à peu}, à pas de loup, la nuit", "おじゃまします", 2025),
   autre("{ひとつずつ} ひとつずつ 白[しろ]くなる", "{un à un}, un à un, ils blanchissent.", "会いに行くのに", 2024));
 point("N3", "ずっと (de loin)", "Devant un adjectif, dans une comparaison : « bien plus… », « de loin ».",
   modele("こっちのほうが{ずっと}安[やす]い。", "Celui-ci est {bien} moins cher."));
