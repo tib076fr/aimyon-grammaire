@@ -858,7 +858,8 @@ main:focus { outline: none; }
 blockquote .ligne + .ligne { margin-top: 12px; }
 blockquote .ligne .japonais { margin: 0; }
 blockquote .ligne .traduction { margin: 2px 0 0; padding: 0; border: 0; line-height: 1.6; }
-.ligne-voisine { opacity: 0.55; }
+/* Lignes voisines : plus petites et en couleur discrète (contraste RGAA respecté, pas d'opacité) */
+.ligne-voisine .japonais, .ligne-voisine .traduction { color: var(--discret); }
 .ligne-voisine .japonais { font-size: 1rem; line-height: 2; }
 .ligne-voisine .traduction { font-size: 0.88rem; }
 blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px; }
