@@ -34,7 +34,7 @@ function sansFurigana(texte) {
 }
 
 // Fabrique le HTML d'un exemple (extrait d'Aimyon ou phrase modèle)
-function creerExemple(ex, autres = []) {
+function creerExemple(ex) {
   let source;
   if (ex.chanson) {
     const estAlbum = ex.chanson.includes("(album)");
@@ -85,44 +85,41 @@ function creerExemple(ex, autres = []) {
   // Ligne d'avant et ligne d'après dans la chanson (data-contexte.js)
   const cle = ex.chanson + "|" + sansFurigana(ex.japonais).replace(/[\s　「」]/g, "");
   const contexte = (ex.chanson && CONTEXTE[cle]) || {};
-  const ligne = (c) => (c ? `<p class="contexte" lang="ja">${furigana(c.japonais)}</p>` : "");
-  const ligneFr = (c) => (c ? `<span class="contexte">${echapper(c.traduction)}</span>` : "");
+  // Chaque ligne japonaise est suivie de sa traduction, comme dans un lecteur
+  // de paroles ; les lignes voisines (avant / après) sont estompées.
+  const paire = (jp, fr, voisine) => `
+      <div class="ligne${voisine ? " ligne-voisine" : ""}">
+        <p class="japonais" lang="ja">${jp}</p>
+        <p class="traduction">${fr}</p>
+      </div>`;
+  const voisine = (c) => (c ? paire(furigana(c.japonais), echapper(c.traduction), true) : "");
 
   return `
-    <blockquote class="${ex.chanson ? "chanson" : "modele"}">
-      ${ligne(contexte.avant)}
-      <p class="japonais" lang="ja">${furigana(ex.japonais)}</p>
-      ${ligne(contexte.apres)}
-      <p class="traduction">${ligneFr(contexte.avant)}<span>${traduction(ex.traduction)}</span>${ligneFr(contexte.apres)}</p>
+    <blockquote class="${ex.chanson ? "chanson" : "modele"}${ex.court ? " court" : ""}">
+      ${voisine(contexte.avant)}
+      ${paire(furigana(ex.japonais), traduction(ex.traduction), false)}
+      ${voisine(contexte.apres)}
+      <button type="button" class="voir-traduction">Voir la traduction</button>
       ${source}
       ${note}
-      ${creerAutres(autres)}
     </blockquote>`;
 }
 
-// Extraits d'autres chansons (data : autre(...)) : repliés sous l'extrait
-// principal, une ligne et sa traduction chacun. Réglage « toujours déplier ».
-const CLE_AUTRES_OUVERTS = "aimyon-grammaire:autres-ouverts";
-function autresOuverts() {
-  try { return localStorage.getItem(CLE_AUTRES_OUVERTS) === "1"; } catch (e) { return false; }
-}
-function creerAutres(autres) {
-  if (!autres.length) return "";
-  const titres = autres.map((ex) => htmlTitre(ex.chanson)).join(" · ");
-  const lignes = autres.map((ex) => {
-    const ecouter = "https://www.youtube.com/results?search_query=" + encodeURIComponent("あいみょん " + ex.chanson);
-    return `
-      <div class="autre-extrait">
-        <p class="japonais" lang="ja">${furigana(ex.japonais)}</p>
-        <p class="traduction">${traduction(ex.traduction)}</p>
-        <p class="autre-source"><span lang="ja">♪ ${htmlTitre(ex.chanson)}</span>${ex.annee ? ` (${ex.annee})` : ""} · <a href="${echapper(urlSure(ecouter))}" target="_blank" rel="noopener">Écouter ↗</a></p>
-      </div>`;
-  }).join("");
+// Plusieurs chansons pour un même point : une carte par chanson, que l'on fait
+// glisser (on voit le bord de la suivante) ; flèches et points pour la souris.
+function creerCarrousel(extraits) {
+  if (extraits.length < 2) return extraits.map((ex) => creerExemple(ex)).join("");
+  const n = extraits.length;
   return `
-    <details class="autres-chansons"${autresOuverts() ? " open" : ""}>
-      <summary><span class="autres-titre">＋ ${autres.length} autre${autres.length > 1 ? "s" : ""} chanson${autres.length > 1 ? "s" : ""}</span><span class="autres-liste" lang="ja">${titres}</span></summary>
-      ${lignes}
-    </details>`;
+    <div class="carrousel" role="region" aria-label="${n} chansons pour ce point">
+      <div class="piste" tabindex="0">${extraits.map((ex) => creerExemple(ex)).join("")}</div>
+      <div class="carrousel-nav">
+        <button type="button" class="carrousel-prec" aria-label="Chanson précédente" disabled>‹</button>
+        <span class="carrousel-points" aria-hidden="true">${extraits.map((_, i) => `<i${i === 0 ? ' class="actif"' : ""}></i>`).join("")}</span>
+        <span class="carrousel-compte" aria-live="polite">1 / ${n}</span>
+        <button type="button" class="carrousel-suiv" aria-label="Chanson suivante">›</button>
+      </div>
+    </div>`;
 }
 
 // Fabrique la ligne « Sources » d'une fiche, à partir de data-sources.js
@@ -165,11 +162,11 @@ function creerVoirAussi(point) {
 // Fabrique le HTML d'une fiche
 function creerFiche(point, balise = "h2") {
   // Les extraits de chansons d'abord, les phrases modèles ensuite
-  // Les extraits courts (autres chansons) se rangent sous le premier extrait.
-  const autres = point.exemples.filter((ex) => ex.court);
-  const exemples = point.exemples.filter((ex) => !ex.court).sort(
-    (a, b) => (b.chanson ? 1 : 0) - (a.chanson ? 1 : 0)
-  );
+  // Les extraits de chansons (principal d'abord, puis les autres chansons)
+  // forment un carrousel ; la phrase modèle vient ensuite.
+  const chansons = point.exemples.filter((ex) => ex.chanson)
+    .sort((a, b) => (a.court ? 1 : 0) - (b.court ? 1 : 0));
+  const modeles = point.exemples.filter((ex) => !ex.chanson);
 
   return `
     <article class="fiche">
@@ -179,7 +176,7 @@ function creerFiche(point, balise = "h2") {
       </div>
       <p class="resume">${echapper(point.resume)}</p>
       ${creerConstruction(point)}
-      <div class="exemples">${exemples.map((ex, i) => creerExemple(ex, i === 0 && ex.chanson ? autres : [])).join("")}</div>
+      <div class="exemples">${creerCarrousel(chansons)}${modeles.map((ex) => creerExemple(ex)).join("")}</div>
       ${creerVoirAussi(point)}
       <div class="fiche-pied">
         ${creerSources(point)}
@@ -265,3 +262,37 @@ document.querySelector(".bouton-partager").addEventListener("click", async () =>
 
 // Sans fiche demandée (ou fiche inconnue), on va au Sommaire.
 if (!afficherFiche(new URLSearchParams(location.search).get("p"))) location.replace("index.html");
+
+// ---------- Carrousel des chansons ----------
+function majCarrousel(carrousel) {
+  const piste = carrousel.querySelector(".piste");
+  const cartes = [...piste.children];
+  const pas = cartes[1].offsetLeft - cartes[0].offsetLeft;
+  const i = Math.max(0, Math.min(cartes.length - 1, Math.round(piste.scrollLeft / pas)));
+  carrousel.querySelectorAll(".carrousel-points i").forEach((p, k) => p.classList.toggle("actif", k === i));
+  carrousel.querySelector(".carrousel-compte").textContent = `${i + 1} / ${cartes.length}`;
+  carrousel.querySelector(".carrousel-prec").disabled = i === 0;
+  carrousel.querySelector(".carrousel-suiv").disabled = i === cartes.length - 1;
+}
+document.addEventListener("click", (e) => {
+  const bouton = e.target.closest(".carrousel-prec, .carrousel-suiv");
+  if (!bouton) return;
+  const piste = bouton.closest(".carrousel").querySelector(".piste");
+  const cartes = piste.children;
+  const pas = cartes[1].offsetLeft - cartes[0].offsetLeft;
+  const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  piste.scrollBy({ left: bouton.classList.contains("carrousel-suiv") ? pas : -pas, behavior: doux ? "smooth" : "auto" });
+});
+document.addEventListener("scroll", (e) => {
+  if (e.target instanceof Element && e.target.classList.contains("piste")) majCarrousel(e.target.closest(".carrousel"));
+}, true);
+
+// ---------- Traductions masquées (option des Réglages) ----------
+// Un toucher sur « Voir la traduction » (ou sur le texte flouté) les dévoile.
+document.addEventListener("click", (e) => {
+  if (!document.documentElement.classList.contains("traductions-cachees")) return;
+  const cible = e.target.closest(".voir-traduction, .traduction");
+  if (!cible) return;
+  const bloc = cible.closest("blockquote");
+  if (bloc) bloc.classList.add("traduction-vue");
+});

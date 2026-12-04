@@ -2,7 +2,7 @@
 
 La grammaire japonaise (JLPT N5 à N1) expliquée par les chansons d'Aimyon.
 
-- 831 points de grammaire : toutes les pages de grammaire de Bunpro, du N5 au N1, plus 32 points hors JLPT (dont le dialecte du Kansai). Chacun a une phrase modèle et, pour 254 d'entre eux, une courte citation d'une chanson (furigana, traduction, remarque). 93 points ont en plus une ou deux lignes d'autres chansons, repliées sous l'extrait principal (une ligne et sa traduction ; furigana d'UtaTen). Une même chanson n'est jamais citée plus de 4 fois sur le site.
+- 831 points de grammaire : toutes les pages de grammaire de Bunpro, du N5 au N1, plus 32 points hors JLPT (dont le dialecte du Kansai). Chacun a une phrase modèle et, pour 254 d'entre eux, une courte citation d'une chanson (furigana, traduction, remarque). 93 points ont en plus une ou deux lignes d'autres chansons, présentées en cartes à faire glisser à côté de l'extrait principal (une ligne et sa traduction ; furigana d'UtaTen). Une même chanson n'est jamais citée plus de 4 fois sur le site.
 - Le point de grammaire est coloré dans la phrase japonaise et dans sa traduction.
 - Chaque fiche donne sa construction, une mise en garde quand la source en signale une, et des liens « Voir aussi » vers les points proches.
 - Page Révision : une phrase à trou, quatre choix. Bouton « Je connais » sur chaque fiche (mémorisé dans le navigateur).

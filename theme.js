@@ -6,6 +6,7 @@
 //    data-ambiance   souci (par défaut) | sakura | encre
 //    data-taille     normal | grand
 //    data-police     gothique | mincho
+//    classe traductions-cachees : traductions des exemples floutées
 // ============================================================
 (function () {
   const racine = document.documentElement;
@@ -27,6 +28,7 @@
     racine.dataset.ambiance = ambiance === "sakura" || ambiance === "encre" ? ambiance : "souci";
     racine.dataset.taille = lire("taille") === "grand" ? "grand" : "normal";
     racine.dataset.police = lire("police") === "mincho" ? "mincho" : "gothique";
+    racine.classList.toggle("traductions-cachees", lire("traductions-cachees") === "1");
     if (document.readyState !== "loading") majCouleurBarre();
   }
   appliquerApparence();

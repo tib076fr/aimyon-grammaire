@@ -853,18 +853,48 @@ main:focus { outline: none; }
 .carte-parole { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--texte); }
 .carte-parole mark { background: var(--accent-doux); color: inherit; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 
-/* ---------- Extraits d'autres chansons (repliés sous l'extrait principal) ---------- */
-.autres-chansons { margin-top: 14px; border: 1px dashed var(--bord); border-radius: 12px; }
-.autres-chansons > summary {
-  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between;
-  align-items: baseline; gap: 4px 12px; padding: 10px 12px; font-weight: 700; color: var(--accent);
+
+/* ---------- Extraits : chaque traduction sous sa ligne (lecteur de paroles) ---------- */
+blockquote .ligne + .ligne { margin-top: 12px; }
+blockquote .ligne .japonais { margin: 0; }
+blockquote .ligne .traduction { margin: 2px 0 0; padding: 0; border: 0; line-height: 1.6; }
+.ligne-voisine { opacity: 0.55; }
+.ligne-voisine .japonais { font-size: 1rem; line-height: 2; }
+.ligne-voisine .traduction { font-size: 0.88rem; }
+blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px; }
+
+/* Option « Masquer les traductions » : floutées, un toucher les dévoile */
+.voir-traduction { display: none; }
+.traductions-cachees blockquote:not(.traduction-vue) .traduction {
+  filter: blur(6px); cursor: pointer; user-select: none; -webkit-user-select: none;
 }
-.autres-chansons > summary::-webkit-details-marker { display: none; }
-.autres-liste { font-size: 0.82rem; font-weight: 600; color: var(--discret); }
-.autres-liste::after { content: " ▾"; }
-.autres-chansons[open] .autres-liste::after { content: " ▴"; }
-.autre-extrait { border-left: 3px solid var(--accent-doux); margin: 0 12px 12px; padding: 4px 0 4px 12px; }
-.autre-extrait .japonais { font-size: 1.1rem; margin: 0; padding: 0; border: 0; }
-.autre-extrait .traduction { margin: 4px 0 0; padding: 0; font-size: 0.92rem; }
-.autre-source { margin: 4px 0 0; font-size: 0.82rem; color: var(--discret); }
-.autre-source a { color: var(--accent); font-weight: 600; }
+.traductions-cachees blockquote:not(.traduction-vue) .voir-traduction {
+  display: inline-flex; margin-top: 10px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  color: var(--accent); background: var(--carte); border: 1px solid var(--bord); border-radius: 999px; padding: 4px 12px;
+}
+@media (prefers-reduced-motion: no-preference) { .traduction { transition: filter 0.2s; } }
+
+/* ---------- Carrousel : une carte par chanson, on voit le bord de la suivante ---------- */
+.carrousel { min-width: 0; }
+.piste {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px;
+}
+.piste::-webkit-scrollbar { display: none; }
+.piste > blockquote { flex: 0 0 88%; scroll-snap-align: start; margin: 0; }
+.carrousel-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.carrousel-nav button {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bord); background: var(--carte);
+  color: var(--accent); font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.carrousel-nav button:disabled { opacity: 0.35; cursor: default; }
+.carrousel-points { display: flex; gap: 6px; }
+.carrousel-points i { width: 8px; height: 8px; border-radius: 50%; background: var(--bord); }
+.carrousel-points i.actif { background: var(--accent); }
+.carrousel-compte { font-size: 0.8rem; color: var(--discret); min-width: 2.6em; text-align: center; }
+.piste { align-items: flex-start; }
+.piste cite .cite-texte { min-width: 0; }
+/* Les colonnes ne s'élargissent pas au contenu du carrousel (sinon la page déborde sur téléphone) */
+.exemples { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .exemples { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.piste { position: relative; } /* contient les textes masqués pour lecteurs d'écran */
