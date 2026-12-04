@@ -898,3 +898,20 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .exemples { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) { .exemples { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .piste { position: relative; } /* contient les textes masqués pour lecteurs d'écran */
+
+/* ---------- Ordinateur : plus de carrousel, tout est visible ----------
+   La chanson principale en grand à gauche, les autres empilées à droite,
+   la phrase modèle en dessous sur toute la largeur. */
+@media (min-width: 1000px) {
+  .exemples > .carrousel, .carrousel ~ blockquote { grid-column: 1 / -1; }
+  .piste {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px;
+    overflow: visible; scroll-snap-type: none; align-items: start; padding-bottom: 0;
+  }
+  .exemples .piste > blockquote:first-child { grid-column: 1; grid-row: 1; }
+  .exemples .piste > blockquote:first-child:nth-last-child(3) { grid-row: 1 / span 2; }
+  .exemples .piste > blockquote:not(:first-child) { grid-column: 2; }
+  .piste > blockquote.court .japonais { font-size: 1.1rem; }
+  .piste > blockquote.court cite .pochette img { width: 44px; height: 44px; }
+  .carrousel-nav { display: none; }
+}

@@ -283,6 +283,16 @@ document.addEventListener("click", (e) => {
   const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   piste.scrollBy({ left: bouton.classList.contains("carrousel-suiv") ? pas : -pas, behavior: doux ? "smooth" : "auto" });
 });
+// Sur ordinateur la piste n'est plus un carrousel : elle sort de l'ordre de tabulation.
+const grandEcran = window.matchMedia("(min-width: 1000px)");
+function majPistes() {
+  document.querySelectorAll(".piste").forEach((piste) => {
+    if (grandEcran.matches) piste.removeAttribute("tabindex");
+    else piste.setAttribute("tabindex", "0");
+  });
+}
+majPistes();
+grandEcran.addEventListener("change", majPistes);
 document.addEventListener("scroll", (e) => {
   if (e.target instanceof Element && e.target.classList.contains("piste")) majCarrousel(e.target.closest(".carrousel"));
 }, true);
