@@ -17,7 +17,7 @@
 //   - origine (字源) : Wiktionnaire japonais (CC BY-SA 4.0), sections relevées dans outils/kanji/wiktionnaire-jigen.json,
 //     résumées en français (automatiquement pour les idéophonogrammes simples, à la main dans outils/kanji/origines.tsv) ;
 //   - choix faits à la main dans outils/kanji/ : vocabulaire.tsv (mots et sens en français),
-//     sens.tsv (sens en français absents de KANJIDIC2), extraits.tsv (lignes de chansons ajoutées pour les kanji), exemples.tsv (ligne choisie).
+//     sens.tsv (sens en français), elements.tsv (nom des éléments), extraits.tsv (lignes de chansons ajoutées pour les kanji), exemples.tsv (ligne choisie).
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -257,13 +257,16 @@ for (const n of NIVEAUX) {
       ...(e ? {} : { chansons: chansonsAvec(k) }) };
     // Lectures en kana sans okurigana (ひと.つ -> ひと) pour la recherche en kana ou en romaji, et tous les sens.
     const lectures = [...new Set([...kd.on, ...kd.kun].map((l) => l.split(".")[0].replace(/-/g, "")))].join(" ");
-    liste[k] = [n, (kd.fr[0] || kd.en[0] || ""), lectures, (kd.fr.length ? kd.fr : kd.en).join(" ; ")];
+    liste[k] = [n, (kd.fr[0] || kd.en[0] || ""), lectures, (kd.fr.length ? kd.fr : kd.en).join(" ; "), (KRAD[k] || []).join("")];
   }
   fs.writeFileSync(path.join(racine, `data-kanji-${n.toLowerCase()}.js`), entete +
     `KANJI_FICHES[${JSON.stringify(n)}] = {\n` + Object.entries(sortie).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n};\n");
 }
 fs.writeFileSync(path.join(racine, "data-kanji-liste.js"), entete +
-  "// La liste de tous les kanji : caractère -> [niveau, premier sens, lectures en kana, tous les sens]. Les fiches sont dans data-kanji-n5.js … n1.js.\n" +
-  "const KANJI_LISTE = " + JSON.stringify(liste) + ";\nconst KANJI_FICHES = {};\n");
+  "// La liste de tous les kanji : caractère -> [niveau, premier sens, lectures en kana, tous les sens, éléments (KRADFILE)].\n" +
+  "// Les fiches sont dans data-kanji-n5.js … n1.js.\n" +
+  "const KANJI_LISTE = " + JSON.stringify(liste) + ";\nconst KANJI_FICHES = {};\n" +
+  "// Nom en français de chaque élément (outils/kanji/elements.tsv)\n" +
+  "const ELEMENTS_NOMS = " + JSON.stringify(Object.fromEntries(lireTsv("elements.tsv").map(([e, nom]) => [e, nom]))) + ";\n");
 console.log(Object.keys(liste).length, "kanji ; vocabulaire choisi à la main :", stats.vocabMain, "; origine :", stats.origine,
   "; exemple :", stats.exemple, "; traits KanjiVG ≠ KANJIDIC2 :", stats.ecartTraits.join(""));

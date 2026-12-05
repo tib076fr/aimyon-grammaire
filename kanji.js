@@ -95,13 +95,38 @@ function blocChanson(ex, kanji) {
     </blockquote>`;
 }
 
+// Un élément (partie d'un kanji) : lien vers la liste des kanji qui le contiennent.
+const elementsDe = (k) => [...(KANJI_LISTE[k][4] || "")];
+function lienElement(e) {
+  const n = LISTE_KANJI.filter((k) => elementsDe(k).includes(e)).length;
+  return `<a class="element-lien" href="kanji.html?element=${encodeURIComponent(e)}"><span class="element-car" lang="ja">${echapper(e)}</span>
+    <span class="element-nom">${echapper(ELEMENTS_NOMS[e] || "")}</span><span class="element-compte">${n} kanji</span></a>`;
+}
+
 function afficherListe() {
-  document.title = "Kanji — Aimyon 文法";
+  // ?element=言 (ou plusieurs : ?element=言羊) : seulement les kanji qui contiennent tous ces éléments
+  const elementsChoisis = [...new Set([...(new URLSearchParams(location.search).get("element") || "")])].filter((e) => ELEMENTS_NOMS[e]);
+  document.title = (elementsChoisis.length ? `Kanji contenant ${elementsChoisis.join(" + ")} — ` : "") + "Kanji — Aimyon 文法";
   zoneKanji.innerHTML = `
     <div class="tete-kanji-liste">
       <h1>Kanji</h1>
       <p>Une fiche par kanji : lectures, sens, origine, ordre des traits, une ligne de chanson d'Aimyon quand il y en a une, et le vocabulaire courant qui l'utilise.</p>
       <p class="reglage-aide">${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
+      ${elementsChoisis.length ? `
+      <div class="filtre-element" role="region" aria-label="Filtre par élément">
+        <p><strong>Kanji contenant</strong> ${elementsChoisis.map((e) => `<span class="element-choisi"><span lang="ja">${e}</span> (${echapper(ELEMENTS_NOMS[e])})${elementsChoisis.length > 1
+          ? ` <a href="kanji.html?element=${encodeURIComponent(elementsChoisis.filter((x) => x !== e).join(""))}" aria-label="Retirer ${echapper(ELEMENTS_NOMS[e])}">×</a>` : ""}</span>`).join(" + ")}</p>
+        ${(() => { // éléments présents dans ces kanji, pour affiner la recherche (comme la recherche par éléments de Jisho)
+          const avec = LISTE_KANJI.filter((k) => elementsChoisis.every((e) => elementsDe(k).includes(e)));
+          const compte = {};
+          for (const k of avec) for (const e of elementsDe(k)) if (!elementsChoisis.includes(e)) compte[e] = (compte[e] || 0) + 1;
+          const autres = Object.keys(compte).sort((a, b) => compte[b] - compte[a]);
+          return autres.length ? `<details class="affiner-element"><summary>Affiner avec un autre élément (${autres.length})</summary>
+            <ul class="puces-elements">${autres.map((e) => `<li><a href="kanji.html?element=${encodeURIComponent(elementsChoisis.join("") + e)}"
+              title="${echapper(ELEMENTS_NOMS[e])}"><span lang="ja">${e}</span> <span class="element-nom">${echapper(ELEMENTS_NOMS[e])}</span> <span class="element-compte">${compte[e]}<span class="lecteur-ecran"> kanji</span></span></a></li>`).join("")}</ul></details>` : "";
+        })()}
+        <p>${elementsChoisis.filter((e) => KANJI_LISTE[e]).map((e) => `<a href="kanji.html?k=${encodeURIComponent(e)}">Fiche du kanji <span lang="ja">${e}</span> ›</a> · `).join("")}<a href="kanji.html">Tous les kanji</a></p>
+      </div>` : ""}
       <div class="recherche-kanji">
       <label for="recherche-kanji">Chercher un kanji, une lecture ou un sens</label>
       <input type="search" id="recherche-kanji" autocomplete="off" spellcheck="false" autocapitalize="none" enterkeyhint="search"
@@ -148,15 +173,17 @@ function afficherListe() {
       const niveauOk = !niveaux.size || niveaux.has(section.dataset.niveau);
       let visibles = 0;
       for (const li of section.querySelectorAll(".grille-kanji li")) {
-        const ok = niveauOk && (!cherche || correspond(li.dataset.k, cherche));
+        const ok = niveauOk && (!cherche || correspond(li.dataset.k, cherche))
+          && elementsChoisis.every((e) => elementsDe(li.dataset.k).includes(e));
         li.hidden = !ok;
         if (ok) visibles++;
       }
       section.hidden = !visibles;
       n += visibles;
     }
-    document.getElementById("compte-kanji").textContent = cherche || niveaux.size ? `${n} kanji trouvé${n > 1 ? "s" : ""}` : "";
+    document.getElementById("compte-kanji").textContent = cherche || niveaux.size || elementsChoisis.length ? `${n} kanji trouvé${n > 1 ? "s" : ""}` : "";
   }
+  if (elementsChoisis.length) filtrer();
 }
 
 // ---------- Recherche : kanji, sens (sans tenir compte des accents), lecture en kana ou en romaji ----------
@@ -267,6 +294,10 @@ function afficherKanji(k) {
             <span class="voc-en" lang="en">${echapper(v.en)}</span>` : `<span class="voc-sens" lang="en">${echapper(v.en)}</span>`}
           </li>`).join("")}
         </ul>
+        <p class="plus-de-mots">Plus de mots sur Jisho :
+          <a href="https://jisho.org/search/${encodeURIComponent(k + "*")}" target="_blank" rel="noopener">commençant par <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a> ·
+          <a href="https://jisho.org/search/${encodeURIComponent("*" + k)}" target="_blank" rel="noopener">finissant par <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a> ·
+          <a href="https://jisho.org/search/${encodeURIComponent("*" + k + "*")}" target="_blank" rel="noopener">contenant <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a></p>
       </section>
 
       ${autres.length ? `
@@ -279,7 +310,14 @@ function afficherKanji(k) {
       </section>` : ""}
       </div>
 
-      ${f.elements.length ? `<p class="kanji-elements"><span class="etiquette">Éléments</span> <span lang="ja">${f.elements.map(echapper).join("・")}</span></p>` : ""}
+      ${f.elements.length ? `
+      <section class="kanji-section kanji-elements" aria-labelledby="titre-elements">
+        <h2 id="titre-elements">Éléments</h2>
+        <p class="reglage-aide">Les parties qui composent ce kanji (KRADFILE). Choisissez-en une pour voir les autres kanji qui la contiennent.</p>
+        <ul class="liste-elements">
+          ${f.elements.map((e) => `<li>${lienElement(e)}</li>`).join("")}
+        </ul>
+      </section>` : ""}
       <p class="sources">Sources : KANJIDIC2 et JMdict (EDRDG) · KanjiVG ·
         <a href="https://jisho.org/search/${encodeURIComponent(k)}%20%23kanji" target="_blank" rel="noopener">Jisho ↗</a> ·
         <a href="https://jpdb.io/kanji/${encodeURIComponent(k)}" target="_blank" rel="noopener">jpdb ↗</a> ·
