@@ -1019,8 +1019,16 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .element-car { grid-row: 1 / 3; font-size: 1.6rem; line-height: 1; }
 .element-nom { font-size: 0.9rem; font-weight: 600; }
 .element-compte { font-size: 0.78rem; color: var(--discret); }
-.plus-de-mots { margin: 12px 0 0; font-size: 0.85rem; color: var(--discret); }
-.plus-de-mots a { color: var(--accent); }
+.k-dico .reglage-aide { margin: -6px 0 10px; font-size: 0.85rem; }
+.bouton-dico { min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 600; color: var(--texte); cursor: pointer;
+  background: var(--fond); border: 1px solid var(--bord); border-radius: 999px; }
+.bouton-dico:hover { border-color: var(--accent); }
+.dico-plus { margin-top: 12px; }
+.dico-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.interrupteur-dico { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.92rem; cursor: pointer; }
+.interrupteur-dico input { width: 20px; height: 20px; accent-color: var(--accent); }
+.dico-compte { margin: 0 0 8px; }
+.badge-anglais { font-size: 0.72rem; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--bord); color: var(--discret); white-space: nowrap; }
 .filtre-element { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); }
 .filtre-element p { margin: 0; }
 .filtre-element p + p { margin-top: 6px; font-size: 0.9rem; }

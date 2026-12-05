@@ -21,6 +21,78 @@ function chargerNiveau(niveau) {
   });
 }
 
+// ---------- Tous les mots (JMdict, dico/mots-XX.js, chargés à la demande) ----------
+const DICO_MOTS = {};
+const DICO_NB = 32;
+function chargerDico(k) {
+  const n = k.codePointAt(0) % DICO_NB;
+  if (DICO_MOTS[n]) return Promise.resolve(DICO_MOTS[n]);
+  return new Promise((ok, erreur) => {
+    const script = document.createElement("script");
+    script.src = `dico/mots-${String(n).padStart(2, "0")}.js`;
+    script.onload = () => ok(DICO_MOTS[n]);
+    script.onerror = erreur;
+    document.head.appendChild(script);
+  });
+}
+const PAR_PAGE = 50;
+function afficherDico(zone, k, mots) {
+  const avec = mots.filter((m) => m[0].includes(k));
+  const etat = { position: "contenant", courants: true, montres: PAR_PAGE };
+  const positions = { contenant: "Contenant", debut: "Commençant par", fin: "Finissant par" };
+  zone.innerHTML = `
+    <div class="dico-controles">
+      <div class="puces" role="group" aria-label="Position du kanji dans le mot">
+        ${Object.entries(positions).map(([v, t]) => `<button type="button" class="puce" data-position="${v}" aria-pressed="${v === "contenant"}">${t} <span lang="ja">${k}</span></button>`).join("")}
+      </div>
+      <label class="interrupteur-dico"><input type="checkbox" class="dico-courants" checked> Mots courants seulement</label>
+    </div>
+    <p class="dico-compte reglage-aide" role="status"></p>
+    <ul class="vocabulaire dico-liste"></ul>
+    <button type="button" class="bouton-dico dico-plus" hidden>Afficher plus de mots</button>`;
+  const liste = zone.querySelector(".dico-liste");
+  const plus = zone.querySelector(".dico-plus");
+  const garder = (m) => (!etat.courants || m[3] & 1) && (etat.position === "contenant"
+    || (etat.position === "debut" ? m[0].startsWith(k) : m[0].endsWith(k)));
+  function rendre() {
+    const choisis = avec.filter(garder);
+    const montres = choisis.slice(0, etat.montres);
+    liste.innerHTML = montres.map((m) => `<li>
+      <span class="voc-mot" lang="ja"><ruby>${furiganaAvecKanji(m[0], k)}<rt>${echapper(m[1])}</rt></ruby></span>
+      <span class="voc-sens"${m[3] & 2 ? "" : ` lang="en"`}>${echapper(m[2])}${m[3] & 2 ? "" : ` <span class="badge-anglais" lang="fr">anglais</span>`}</span></li>`).join("");
+    zone.querySelector(".dico-compte").textContent = `${choisis.length} mot${choisis.length > 1 ? "s" : ""}` +
+      (choisis.length > montres.length ? ` (${montres.length} affichés)` : "");
+    plus.hidden = choisis.length <= montres.length;
+  }
+  zone.addEventListener("click", (e) => {
+    const puce = e.target.closest("[data-position]");
+    if (puce) {
+      etat.position = puce.dataset.position; etat.montres = PAR_PAGE;
+      for (const p of zone.querySelectorAll("[data-position]")) p.setAttribute("aria-pressed", p === puce);
+      rendre();
+    } else if (e.target === plus) {
+      const avant = etat.montres;
+      etat.montres += PAR_PAGE * 2;
+      rendre();
+      const premier = liste.children[avant];
+      if (premier) { premier.tabIndex = -1; premier.focus(); }
+    }
+  });
+  zone.querySelector(".dico-courants").addEventListener("change", (e) => { etat.courants = e.target.checked; etat.montres = PAR_PAGE; rendre(); });
+  rendre();
+}
+document.addEventListener("click", (e) => {
+  const bouton = e.target.closest(".bouton-dico[data-k]");
+  if (!bouton) return;
+  const zone = bouton.closest(".zone-dico");
+  bouton.disabled = true;
+  bouton.textContent = "Chargement…";
+  chargerDico(bouton.dataset.k).then((mots) => {
+    afficherDico(zone, bouton.dataset.k, mots);
+    zone.querySelector("[data-position]").focus();
+  }, () => { zone.innerHTML = `<p>Les mots n'ont pas pu être chargés.</p>`; });
+});
+
 function echapper(texte) {
   return String(texte).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -294,10 +366,12 @@ function afficherKanji(k) {
             <span class="voc-en" lang="en">${echapper(v.en)}</span>` : `<span class="voc-sens" lang="en">${echapper(v.en)}</span>`}
           </li>`).join("")}
         </ul>
-        <p class="plus-de-mots">Plus de mots sur Jisho :
-          <a href="https://jisho.org/search/${encodeURIComponent(k + "*")}" target="_blank" rel="noopener">commençant par <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a> ·
-          <a href="https://jisho.org/search/${encodeURIComponent("*" + k)}" target="_blank" rel="noopener">finissant par <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a> ·
-          <a href="https://jisho.org/search/${encodeURIComponent("*" + k + "*")}" target="_blank" rel="noopener">contenant <span lang="ja">${k}</span> ↗<span class="lecteur-ecran"> (nouvelle fenêtre)</span></a></p>
+      </section>
+
+      <section class="kanji-section k-dico" aria-labelledby="titre-dico">
+        <h2 id="titre-dico">Tous les mots avec <span lang="ja">${k}</span></h2>
+        <p class="reglage-aide">Tout JMdict : les mots courants d'abord, sens en français quand JMdict en donne un, sinon en anglais.</p>
+        <div class="zone-dico"><button type="button" class="bouton-dico" data-k="${k}">Afficher les mots</button></div>
       </section>
 
       ${autres.length ? `

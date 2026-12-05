@@ -38,6 +38,7 @@ Le site compte deux pages, qui fonctionnent en ouvrant simplement le fichier dan
 | `chansons.html`, `chansons.js`, `data-albums.js` | La liste des chansons par album, avec les points de grammaire de chacune |
 | `loupe-kanji.js`, `deinflexion.js`, `data-mots.js`, `data-kanji.js` | La loupe : au survol d'un texte japonais (ou en le touchant), le mot qui commence là, même conjugué (onglet « Mots », JMdict), et la fiche du kanji (onglet « Kanji » : lectures, sens, traits, clé, éléments), avec des liens vers Jisho et le Wiktionnaire |
 | `kanji.html`, `kanji.js`, `data-kanji-liste.js`, `data-kanji-n5.js` … `data-kanji-n1.js` | La partie Kanji : les 2 211 kanji des listes JLPT de Jisho, du N5 au N1, avec un filtre par niveau, une recherche par kanji, sens (français) ou lecture (kana ou romaji), et par élément (`kanji.html?element=言`, éléments de KRADFILE, nommés dans `outils/kanji/elements.tsv`) : une fiche par kanji avec lectures, sens, niveau, clé, ordre des traits animé et pas à pas, une ligne de chanson déjà citée sur le site, et du vocabulaire. Données : KANJIDIC2 et JMdict (EDRDG), tracés KanjiVG (CC BY-SA 3.0), niveaux JLPT de Jisho (listes de J. Waller, relevées dans `outils/jlpt-jisho.json`). Ces fichiers sont fabriqués par `outils/generer-kanji-fiches.js` (choix faits à la main dans `outils/kanji/`, origines relevées dans le Wiktionnaire japonais par `outils/relever-wiktionnaire.py`, de préférence avec `--export` et l'export public de dumps.wikimedia.org ; les idéophonogrammes simples et les formes simplifiées sont résumés automatiquement, les autres origines à la main) |
+| `dico/mots-00.js` … `mots-31.js` | Tous les mots de JMdict (version multilingue) qui contiennent un des 2 211 kanji, pour la section « Tous les mots » des fiches de kanji (mots contenant le kanji, commençant ou finissant par lui) : sens en français quand JMdict en donne un, sinon en anglais. Rangés par kanji en 32 fichiers, chargés à la demande. Fabriqués par `outils/generer-dico.py` |
 | `theme.js` | Applique l'apparence choisie dans les Réglages (mode clair/sombre, couleurs Souci/Sakura/Encre, taille du texte, police japonaise) avant l'affichage de chaque page |
 | `reglages.html`, `reglages.js` | La page Réglages (⚙) : furigana, loupe, surlignage, langue des explications de la loupe, et le mode hors ligne (télécharger, mettre à jour, supprimer) |
 | `sw.js` | Le service worker du mode hors ligne, installé seulement si l'on télécharge le site depuis les Réglages : réseau d'abord, copie téléchargée sans connexion |
@@ -60,6 +61,8 @@ curl -O https://www.edrdg.org/kanjidic/kanjidic2.xml.gz && gunzip kanjidic2.xml.
 curl -O https://www.edrdg.org/pub/Nihongo/kradfile.gz && gunzip kradfile.gz
 curl -O https://www.edrdg.org/pub/Nihongo/JMdict.gz && gunzip JMdict.gz
 python3 outils/generer-kanji.py kanjidic2.xml kradfile
+# Tous les mots des fiches de kanji : la version multilingue de JMdict (sens en français)
+python3 outils/generer-dico.py JMdict
 node outils/generer-mots.js JMdict
 ```
 
@@ -67,4 +70,4 @@ node outils/generer-mots.js JMdict
 
 Les extraits de chansons sont de courtes citations à but pédagogique. Paroles © Aimyon et ses ayants droit.
 
-Les données de la loupe (`data-mots.js`, `data-kanji.js`) viennent de JMdict, KANJIDIC2 et KRADFILE, propriété de l'[Electronic Dictionary Research and Development Group](https://www.edrdg.org/), utilisées selon [sa licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0) ; ces deux fichiers sont sous la même licence.
+Les données de la loupe (`data-mots.js`, `data-kanji.js`) et les mots des fiches de kanji (`dico/`) viennent de JMdict, KANJIDIC2 et KRADFILE, propriété de l'[Electronic Dictionary Research and Development Group](https://www.edrdg.org/), utilisées selon [sa licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0) ; ces fichiers sont sous la même licence.

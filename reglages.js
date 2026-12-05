@@ -102,7 +102,9 @@ const INFOS_HORS_LIGNE = "hors-ligne-infos.json"; // entrée fictive : date, fic
 const PAGES = ["./", "index.html", "fiches.html", "chansons.html", "kanji.html", "revision.html", "reglages.html"];
 // Chargés à la demande par loupe-kanji.js (absents des balises <script>)
 const FICHIERS_LOUPE = ["data-kanji.js", "deinflexion.js", "data-mots.js",
-  "data-kanji-n5.js", "data-kanji-n4.js", "data-kanji-n3.js", "data-kanji-n2.js", "data-kanji-n1.js"];
+  "data-kanji-n5.js", "data-kanji-n4.js", "data-kanji-n3.js", "data-kanji-n2.js", "data-kanji-n1.js",
+  // Tous les mots de JMdict, chargés par kanji.js (section « Tous les mots » des fiches)
+  ...Array.from({ length: 32 }, (_, n) => `dico/mots-${String(n).padStart(2, "0")}.js`)];
 
 const zone = {
   etat: document.getElementById("hors-ligne-etat"),
