@@ -49,11 +49,15 @@ for (const bloc of fs.readFileSync(path.join(dossier, "kanjidic2.xml"), "utf8").
     classe: un(/<grade>(\d+)<\/grade>/), frequence: un(/<freq>(\d+)<\/freq>/),
   };
 }
+// KRADFILE remplace certaines formes de clé par un kanji courant qui les contient (汁 pour 氵, etc.,
+// voir la documentation de KRADFILE) : on rétablit la forme réelle pour l'affichage.
+const SUBSTITUTS_KRAD = { 化: "亻", 个: "𠆢", 并: "丷", 刈: "刂", 込: "辶", 尚: "⺌", 忙: "忄", 扎: "扌", 汁: "氵",
+  犯: "犭", 艾: "艹", 邦: "阝", 阡: "阝", 老: "耂", 杰: "灬", 礼: "礻", 疔: "疒", 禹: "禸", 初: "衤", 買: "罒", 滴: "啇", 乞: "𠂉" };
 const KRAD = {};
 for (const l of new TextDecoder("euc-jp").decode(fs.readFileSync(path.join(dossier, "kradfile"))).split("\n")) {
   if (l.startsWith("#") || !l.includes(" : ")) continue;
   const [k, e] = l.split(" : ");
-  KRAD[k.trim()] = e.trim().split(/\s+/).filter((x) => x !== k.trim());
+  KRAD[k.trim()] = [...new Set(e.trim().split(/\s+/).filter((x) => x !== k.trim()).map((x) => SUBSTITUTS_KRAD[x] || x))];
 }
 
 // ---------- JMdict : mots courants (index par kanji) et dictionnaire complet pour vérifier ----------
@@ -105,14 +109,65 @@ function ouvrageCite(ligne) {
   if (!m) return null;
   return sansLiens(m[1].split(/<br\s*\/?>/)[0]).replace(/\[https?:\/\/\S+ ([^\]]+)\]/g, "$1").replace(/<[^>]+>/g, "").replace(/。$/, "").trim();
 }
+// Sens des éléments qui portent le sens dans les idéophonogrammes, et la forme qu'ils prennent
+// souvent dans un kanji (indiquée seulement si KRADFILE la relève dans ce kanji).
+const SENS_ELEMENT = {
+  水: ["l'eau", "氵"], 人: ["la personne", "亻"], 手: ["la main", "扌"], 心: ["le cœur", "忄"], 木: ["l'arbre, le bois"],
+  言: ["la parole"], 糸: ["le fil"], 辵: ["la marche", "辶"], 艸: ["l'herbe", "艹"], 土: ["la terre"], 肉: ["la chair", "月"],
+  口: ["la bouche"], 日: ["le soleil"], 貝: ["le coquillage, la richesse"], 金: ["le métal"], 女: ["la femme"], 宀: ["le toit"],
+  阜: ["la colline", "阝"], 力: ["la force"], 火: ["le feu", "灬"], 衣: ["le vêtement", "衤"], 刀: ["le couteau", "刂"],
+  竹: ["le bambou"], 石: ["la pierre"], 目: ["l'œil"], 示: ["l'autel, le divin", "礻"], 攴: ["l'action de frapper", "攵"],
+  攵: ["l'action de frapper"], 頁: ["la tête"], 山: ["la montagne"], 車: ["le char"], 禾: ["la céréale"], 邑: ["la ville", "阝"],
+  雨: ["la pluie"], 玉: ["le jade", "王"], 广: ["l'abri"], 彳: ["le chemin"], 巾: ["l'étoffe"], 犬: ["le chien", "犭"],
+  疒: ["la maladie"], 隹: ["l'oiseau"], 馬: ["le cheval"], 田: ["le champ"], 走: ["la course"], 食: ["la nourriture"],
+  米: ["le riz"], 足: ["le pied"], 羽: ["les plumes"], 酉: ["la jarre d'alcool"], 虫: ["l'insecte, le serpent"], 穴: ["le trou"],
+  彡: ["les traits décoratifs"], 舟: ["le bateau"], 門: ["la porte"], 欠: ["la bouche ouverte"], 月: ["la lune"], 冫: ["la glace"],
+  牛: ["le bœuf"], 尸: ["le corps"], 斗: ["la louche"], 戸: ["la porte"], 皿: ["le récipient"], 鬼: ["le revenant"],
+  子: ["l'enfant"], 魚: ["le poisson"], 鳥: ["l'oiseau"], 耳: ["l'oreille"], 止: ["le pied"], 又: ["la main"],
+  厂: ["la falaise"], 网: ["le filet", "罒"], 囗: ["l'enceinte"], 行: ["le carrefour"], 羊: ["le mouton"], 耒: ["la charrue"],
+  音: ["le son"], 弓: ["l'arc"], 立: ["la personne debout"], 歹: ["les os, la mort"], 矢: ["la flèche"], 斤: ["la hache"],
+  豕: ["le porc"], 革: ["le cuir"], 瓦: ["la tuile"], 殳: ["l'arme, l'action de frapper"], 片: ["la planche"], 風: ["le vent"],
+  香: ["le parfum"], 黑: ["le noir"], 虍: ["le tigre"], 黍: ["le millet"], 匚: ["le coffre"], 卜: ["la divination"],
+  戈: ["la hallebarde"], 寸: ["la main"], 角: ["la corne"], 鼎: ["le chaudron"], 耳: ["l'oreille"], 聿: ["le pinceau"], 疋: ["le pied"],
+};
+function element(x, k) {
+  const s = SENS_ELEMENT[x];
+  if (!s) return x;
+  const forme = s[1] && s[1] !== x && (KRAD[k] || []).includes(s[1]) ? `, écrit ${s[1]} dans ce kanji` : "";
+  return `${x} (${s[0]}${forme})`;
+}
+function nettoyer(ligne) {
+  return sansLiens(ligne.replace(/<ref[^>]*\/>/g, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "")).replace(/\{\{[^}]*\}\}/g, "");
+}
+// Idéophonogramme simple : « 形声。「A」+音符「B」。 »
+function formeSimple(k, ligne) {
+  const m = nettoyer(ligne).match(/^\*\s*形声(?:文字)?。\s*「([^」\s（*]+)[^」]*」(?:（[^）]*）)?\s*[+＋]\s*音符\s*「([^」\s]+)\s*」。/);
+  return m ? `${element(m[1], k)} donne le sens, ${m[2]} la prononciation.` : null;
+}
 function origine(k) {
   const ligne = JIGEN[k];
   const ouvrage = ligne ? ouvrageCite(ligne) : null;
   if (ORIGINES_MAIN[k]) return [ORIGINES_MAIN[k][0], ORIGINES_MAIN[k][1], ORIGINES_MAIN[k][2] || ouvrage];
   if (!ligne) return null;
-  // Idéophonogramme simple : « 形声。「A」+音符「B」。 »
-  const m = ligne.match(/^\*\s*\[\[形声文字\|形声\]\]。\s*「\[\[([^\]|]+)\]\]」\s*\+\s*音符「\[\[([^\]|]+)\]\][^」]*」。/);
-  if (m) return ["Idéophonogramme (形声)", `${m[1]} donne le sens, ${m[2]} la prononciation.`, ouvrage];
+  const simple = formeSimple(k, ligne);
+  if (simple) return ["Idéophonogramme (形声)", simple, ouvrage];
+  // Renvoi à une autre forme : « 「國」の略体 », « 來の異体字 »…
+  const propre = nettoyer(ligne);
+  let r = propre.match(/^\*\s*「?([^」\s])\s*」?\s*の(略体|略字|新字体|異体字|俗字)/);
+  // « 「讀」の草書に由来する略体 … 讀#字源の項目を参照 » : même forme citée en tête et en renvoi
+  if (!r) {
+    const tete = propre.match(/^\*\s*「([^」\s])」/), renvoi = propre.match(/(\S)#字源/);
+    const nature = propre.match(/略体|略字|新字体|異体字|俗字/);
+    if (tete && renvoi && tete[1] === renvoi[1] && nature && !/[+＋]/.test(propre)) r = [null, tete[1], nature[0]];
+  }
+  if (r && r[1] !== k) {
+    // Une variante ou une forme simplifiée a la même origine que la forme d'origine
+    const type = /異体字|俗字/.test(r[2]) ? `Variante de ${r[1]} (異体字)` : `Forme simplifiée de ${r[1]} (略体)`;
+    const cible = JIGEN[r[1]];
+    if (ORIGINES_MAIN[r[1]]) return [type, ORIGINES_MAIN[r[1]][1], ORIGINES_MAIN[r[1]][2] || (cible && ouvrageCite(cible))];
+    const suite = cible && formeSimple(k, cible);
+    if (suite) return [type, suite, ouvrageCite(cible) || ouvrage];
+  }
   return null;
 }
 

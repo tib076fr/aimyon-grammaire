@@ -156,7 +156,7 @@ function afficherKanji(k) {
               <dd lang="ja">${f.on.map(echapper).join("・") || "—"}</dd></div>
             <div><dt><span class="badge-lecture badge-kun" lang="ja">訓</span> Kun</dt>
               <dd lang="ja">${kunPrincipaux.map(lectureKun).join("・") || "—"}${kunAutres.length
-                ? `<details class="kun-autres"><summary lang="fr">${kunAutres.length} autres lectures</summary>${kunAutres.map(lectureKun).join("・")}</details>` : ""}</dd></div>
+                ? `<details class="kun-autres"><summary lang="fr">${kunAutres.length} ${kunAutres.length > 1 ? "autres lectures" : "autre lecture"}</summary>${kunAutres.map(lectureKun).join("・")}</details>` : ""}</dd></div>
           </dl>
           <ul class="kanji-meta">
             <li><span class="niveau">${f.niveau || "Hors JLPT"}</span></li>
