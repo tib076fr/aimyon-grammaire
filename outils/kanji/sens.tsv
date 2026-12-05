@@ -1,4 +1,12 @@
-# kanji	sens en français (séparés par « ; »), traduits des sens anglais de KANJIDIC2 quand KANJIDIC2 n'en donne pas en français
+# kanji	sens en français (séparés par « ; »), le premier est le sens principal.
+# Remplace les sens de KANJIDIC2 : traduits de ses sens anglais quand il n'en donne pas en français,
+# ou remis dans l'ordre d'usage (万 : « dix mille » avant « myriade »).
+円	yen ; cercle ; rond
+万	dix mille ; 10 000 ; myriade
+億	cent millions ; 10⁸
+兆	mille milliards ; 10¹² ; présage ; signe
+参	se rendre (humble) ; participer ; trois (dans les actes)
+乙	second ; chic, original ; étrange
 李	prune ; prunier
 浩	vaste étendue ; abondance ; vigoureux
 宏	vaste ; grand

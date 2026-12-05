@@ -49,8 +49,20 @@ for (const bloc of fs.readFileSync(path.join(dossier, "kanjidic2.xml"), "utf8").
     classe: un(/<grade>(\d+)<\/grade>/), frequence: un(/<freq>(\d+)<\/freq>/),
   };
 }
-// Sens en français écrits à la main (sens.tsv) pour les kanji que KANJIDIC2 ne traduit pas en français.
-for (const [k, sens] of lireTsv("sens.tsv")) if (KD[k] && !KD[k].fr.length) KD[k].fr = sens.split(" ; ").map((x) => x.trim());
+// Sens français de KANJIDIC2 mis en forme : sans les « radical … (no. N) » (la clé est déjà sur la fiche) ni « (kokuji) »,
+// puissances de dix en exposant (10**12 -> 10¹²), grands nombres avec espace (10000 -> 10 000), « œ » (cœur, œil, sœur…).
+const EXPOSANTS = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+function mettreEnFormeSens(liste) {
+  return liste.filter((x) => !/^radical .*\(no\.? ?\d+\)$/.test(x) && x !== "(kokuji)")
+    .map((x) => x.replace(/\s*\(radical [^)]*\)/, "")
+      .replace(/10\*\*(\d+)/g, (m, e) => "10" + [...e].map((c) => EXPOSANTS[c]).join(""))
+      .replace(/\b(\d{1,3})(\d{3})\b/g, "$1 $2").replace(/^1 000 milliards$/, "mille milliards")
+      .replace(/oe(?=u|il)/g, "œ").replace(/foetus/g, "fœtus"));
+}
+for (const k in KD) KD[k].fr = mettreEnFormeSens(KD[k].fr);
+// Sens en français écrits à la main (sens.tsv) : pour les kanji que KANJIDIC2 ne traduit pas en français,
+// ou pour remplacer ses sens quand leur ordre ou leur formulation ne conviennent pas.
+for (const [k, sens] of lireTsv("sens.tsv")) if (KD[k]) KD[k].fr = sens.split(" ; ").map((x) => x.trim());
 // KRADFILE remplace certaines formes de clé par un kanji courant qui les contient (汁 pour 氵, etc.,
 // voir la documentation de KRADFILE) : on rétablit la forme réelle pour l'affichage.
 const SUBSTITUTS_KRAD = { 化: "亻", 个: "𠆢", 并: "丷", 刈: "刂", 込: "辶", 尚: "⺌", 忙: "忄", 扎: "扌", 汁: "氵",
