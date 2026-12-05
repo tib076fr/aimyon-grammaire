@@ -3,7 +3,8 @@
 // (JMdict_e : https://www.edrdg.org/pub/Nihongo/JMdict_e.gz, décompressé ; sans lui, le
 // vocabulaire n'est cherché que parmi les mots du site, dans data-mots.js)
 // Sources :
-//   - KANJIDIC2 et KRADFILE (via data-kanji.js) : lectures, sens, traits, clé, niveau, éléments ;
+//   - KANJIDIC2 et KRADFILE (via data-kanji.js) : lectures, sens, traits, clé, éléments ;
+//   - le niveau JLPT tel que l'affiche Jisho (listes de Jonathan Waller), relevé dans outils/jlpt-jisho.json ;
 //   - JMdict (via data-mots.js) : le vocabulaire courant qui contient le kanji ;
 //   - KanjiVG (Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net) : le tracé et l'ordre des traits,
 //     téléchargé depuis https://github.com/KanjiVG/kanjivg (copie gardée dans outils/kanjivg/).
@@ -81,6 +82,9 @@ function kanjiVG(k) {
   return { traits, numeros };
 }
 
+const JLPT = JSON.parse(fs.readFileSync(path.join(__dirname, "jlpt-jisho.json"), "utf8"));
+const niveauJisho = (k) => ["N5", "N4", "N3", "N2", "N1"].find((n) => JLPT[n] && JLPT[n].includes(k)) || null;
+
 const sortie = {};
 for (const [k, exemple] of Object.entries(FICHES)) {
   const info = KANJI[k];
@@ -96,13 +100,13 @@ for (const [k, exemple] of Object.entries(FICHES)) {
   sortie[k] = {
     on: info.on, kun: info.kun, traits: info.traits, radical: info.radical,
     fr: info.fr || [], en: info.en || [], classe: info.classe || null, frequence: info.frequence || null,
-    jlpt: info.jlpt || null, elements: info.elements || [],
+    niveau: niveauJisho(k), elements: info.elements || [],
     trace: vg.traits, numeros: vg.numeros, vocabulaire, exemple,
   };
 }
 
 const entete = `// Fiches de la partie « Kanji » : FABRIQUÉ par outils/generer-kanji-fiches.js, ne pas modifier à la main.
-// Lectures, sens, traits, clé, niveau : KANJIDIC2 et KRADFILE ; vocabulaire : JMdict.
+// Lectures, sens, traits, clé : KANJIDIC2 et KRADFILE ; vocabulaire : JMdict ; niveau JLPT : Jisho (listes de J. Waller).
 // Propriété de l'Electronic Dictionary Research and Development Group (EDRDG), licence CC BY-SA 4.0 :
 // https://www.edrdg.org/edrdg/licence.html
 // Tracé et ordre des traits : KanjiVG, Ulrich Apel, licence CC BY-SA 3.0 : https://kanjivg.tagaini.net

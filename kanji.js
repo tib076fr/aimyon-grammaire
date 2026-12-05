@@ -6,7 +6,8 @@
 // ============================================================
 
 const zoneKanji = document.getElementById("zone-kanji");
-const LISTE_KANJI = Object.keys(KANJI_FICHES);
+const LISTE_KANJI = Object.keys(KANJI_FICHES).sort((a, b) =>
+  ["N5", "N4", "N3", "N2", "N1"].indexOf(KANJI_FICHES[a].niveau) - ["N5", "N4", "N3", "N2", "N1"].indexOf(KANJI_FICHES[b].niveau));
 
 function echapper(texte) {
   return String(texte).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -22,10 +23,7 @@ function furiganaAvecKanji(texte, kanji) {
     morceau.startsWith("<rt>") ? morceau : morceau.split(kanji).join(`<mark>${kanji}</mark>`)).join("");
 }
 
-// Niveau : KANJIDIC2 donne l'ancien niveau du JLPT (4 = le plus facile, l'actuel N5)
-function niveau(jlpt) {
-  return { 4: "N5", 3: "N4" }[jlpt] || (jlpt ? `ancien niveau ${jlpt}` : "hors JLPT");
-}
+const NIVEAUX = ["N5", "N4", "N3", "N2", "N1"];
 
 // Lecture kun de KANJIDIC2 : « おお.きい » -> おお + きい (okurigana), « -り » -> 〜り
 function lectureKun(lecture) {
@@ -89,15 +87,16 @@ function afficherListe() {
     <div class="tete-kanji-liste">
       <h1>Kanji</h1>
       <p>Une fiche par kanji : lectures, sens, ordre des traits, une ligne de chanson d'Aimyon où il apparaît, et le vocabulaire courant qui l'utilise.</p>
-      <p class="reglage-aide">Premier essai : ${LISTE_KANJI.length} kanji du niveau N5. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; le niveau indiqué est celui de KANJIDIC2 (ancien niveau 4, l'équivalent du N5).</p>
+      <p class="reglage-aide">Premier essai : ${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
     </div>
-    <section aria-labelledby="titre-n5">
-      <h2 id="titre-n5">N5</h2>
+    ${NIVEAUX.filter((n) => LISTE_KANJI.some((k) => KANJI_FICHES[k].niveau === n)).map((n) => `
+    <section aria-labelledby="titre-${n}">
+      <h2 id="titre-${n}">${n}</h2>
       <ul class="grille-kanji">
-        ${LISTE_KANJI.map((k) => `<li><a href="kanji.html?k=${encodeURIComponent(k)}">
+        ${LISTE_KANJI.filter((k) => KANJI_FICHES[k].niveau === n).map((k) => `<li><a href="kanji.html?k=${encodeURIComponent(k)}">
           <span class="tuile-kanji" lang="ja">${k}</span><span class="tuile-sens">${echapper(KANJI_FICHES[k].fr[0] || KANJI_FICHES[k].en[0])}</span></a></li>`).join("")}
       </ul>
-    </section>`;
+    </section>`).join("")}`;
 }
 
 function afficherKanji(k) {
@@ -126,7 +125,7 @@ function afficherKanji(k) {
                 ? `<details class="kun-autres"><summary lang="fr">${kunAutres.length} autres lectures</summary>${kunAutres.map(lectureKun).join("・")}</details>` : ""}</dd></div>
           </dl>
           <ul class="kanji-meta">
-            <li><span class="niveau">${niveau(f.jlpt)}</span></li>
+            <li><span class="niveau">${f.niveau || "Hors JLPT"}</span></li>
             <li>${f.traits} traits</li>
             <li>Clé <span lang="ja">${clef}</span> (n° ${f.radical})</li>
             ${f.classe && f.classe <= 6 ? `<li>Appris en ${f.classe === 1 ? "1re" : f.classe + "e"} année de primaire au Japon</li>` : ""}
