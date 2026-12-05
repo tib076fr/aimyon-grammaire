@@ -112,6 +112,13 @@
     return chargement;
   }
 
+  // La loupe ne s'ouvre que sur les phrases d'exemple (lignes japonaises des
+  // fiches, des chansons et de la révision) : titres, onglets, liens et menus
+  // restent libres pour naviguer.
+  function horsExemple(element) {
+    return !element.closest(".japonais") || !!element.closest("rt, input, textarea, #loupe-kanji, .sans-loupe");
+  }
+
   // Position du caractère réellement sous le pointeur (pas seulement le plus proche).
   function caractereSous(x, y) {
     let noeud = null;
@@ -125,7 +132,7 @@
     }
     if (!noeud || noeud.nodeType !== Node.TEXT_NODE) return null;
     const parent = noeud.parentElement;
-    if (!parent || parent.closest("rt, input, textarea, #loupe-kanji, .sans-loupe")) return null;
+    if (!parent || horsExemple(parent)) return null;
     for (const i of [decalage, decalage - 1]) {
       if (i < 0 || i >= noeud.data.length || !JAPONAIS.test(noeud.data[i])) continue;
       const plage = document.createRange();
@@ -406,7 +413,7 @@
       if (!selection.isCollapsed && selection.anchorNode === noeud && selection.anchorOffset < i) i = selection.anchorOffset;
       if (i >= noeud.data.length || !JAPONAIS.test(noeud.data[i])) return;
       const parent = noeud.parentElement;
-      if (!parent || parent.closest("rt, input, textarea, #loupe-kanji, .sans-loupe")) return;
+      if (!parent || horsExemple(parent)) return;
       const plage = document.createRange();
       plage.setStart(noeud, i);
       plage.setEnd(noeud, i + 1);
