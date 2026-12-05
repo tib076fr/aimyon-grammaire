@@ -101,7 +101,8 @@ const CACHE_HORS_LIGNE = "aimyon-hors-ligne"; // même nom que dans sw.js
 const INFOS_HORS_LIGNE = "hors-ligne-infos.json"; // entrée fictive : date, fichiers, versions
 const PAGES = ["./", "index.html", "fiches.html", "chansons.html", "kanji.html", "revision.html", "reglages.html"];
 // Chargés à la demande par loupe-kanji.js (absents des balises <script>)
-const FICHIERS_LOUPE = ["data-kanji.js", "deinflexion.js", "data-mots.js"];
+const FICHIERS_LOUPE = ["data-kanji.js", "deinflexion.js", "data-mots.js",
+  "data-kanji-n5.js", "data-kanji-n4.js", "data-kanji-n3.js", "data-kanji-n2.js", "data-kanji-n1.js"];
 
 const zone = {
   etat: document.getElementById("hors-ligne-etat"),

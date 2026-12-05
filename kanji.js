@@ -6,8 +6,20 @@
 // ============================================================
 
 const zoneKanji = document.getElementById("zone-kanji");
-const LISTE_KANJI = Object.keys(KANJI_FICHES).sort((a, b) =>
-  ["N5", "N4", "N3", "N2", "N1"].indexOf(KANJI_FICHES[a].niveau) - ["N5", "N4", "N3", "N2", "N1"].indexOf(KANJI_FICHES[b].niveau));
+const NIVEAUX = ["N5", "N4", "N3", "N2", "N1"];
+// Tous les kanji, niveau par niveau (data-kanji-liste.js) ; les fiches d'un niveau
+// sont chargées à la demande (data-kanji-n5.js … n1.js).
+const LISTE_KANJI = Object.keys(KANJI_LISTE);
+function chargerNiveau(niveau) {
+  if (KANJI_FICHES[niveau]) return Promise.resolve();
+  return new Promise((ok, erreur) => {
+    const script = document.createElement("script");
+    script.src = `data-kanji-${niveau.toLowerCase()}.js`;
+    script.onload = ok;
+    script.onerror = erreur;
+    document.head.appendChild(script);
+  });
+}
 
 function echapper(texte) {
   return String(texte).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -22,8 +34,6 @@ function furiganaAvecKanji(texte, kanji) {
   return html.split(/(<rt>[^<]*<\/rt>)/).map((morceau) =>
     morceau.startsWith("<rt>") ? morceau : morceau.split(kanji).join(`<mark>${kanji}</mark>`)).join("");
 }
-
-const NIVEAUX = ["N5", "N4", "N3", "N2", "N1"];
 
 // Lecture kun de KANJIDIC2 : « おお.きい » -> おお + きい (okurigana), « -り » -> 〜り
 function lectureKun(lecture) {
@@ -63,6 +73,10 @@ function autresExemples(kanji, sauf) {
   }
   return liste.slice(0, 4);
 }
+function lienParoles(titre) {
+  return (typeof PAROLES !== "undefined" && PAROLES[titre])
+    || "https://www.google.com/search?q=" + encodeURIComponent("あいみょん " + titre + " 歌詞");
+}
 function lienFiche(point) { return "fiches.html?p=" + encodeURIComponent(point.titre); }
 
 function blocChanson(ex, kanji) {
@@ -77,7 +91,7 @@ function blocChanson(ex, kanji) {
       <p class="japonais" lang="ja">${furiganaAvecKanji(ex.japonais, kanji)}</p>
       <p class="traduction">${echapper(sansMarques(ex.traduction))}</p>
       <cite>${image}<span>♪ <span lang="ja">${htmlTitre(ex.chanson)}</span>${annee ? ` (${annee})` : ""}
-        · Grammaire : <a href="${lienFiche(ex.point)}"><span lang="ja">${echapper(ex.point.titre)}</span> ›</a></span></cite>
+        ${ex.point ? `· Grammaire : <a href="${lienFiche(ex.point)}"><span lang="ja">${echapper(ex.point.titre)}</span> ›</a>` : ""}</span></cite>
     </blockquote>`;
 }
 
@@ -86,23 +100,42 @@ function afficherListe() {
   zoneKanji.innerHTML = `
     <div class="tete-kanji-liste">
       <h1>Kanji</h1>
-      <p>Une fiche par kanji : lectures, sens, ordre des traits, une ligne de chanson d'Aimyon où il apparaît, et le vocabulaire courant qui l'utilise.</p>
-      <p class="reglage-aide">Premier essai : ${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
+      <p>Une fiche par kanji : lectures, sens, origine, ordre des traits, une ligne de chanson d'Aimyon quand il y en a une, et le vocabulaire courant qui l'utilise.</p>
+      <p class="reglage-aide">${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
+      <label class="recherche-kanji">Chercher un kanji ou un sens
+        <input type="search" id="recherche-kanji" autocomplete="off" spellcheck="false"></label>
+      <p id="compte-kanji" class="reglage-aide" role="status"></p>
     </div>
-    ${NIVEAUX.filter((n) => LISTE_KANJI.some((k) => KANJI_FICHES[k].niveau === n)).map((n) => `
-    <section aria-labelledby="titre-${n}">
-      <h2 id="titre-${n}">${n}</h2>
+    ${NIVEAUX.map((n) => {
+      const ks = LISTE_KANJI.filter((k) => KANJI_LISTE[k][0] === n);
+      return `
+    <section class="niveau-kanji" aria-labelledby="titre-${n}">
+      <h2 id="titre-${n}">${n} <span class="compte-niveau">${ks.length} kanji</span></h2>
       <ul class="grille-kanji">
-        ${LISTE_KANJI.filter((k) => KANJI_FICHES[k].niveau === n).map((k) => `<li><a href="kanji.html?k=${encodeURIComponent(k)}">
-          <span class="tuile-kanji" lang="ja">${k}</span><span class="tuile-sens">${echapper(KANJI_FICHES[k].fr[0] || KANJI_FICHES[k].en[0])}</span></a></li>`).join("")}
+        ${ks.map((k) => `<li data-cherche="${echapper((k + " " + KANJI_LISTE[k][1]).toLowerCase())}"><a href="kanji.html?k=${encodeURIComponent(k)}">
+          <span class="tuile-kanji" lang="ja">${k}</span><span class="tuile-sens">${echapper(KANJI_LISTE[k][1])}</span></a></li>`).join("")}
       </ul>
-    </section>`).join("")}`;
+    </section>`;
+    }).join("")}`;
+  const champ = document.getElementById("recherche-kanji");
+  champ.addEventListener("input", () => {
+    const q = champ.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of zoneKanji.querySelectorAll(".grille-kanji li")) {
+      const ok = !q || li.dataset.cherche.includes(q);
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    for (const section of zoneKanji.querySelectorAll(".niveau-kanji")) section.hidden = !section.querySelector("li:not([hidden])");
+    document.getElementById("compte-kanji").textContent = q ? `${n} kanji trouvé${n > 1 ? "s" : ""}` : "";
+  });
 }
 
 function afficherKanji(k) {
-  const f = KANJI_FICHES[k];
+  const f = KANJI_FICHES[KANJI_LISTE[k][0]][k];
   const index = LISTE_KANJI.indexOf(k);
-  const exemple = trouverExemple(...f.exemple);
+  const exemple = !f.exemple ? null : f.exemple.site ? trouverExemple(...f.exemple.site)
+    : { ...f.exemple.extrait, point: null };
   const autres = autresExemples(k, exemple && exemple.chanson);
   const sens = (f.fr.length ? f.fr : f.en).slice(0, 3);
   const kunPrincipaux = f.kun.slice(0, 6);
@@ -133,7 +166,7 @@ function afficherKanji(k) {
             ${f.frequence ? `<li>${f.frequence}<sup>e</sup> kanji le plus fréquent dans la presse</li>` : ""}
           </ul>
           ${f.origine ? `<p class="kanji-origine"><span class="etiquette">Origine</span> <strong>${echapper(f.origine[0])}</strong> : ${echapper(f.origine[1])}
-            <span class="origine-source">D'après le Wiktionnaire (<a href="https://ja.wiktionary.org/wiki/${encodeURIComponent(k)}#字源" target="_blank" rel="noopener" hreflang="ja">japonais ↗</a>, <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(k)}#Glyph_origin" target="_blank" rel="noopener" hreflang="en">anglais ↗</a>), qui cite <span lang="zh">${echapper(f.origine[2])}</span>.</span></p>` : ""}
+            <span class="origine-source">D'après le Wiktionnaire (<a href="https://ja.wiktionary.org/wiki/${encodeURIComponent(k)}#字源" target="_blank" rel="noopener" hreflang="ja">japonais ↗</a>, <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(k)}#Glyph_origin" target="_blank" rel="noopener" hreflang="en">anglais ↗</a>)${f.origine[2] ? `, qui cite <span lang="zh">${echapper(f.origine[2])}</span>` : ""}.</span></p>` : ""}
         </div>
       </div>
 
@@ -157,13 +190,20 @@ function afficherKanji(k) {
         ${blocChanson(exemple, k)}
       </section>` : ""}
 
+      ${!exemple && f.chansons && f.chansons.length ? `
+      <section class="kanji-section k-chanson" aria-labelledby="titre-chanson">
+        <h2 id="titre-chanson">Dans les chansons</h2>
+        <p>On trouve ce kanji dans les paroles de :</p>
+        <ul class="liste-chansons-kanji">${f.chansons.map((t) => `<li><a href="${echapper(urlSure(lienParoles(t)))}" target="_blank" rel="noopener"><span lang="ja">${htmlTitre(t)}</span> ↗</a></li>`).join("")}</ul>
+      </section>` : ""}
+
       <section class="kanji-section k-vocabulaire" aria-labelledby="titre-vocabulaire">
         <h2 id="titre-vocabulaire">Vocabulaire</h2>
         <ul class="vocabulaire">
           ${f.vocabulaire.map((v) => `<li>
             <span class="voc-mot" lang="ja"><ruby>${furiganaAvecKanji(v.mot, k)}<rt>${echapper(v.lecture)}</rt></ruby></span>
-            <span class="voc-sens">${echapper(v.fr)}${v.irregulier ? ` <span class="badge-irregulier">lecture irrégulière</span>` : ""}</span>
-            <span class="voc-en" lang="en">${echapper(v.en)}</span>
+            ${v.fr ? `<span class="voc-sens">${echapper(v.fr)}${v.irregulier ? ` <span class="badge-irregulier">lecture irrégulière</span>` : ""}</span>
+            <span class="voc-en" lang="en">${echapper(v.en)}</span>` : `<span class="voc-sens" lang="en">${echapper(v.en)}</span>`}
           </li>`).join("")}
         </ul>
       </section>
@@ -206,5 +246,8 @@ function animerTrace() {
 document.addEventListener("click", (e) => { if (e.target.closest(".bouton-rejouer")) animerTrace(); });
 
 const demande = new URLSearchParams(location.search).get("k");
-if (demande && KANJI_FICHES[demande]) afficherKanji(demande);
-else afficherListe();
+if (demande && KANJI_LISTE[demande]) {
+  chargerNiveau(KANJI_LISTE[demande][0]).then(() => afficherKanji(demande), () => {
+    zoneKanji.innerHTML = `<p>La fiche n'a pas pu être chargée. <a href="kanji.html">Retour à la liste</a></p>`;
+  });
+} else afficherListe();

@@ -1044,3 +1044,10 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .kanji-origine .etiquette { margin-right: 4px; }
 .origine-source { display: block; font-size: 0.8rem; color: var(--discret); }
 .origine-source a { color: var(--accent); }
+.recherche-kanji { display: grid; gap: 4px; max-width: 360px; margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
+.recherche-kanji input { font: inherit; font-weight: 400; padding: 8px 12px; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); }
+.compte-niveau { font-size: 0.85rem; font-weight: 400; color: var(--discret); margin-left: 6px; }
+.niveau-kanji { margin-top: 18px; }
+.niveau-kanji[hidden], .grille-kanji li[hidden] { display: none; }
+.liste-chansons-kanji { padding-left: 1.2em; margin: 6px 0 0; line-height: 1.9; }
+.liste-chansons-kanji a { color: var(--accent); font-weight: 600; text-decoration: none; }
