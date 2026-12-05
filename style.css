@@ -925,12 +925,12 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
   .onglets [role="tab"]:not(:has(img)) { padding-left: 16px; }
 
   /* Deux colonnes : l'explication à gauche, les exemples à droite */
-  [data-presentation="deuxcol"] .fiche {
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) {
     display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 40px;
     grid-template-rows: repeat(5, auto) 1fr; align-items: start;
   }
-  [data-presentation="deuxcol"] .fiche > * { grid-column: 1; }
-  [data-presentation="deuxcol"] .fiche > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) > * { grid-column: 1; }
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
   [data-presentation="deuxcol"] .fiche-tete { flex-wrap: wrap; }
 }
 
@@ -1010,6 +1010,7 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
   .fiche-kanji .kanji-section { margin-top: 32px; }
   .kanji-grand { width: 9rem; height: 9rem; font-size: 6.5rem; }
 }
-.fiche-kanji h1.kanji-grand { color: var(--texte); }
+.fiche-kanji h1.kanji-grand, .fiche-kanji h1.kanji-grand span { color: var(--texte); }
 .kanji-lectures .lecture { white-space: nowrap; }
 .tete-kanji-liste { padding-top: 24px; }
+.navigation-kanji { grid-template-columns: 1fr 1fr; }
