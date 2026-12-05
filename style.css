@@ -1040,3 +1040,7 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
   .kanji-bas .k-chanson:only-child, .kanji-bas .k-vocabulaire:only-child { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) { .vocabulaire li { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+.kanji-origine { margin: 14px 0 0; line-height: 1.7; }
+.kanji-origine .etiquette { margin-right: 4px; }
+.origine-source { display: block; font-size: 0.8rem; color: var(--discret); }
+.origine-source a { color: var(--accent); }

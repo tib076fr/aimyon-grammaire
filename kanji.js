@@ -132,6 +132,8 @@ function afficherKanji(k) {
             ${f.classe && f.classe <= 6 ? `<li>Appris en ${f.classe === 1 ? "1re" : f.classe + "e"} année de primaire au Japon</li>` : ""}
             ${f.frequence ? `<li>${f.frequence}<sup>e</sup> kanji le plus fréquent dans la presse</li>` : ""}
           </ul>
+          ${f.origine ? `<p class="kanji-origine"><span class="etiquette">Origine</span> <strong>${echapper(f.origine[0])}</strong> : ${echapper(f.origine[1])}
+            <span class="origine-source">D'après le Wiktionnaire (<a href="https://ja.wiktionary.org/wiki/${encodeURIComponent(k)}#字源" target="_blank" rel="noopener" hreflang="ja">japonais ↗</a>, <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(k)}#Glyph_origin" target="_blank" rel="noopener" hreflang="en">anglais ↗</a>), qui cite <span lang="zh">${echapper(f.origine[2])}</span>.</span></p>` : ""}
         </div>
       </div>
 

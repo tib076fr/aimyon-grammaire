@@ -35,6 +35,18 @@ const VOCABULAIRE = {
          ["空港", "くうこう", "aéroport"], ["空く", "すく", "se vider, être moins plein"]],
 };
 
+// Origine du caractère (字源), résumée en français d'après le Wiktionnaire japonais, qui cite
+// ses sources savantes (季旭昇『説文新証』 surtout), et le Wiktionnaire anglais (« Glyph origin »).
+// [type, explication, ouvrage cité par le Wiktionnaire]
+const ORIGINES = {
+  "大": ["Pictogramme (象形)", "une personne debout, vue de face. On l'explique souvent par une personne qui écarte bras et jambes, mais les formes anciennes ne montrent pas de bras tendus.", "季旭昇『説文新証』(2014), p. 763-764"],
+  "人": ["Pictogramme (象形)", "une personne debout, vue de profil. À gauche d'un autre élément, il s'écrit 亻.", "季旭昇『説文新証』(2014), p. 630"],
+  "日": ["Pictogramme (象形)", "le soleil. Le trait du milieu sert à le distinguer d'autres caractères, comme 口.", "季旭昇『説文新証』(2014), p. 531"],
+  "見": ["Idéogramme composé (会意)", "目 (l'œil) au-dessus d'une personne agenouillée : un personnage dont la tête est un grand œil, qui regarde.", "裘錫圭『文字学概要』(1988), p. 131 ; 季旭昇『説文新証』(2014), p. 694"],
+  "生": ["Pictogramme (象形)", "une pousse qui sort de terre : 屮 (la pousse) au-dessus de 一 (le sol).", "季旭昇『説文新証』(2014), p. 506"],
+  "空": ["Idéophonogramme (形声)", "穴 (le trou, la grotte) donne le sens, 工 donne la prononciation. Le sens premier est « trou ».", "何琳儀『戦国古文字典』(1998), p. 414 ; 李学勤主編『字源』(2012), p. 667"],
+};
+
 const FICHES = {
   "大": ["の (sujet d'une relative)", "見たことのない大地を走る 走る"],
   "人": ["Adjectifs en な", "好きな人の唇奪う"],
@@ -101,6 +113,7 @@ for (const [k, exemple] of Object.entries(FICHES)) {
     on: info.on, kun: info.kun, traits: info.traits, radical: info.radical,
     fr: info.fr || [], en: info.en || [], classe: info.classe || null, frequence: info.frequence || null,
     niveau: niveauJisho(k), elements: info.elements || [],
+    origine: ORIGINES[k] || null,
     trace: vg.traits, numeros: vg.numeros, vocabulaire, exemple,
   };
 }
@@ -109,6 +122,7 @@ const entete = `// Fiches de la partie « Kanji » : FABRIQUÉ par outils/genere
 // Lectures, sens, traits, clé : KANJIDIC2 et KRADFILE ; vocabulaire : JMdict ; niveau JLPT : Jisho (listes de J. Waller).
 // Propriété de l'Electronic Dictionary Research and Development Group (EDRDG), licence CC BY-SA 4.0 :
 // https://www.edrdg.org/edrdg/licence.html
+// Origine : résumé du Wiktionnaire (ja et en, CC BY-SA 4.0).
 // Tracé et ordre des traits : KanjiVG, Ulrich Apel, licence CC BY-SA 3.0 : https://kanjivg.tagaini.net
 `;
 fs.writeFileSync(path.join(racine, "data-kanji-fiches.js"),
