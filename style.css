@@ -933,3 +933,83 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
   [data-presentation="deuxcol"] .fiche > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
   [data-presentation="deuxcol"] .fiche-tete { flex-wrap: wrap; }
 }
+
+/* ---------- Kanji : liste et fiches ---------- */
+.nav-liens a { white-space: nowrap; }
+.tete-kanji-liste h1 { margin: 0 0 8px; }
+.grille-kanji { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.grille-kanji a {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; color: var(--texte); text-decoration: none;
+}
+.grille-kanji a:hover { border-color: var(--accent); }
+.tuile-kanji { font-size: 2.4rem; line-height: 1.2; }
+.tuile-sens { font-size: 0.85rem; color: var(--discret); text-align: center; }
+
+.fiche-kanji { margin-top: 12px; }
+.kanji-tete { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+.kanji-grand {
+  margin: 0; width: 7rem; height: 7rem; display: grid; place-items: center; font-size: 5rem; font-weight: 400; line-height: 1; color: var(--texte);
+  border: 3px solid var(--accent); border-radius: 14px; background: var(--fond);
+  background-image: linear-gradient(to right, transparent calc(50% - 0.5px), var(--bord) calc(50% - 0.5px), var(--bord) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--bord) calc(50% - 0.5px), var(--bord) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.kanji-sens { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; }
+.kanji-lectures { margin: 0; display: grid; gap: 6px; }
+.kanji-lectures > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.kanji-lectures dt { font-size: 0.85rem; color: var(--discret); white-space: nowrap; }
+.kanji-lectures dd { margin: 0; font-size: 1.2rem; line-height: 1.6; }
+.badge-lecture {
+  display: inline-block; padding: 0 5px; border-radius: 5px; font-size: 0.85rem; font-weight: 700;
+  background: var(--accent-doux); color: var(--accent);
+}
+.okurigana { color: var(--accent); }
+.kun-autres { font-size: 1rem; margin-top: 2px; }
+.kun-autres summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+.kanji-meta { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.9rem; color: var(--discret); }
+.kanji-section { margin-top: 26px; }
+.kanji-section h2 { font-size: 1.1rem; margin: 0 0 12px; }
+
+.trace-anime { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.svg-kanji { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.svg-kanji .quadrillage { stroke: var(--bord); stroke-width: 0.6; stroke-dasharray: 2 2; }
+.svg-kanji path:not(.quadrillage) { stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.svg-kanji .trait-fait { stroke: var(--texte); }
+.svg-kanji .trait-nouveau { stroke: var(--accent); }
+.svg-kanji .trait-a-venir { stroke: none; }
+.svg-kanji text { fill: var(--discret); stroke: none; font-size: 8px; font-family: system-ui, sans-serif; }
+.svg-kanji .numero-nouveau { fill: var(--accent); font-weight: 700; font-size: 9px; }
+.svg-anime { width: 180px; height: 180px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); }
+.svg-anime path:not(.quadrillage) { stroke: var(--texte); stroke-width: 3.5; }
+.etapes-traits { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+.etapes-traits li { border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); aspect-ratio: 1; }
+.etapes-traits .svg-kanji { width: 100%; height: 100%; }
+
+.fiche-kanji mark { background: var(--accent-doux); color: var(--accent); border-radius: 3px; padding: 0 1px; }
+.fiche-kanji cite { display: flex; align-items: center; gap: 10px; }
+.pochette-kanji { border-radius: 6px; flex: none; }
+.vocabulaire { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.vocabulaire li { padding: 10px 14px; border: 1px solid var(--bord); border-radius: 10px; display: grid; gap: 2px; }
+.vocabulaire .voc-mot { font-size: 1.35rem; line-height: 2; }
+.vocabulaire .voc-mot ruby rt { font-size: 0.55em; }
+.voc-sens { font-weight: 600; }
+.voc-en { font-size: 0.8rem; color: var(--discret); }
+.badge-irregulier { font-size: 0.75rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.autres-lignes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.autres-lignes li { border-left: 3px solid var(--bord); padding-left: 12px; }
+.autres-lignes .japonais { margin: 0; font-size: 1.15rem; }
+.autre-source { margin: 0; font-size: 0.85rem; color: var(--discret); }
+.autre-source a, .fiche-kanji cite a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.kanji-elements { margin-top: 20px; }
+.navigation-kanji { margin-top: 16px; }
+@media (max-width: 480px) {
+  .kanji-tete { grid-template-columns: 1fr; }
+  .kanji-grand { width: 6rem; height: 6rem; font-size: 4.2rem; }
+}
+@media (min-width: 1000px) {
+  .fiche-kanji .kanji-section { margin-top: 32px; }
+  .kanji-grand { width: 9rem; height: 9rem; font-size: 6.5rem; }
+}
+.fiche-kanji h1.kanji-grand { color: var(--texte); }
+.kanji-lectures .lecture { white-space: nowrap; }
+.tete-kanji-liste { padding-top: 24px; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="icon" href="icone.png">
+  <title>Kanji — Aimyon 文法</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Aimyon <span lang="ja">文法</span></a>
+    <div class="nav-liens">
+      <a href="index.html">Sommaire</a>
+      <a href="chansons.html">Chansons</a>
+      <a href="kanji.html" aria-current="page">Kanji</a>
+      <a href="revision.html">Révision</a>
+      <a href="reglages.html" class="nav-reglages" title="Réglages" aria-label="Réglages">⚙</a>
+    </div>
+  </nav>
+
+  <main id="contenu" tabindex="-1">
+    <!-- La liste des kanji, ou la fiche demandée (kanji.html?k=<kanji>), insérée par kanji.js -->
+    <div id="zone-kanji"></div>
+  </main>
+
+  <footer>
+    Lectures, sens, nombre de traits, clé et vocabulaire : KANJIDIC2 et JMdict, de l'<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">EDRDG ↗</a> (CC BY-SA 4.0). Tracé et ordre des traits : <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG ↗</a>, Ulrich Apel (CC BY-SA 3.0). Ce sont aussi les données de Jisho.
+    Les extraits de chansons sont les mêmes courtes citations que sur les fiches de grammaire. Paroles © Aimyon et ses ayants droit ; pochettes affichées depuis Apple Music.
+    <p class="pied-liens"><a href="accessibilite.html">Accessibilité : non conforme</a></p>
+  </footer>
+
+  <script src="commun.js"></script>
+  <script src="data-titres.js"></script>
+  <script src="loupe-kanji.js"></script>
+  <script src="data.js"></script>
+  <script src="data-n5.js"></script>
+  <script src="data-n4.js"></script>
+  <script src="data-n3.js"></script>
+  <script src="data-n2.js"></script>
+  <script src="data-n1.js"></script>
+  <script src="data-hors-jlpt.js"></script>
+  <script src="data-pochettes.js"></script>
+  <script src="data-kanji-fiches.js"></script>
+  <script src="kanji.js"></script>
+</body>
+</html>
