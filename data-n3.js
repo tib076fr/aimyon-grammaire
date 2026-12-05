@@ -238,7 +238,7 @@ point("N3", "〜さえ", "« Même… » (cas extrême).",
   autre("みんなの少[すこ]しの{嘘[うそ]さえも}", "{même} les petits mensonges de chacun,", "さながらロンリー", 2026),
   autre("汽笛[きてき]の{音[おと]さえ}誰[だれ]かが遮[さえぎ]る", "{même} le sifflet du train, quelqu'un le couvre.", "いちについて", 2025));
 point("N3", "〜さえ〜ば", "« Il suffit que… ».",
-  modele("君[きみ]{さえいれば}、何[なに]もいらない。", "{Il suffit que tu sois là}, je n'ai besoin de rien d'autre."));
+  modele("君[きみ]{さえいれば}、何[なに]もいらない。", "{Du moment que tu es là}, je n'ai besoin de rien d'autre."));
 point("N3", "〜こそ", "Mise en relief : « c'est justement… ».",
   modele("こちら{こそ}、よろしくお願[ねが]いします。", "{C'est moi qui} suis enchanté."),
   aimyon("あなた{こそ}期待[きたい]してるじゃん",
@@ -449,7 +449,7 @@ point("N3", "〜ことから", "« Du fait que… », « c'est parce que… que�
 point("N3", "さて", "« Bien », « bon, maintenant » : passer à un nouveau sujet.",
   modele("{さて}、次[つぎ]の話[はなし]に移[うつ]りましょう。", "{Bien}, passons au sujet suivant."));
 point("N3", "むしろ", "« Plutôt », « au contraire » : entre deux choix, celui qui convient le mieux.",
-  modele("嫌[きら]いではない。{むしろ}好[す]きだ。", "Je ne déteste pas. J'aime {plutôt} ça, {même}."),
+  modele("嫌[きら]いではない。{むしろ}好[す]きだ。", "Je ne déteste pas ça. {Au contraire}, j'aime bien."),
   aimyon("{むしろ}夢[ゆめ]であれよ、と思[おも]う",
     "J'en viens {plutôt} à souhaiter que ce soit un rêve.", "マシマロ", 2020,
     "むしろ : « plutôt », entre deux possibilités."));
@@ -523,7 +523,7 @@ point("N3", "〜に当たる", "« Correspondre à… », « équivaloir à… �
 point("N3", "〜に限る", "« Rien ne vaut… », « le mieux, c'est… ».",
   modele("夏[なつ]は冷[つめ]たいビール{に限[かぎ]る}。", "En été, {rien ne vaut} une bière fraîche."));
 point("N3", "〜わりに", "« Pour… », « par rapport à… » : le résultat ne correspond pas à ce que l'on attendrait.",
-  modele("この店[みせ]は安[やす]い{わりに}おいしい。", "{Pour} un restaurant bon marché, c'est bon."));
+  modele("この店[みせ]は安[やす]い{わりに}おいしい。", "{Pour} un restaurant si bon marché, c'est bon."));
 point("N3", "〜そうもない", "Radical du verbe + そうもない : « il y a peu de chances que… ».",
   modele("雨[あめ]は{止[や]みそうもない}。", "La pluie {n'a pas l'air près de s'arrêter}."),
   aimyon("{出来[でき]そうもない}",

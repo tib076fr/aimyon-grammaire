@@ -108,7 +108,7 @@ point("N2", "〜中を", "Nom + の中を : « dans… », « à l'intérieur de
 point("N2", "〜のもとで", "« Sous… » (la direction, la protection, la condition de…).",
   modele("有名[ゆうめい]な先生[せんせい]{のもとで}勉強[べんきょう]した。", "J'ai étudié {sous la direction d'}un professeur célèbre."));
 point("N2", "あと〜 (restant)", "あと + quantité : « encore… », « plus que… » ; あとの + nom : « le reste de… ».",
-  modele("{あと}五分[ごふん]で着[つ]きます。", "J'arrive dans cinq minutes {encore}."),
+  modele("{あと}五分[ごふん]で着[つ]きます。", "{Plus que} cinq minutes et j'arrive."),
   aimyon("どうせ暇[ひま]だから{あと}5分[ふん]寝[ね]かせて",
     "De toute façon je n'ai rien à faire : laisse-moi dormir {encore} cinq minutes.", "夢追いベンガル", 2019,
     "あと + quantité : « encore… »."));
@@ -193,7 +193,7 @@ point("N2", "〜ないではいられない", "« Ne pas pouvoir s'empêcher de�
 point("N2", "〜ねばならない", "« Devoir… » : forme écrite et vieillie de 〜なければならない (する → せねばならない).",
   modele("約束[やくそく]は{守[まも]らねばならない}。", "Une promesse {doit être tenue}."));
 point("N2", "〜たまえ", "Radical du verbe + たまえ : ordre adressé à quelqu'un de rang inférieur, employé surtout par les hommes.",
-  modele("まあ、{座[すわ]りたまえ}。", "Allons, {asseyez-vous}."));
+  modele("まあ、{座[すわ]りたまえ}。", "Allons, {assieds-toi donc}."));
 point("N2", "〜のうち(で)", "« Parmi… », « sur… » (un ensemble dans lequel on choisit).",
   modele("三人[さんにん]{のうちで}、誰[だれ]が一番[いちばん]若[わか]いですか。", "{Des} trois, qui est le plus jeune ?"));
 point("N2", "〜つつ / 〜つつも", "Radical du verbe + つつ : « tout en… » (simultanéité, formel). つつも : « bien que… », « tout en sachant que… ».",
@@ -222,7 +222,7 @@ point("N2", "〜どころではない", "« Ce n'est vraiment pas le moment de�
 point("N2", "〜ぶりに", "Durée + ぶりに : « pour la première fois depuis… ».",
   modele("十年[じゅうねん]{ぶりに}友達[ともだち]に会[あ]った。", "J'ai revu un ami {pour la première fois depuis} dix ans."));
 point("N2", "〜ては", "« Si… » suivi d'une conséquence fâcheuse ; répété (〜ては〜ては) : actions qui se répètent tour à tour.",
-  modele("そんなに{食[た]べては}、体[からだ]に悪[わる]い。", "{Manger} autant, c'est mauvais pour la santé."),
+  modele("そんなに{食[た]べては}、体[からだ]に悪[わる]い。", "{Si tu manges} autant, ça va te rendre malade."),
   aimyon("見[み]たくないものを{見[み]ては} 泣[な]いちゃうし",
     "{chaque fois que je vois} ce que je ne voudrais pas voir, je pleure,", "19歳になりたくない", 2015,
     "見ては : quand cela arrive, la suite (pénible) se répète."),
@@ -238,7 +238,7 @@ point("N2", "果たして", "Dans une question : « … vraiment ? » ; dans une
 point("N2", "〜かいがある", "« Valoir la peine », « porter ses fruits ».",
   modele("{練習[れんしゅう]したかいがあって}、優勝[ゆうしょう]できた。", "{L'entraînement a payé} : nous avons remporté le tournoi."));
 point("N2", "やがて", "« Bientôt », « au bout d'un moment », « avec le temps ».",
-  modele("{やがて}雨[あめ]は止[や]むでしょう。", "La pluie finira {bien} par cesser."));
+  modele("{やがて}雨[あめ]は止[や]むでしょう。", "La pluie {ne tardera pas} à cesser."));
 point("N2", "したがって", "« Par conséquent », « donc » (formel).",
   modele("雨[あめ]が降[ふ]っている。{したがって}、試合[しあい]は中止[ちゅうし]だ。", "Il pleut. {Par conséquent}, le match est annulé."));
 point("N2", "〜あげく", "« Après avoir longuement… , pour finir… » (résultat le plus souvent regrettable).",
@@ -352,7 +352,7 @@ point("N2", "〜てちょうだい", "« S'il te plaît, … » : demande inform
 point("N2", "〜とか (ouï-dire)", "En fin de phrase : « il paraît que… », « à ce qu'on dit » (information dont on n'est pas sûr).",
   modele("来月[らいげつ]、新[あたら]しい店[みせ]ができる{とか}。", "{Il paraît qu'}une nouvelle boutique ouvre le mois prochain."));
 point("N2", "〜ようではないか", "Volitif + ではないか (じゃないか) : « allons, faisons… ! » : invitation appuyée, ton de discours.",
-  modele("みんなで{頑張[がんば]ろうではないか}。", "{Donnons-nous-en donc la peine}, tous ensemble !"));
+  modele("みんなで{頑張[がんば]ろうではないか}。", "{Allons, donnons tout}, tous ensemble !"));
 point("N2", "〜かのようだ", "« Comme si… », « on dirait que… » (alors que ce n'est pas le cas).",
   modele("まるで夢[ゆめ]を見[み]ている{かのようだ}。", "{C'est comme si} je rêvais."));
 point("N2", "〜のではないだろうか", "« Ne serait-ce pas que… ? », « je crois bien que… » : avis avancé avec retenue.",
@@ -429,14 +429,14 @@ point("N2", "〜といった", "« Tel(s) que… », « comme… » : citer des 
 point("N2", "〜を込めて", "« En y mettant… », « avec tout… » (un sentiment).",
   modele("愛[あい]{を込[こ]めて}、手紙[てがみ]を書[か]いた。", "J'ai écrit cette lettre {avec tout} mon amour."));
 point("N2", "何から何まで", "« Tout, absolument tout », « de A à Z ».",
-  modele("{何[なに]から何[なに]まで}お世話[せわ]になりました。", "Vous vous êtes occupé de {tout, absolument tout} : merci."));
+  modele("{何[なに]から何[なに]まで}お世話[せわ]になりました。", "Merci pour {tout, absolument tout}."));
 point("N2", "〜は別として", "« Mis à part… », « … mis de côté ».",
   modele("味[あじ]{は別[べつ]として}、見[み]た目[め]はきれいだ。", "Le goût {mis à part}, c'est joli à regarder."),
   aimyon("イエスかノーか{は別[べつ]として}",
     "Oui ou non, {là n'est pas la question} :", "満月の夜なら", 2018,
     "〜は別として : « mis à part… », « sans parler de… »."));
 point("N2", "〜だけに", "« Justement parce que… », « d'autant plus que… ».",
-  modele("楽[たの]しみにしていた{だけに}、中止[ちゅうし]は残念[ざんねん]だ。", "Je m'en réjouissais, l'annulation est {d'autant plus} décevante."));
+  modele("楽[たの]しみにしていた{だけに}、中止[ちゅうし]は残念[ざんねん]だ。", "Je m'en faisais une joie : l'annulation n'en est {que plus} décevante."));
 point("N2", "〜だけは〜", "Verbe + だけは + même verbe : « j'ai toujours fait… (mais sans garantie pour la suite) », « pour ce qui est de…, c'est fait ».",
   modele("{やるだけはやった}。あとは結果[けっか]を待[ま]つだけだ。", "{J'ai fait tout ce que je pouvais}. Il n'y a plus qu'à attendre le résultat."));
 point("N2", "〜だけあって / 〜だけのことはある", "« Ce n'est pas pour rien que… », « comme on peut s'y attendre de… » (résultat positif).",
@@ -444,7 +444,7 @@ point("N2", "〜だけあって / 〜だけのことはある", "« Ce n'est pas
 point("N2", "何より", "« Plus que tout », « avant tout » ; 何よりだ : « c'est le principal », « j'en suis heureux ».",
   modele("元気[げんき]で{何[なに]より}です。", "Vous allez bien, {c'est le principal}."));
 point("N2", "何といっても", "« Quoi qu'on en dise », « avant tout ».",
-  modele("夏[なつ]は{何[なん]といっても}海[うみ]だ。", "L'été, {quoi qu'on en dise}, c'est la mer."));
+  modele("夏[なつ]は{何[なん]といっても}海[うみ]だ。", "L'été, {rien ne vaut} la mer."));
 point("N2", "〜か何か", "« … ou quelque chose comme ça ».",
   modele("お茶[ちゃ]{か何[なに]か}飲[の]みませんか。", "Vous ne voulez pas un thé {ou quelque chose} ?"));
 point("N2", "〜てならない", "« Ne pas pouvoir s'empêcher de… », « terriblement… » : un sentiment qui s'impose de lui-même et qui dure.",

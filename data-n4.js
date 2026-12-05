@@ -100,7 +100,7 @@ point("N4", "〜てあげる / 〜てくれる / 〜てもらう", "Rendre servi
     "抱きしめて + もらえない (potentiel négatif de もらう) : « ne pas pouvoir obtenir qu'on me serre dans ses bras ». Chanson écrite par Aimyon pour Masaki Suda."),
   autre("傘[かさ]を{さしてくれる}人[ひと]が", "quelqu'un qui {me tienne} un parapluie,", "皐月", 2022));
 point("N4", "〜てある", "État résultant d'une action faite volontairement par quelqu'un.",
-  modele("窓[まど]が{開[あ]けてあります}。", "La fenêtre {a été ouverte (et l'est restée)}."),
+  modele("窓[まど]が{開[あ]けてあります}。", "La fenêtre {est restée ouverte} (quelqu'un l'a ouverte exprès)."),
   aimyon("助[たす]けが来[く]るシステムに{してあるよ}",
     "{tout est prévu} pour que du secours arrive.", "プレゼント", null,
     "システムにする (en faire un système) → してある : c'est déjà mis en place, et cela reste ainsi."));
@@ -150,7 +150,7 @@ point("N4", "〜のに", "« Alors que », « bien que » : exprime surprise ou 
     "〜たらいいのに exprime un souhait irréalisé."),
   autre("求[もと]めて{ないのに}な、いらない", "{alors que} je ne la demande pas. Je n'en veux pas.", "猫にジェラシー", 2024));
 point("N4", "〜し", "Énumérer plusieurs raisons : « et puis… ».",
-  modele("この店[みせ]は安[やす]い{し}、おいしい{し}、よく来[き]ます。", "Ce restaurant est bon marché, {et puis} c'est bon {: alors} j'y viens souvent."),
+  modele("この店[みせ]は安[やす]い{し}、おいしい{し}、よく来[き]ます。", "Ce restaurant est bon marché, {et puis} c'est bon : j'y viens souvent."),
   aimyon("あまり優[やさ]しくない{し}",
     "Tu n'es pas très tendre, {et puis}", "ふたりの世界", null,
     "し énumère une raison parmi d'autres ; la suite est sous-entendue."));
@@ -524,7 +524,7 @@ point("N4", "〜ないと", "« Il faut que… » : version familière et abrég
     "« La vie, {il faut en profiter}, hein ! »", "さながらロンリー", 2026,
     "楽しまないと(いけない) : « il faut… », la fin est sous-entendue."));
 point("N4", "〜かい", "Marque de question familière, d'un ton plutôt masculin.",
-  modele("元気[げんき]{かい}？", "Ça va {?}"),
+  modele("元気[げんき]{かい}？", "Ça va, {dis} ?"),
   aimyon("少[すこ]しだけいい{かい}?",
     "Juste un peu, tu veux bien{, dis} ?", "from 四階の角部屋", 2019,
     "かい : marque de question familière."),

@@ -158,7 +158,7 @@ point("N1", "〜かれ〜かれ", "Deux adjectifs opposés + かれ : « que ce 
 point("N1", "〜に〜ない", "Verbe + に + même verbe au potentiel négatif : « avoir envie de… sans le pouvoir ».",
   modele("みんなの前[まえ]では{泣[な]くに泣[な]けない}。", "Devant tout le monde, {j'ai envie de pleurer mais je ne peux pas}."));
 point("N1", "〜ようにも〜ない", "Volitif + にも + potentiel négatif : « j'aurais beau vouloir…, impossible ».",
-  modele("お金[かね]がなくて、{帰[かえ]ろうにも帰[かえ]れない}。", "Sans argent, {je voudrais rentrer que je ne le pourrais pas}."));
+  modele("お金[かね]がなくて、{帰[かえ]ろうにも帰[かえ]れない}。", "Sans argent, {j'ai beau vouloir rentrer, je ne peux pas}."));
 point("N1", "〜なくして(は)", "« Sans… », « s'il n'y avait pas… » (formel).",
   modele("努力[どりょく]{なくして}、成功[せいこう]はない。", "{Sans} effort, pas de réussite."));
 point("N1", "〜のなんのって", "« … à un point, je ne te dis pas » (familier).",
@@ -183,7 +183,7 @@ point("N1", "〜でもなんでもない", "« N'être absolument pas… », « 
 point("N1", "〜くもなんともない", "Adjectif en い à la forme く + もなんともない : « pas… du tout », « pas… le moins du monde ».",
   modele("そんな話[はなし]は{面白[おもしろ]くもなんともない}。", "Cette histoire {n'a strictement rien de drôle}."));
 point("N1", "〜ぐるみ", "Nom + ぐるみ : « … tout entier », « à l'échelle de tout… ».",
-  modele("{家族[かぞく]ぐるみ}で付[つ]き合[あ]っている。", "Nos {deux familles entières} se fréquentent."));
+  modele("{家族[かぞく]ぐるみ}で付[つ]き合[あ]っている。", "Nous nous fréquentons {en famille, parents et enfants}."));
 point("N1", "〜そばから", "« À peine… que (déjà)… » : ce qui suit est le plus souvent fâcheux, ou réduit à néant ce qu'on vient de faire.",
   modele("{聞[き]いたそばから}忘[わす]れてしまう。", "{À peine l'ai-je entendu que} je l'oublie."));
 point("N1", "訳あり", "« Qui a ses raisons », « pour des raisons que l'on ne précise pas » : souvent un euphémisme (un article « à défaut », par exemple).",
@@ -199,7 +199,7 @@ point("N1", "〜んがため(に)", "Base négative + んがために : « afin 
 point("N1", "〜なり〜なり", "« … ou… (au choix) », « soit… soit… ».",
   modele("電話[でんわ]{なり}メール{なり}で連絡[れんらく]してください。", "Contactez-moi {soit} par téléphone, {soit} par e-mail."));
 point("N1", "〜ないでもない", "Double négation : « ce n'est pas que… ne… pas », « dans une certaine mesure, si ».",
-  modele("そう言[い]われると、そんな気[き]が{しないでもない}。", "À t'entendre, {ce n'est pas que je n'aie pas} cette impression."));
+  modele("そう言[い]われると、そんな気[き]が{しないでもない}。", "À t'entendre, {je n'en suis pas loin} : j'ai un peu cette impression."));
 point("N1", "〜もさることながら", "« … est certes important, mais… plus encore » (formel).",
   modele("味[あじ]{もさることながら}、見[み]た目[め]も美[うつく]しい。", "Le goût {est une chose, mais} la présentation est belle aussi."));
 point("N1", "〜でなくてなんだろう", "« Si ce n'est pas…, qu'est-ce donc ? » : affirmation emphatique (formel).",
@@ -251,7 +251,7 @@ point("N1", "〜にもほどがある", "« Il y a des limites à… ! », « c'
 point("N1", "〜にもまして", "« Plus encore que… » (いつにもまして « plus que jamais »).",
   modele("今日[きょう]の彼女[かのじょ]はいつ{にもまして}きれいだ。", "Aujourd'hui, elle est {plus} belle {que} jamais."));
 point("N1", "〜まくる", "Radical du verbe + まくる : faire quelque chose sans retenue, « à tout-va », « comme un fou ».",
-  modele("一日中[いちにちじゅう]{歌[うた]いまくった}。", "J'ai {chanté à tue-tête} toute la journée."),
+  modele("一日中[いちにちじゅう]{歌[うた]いまくった}。", "J'ai {chanté sans m'arrêter} toute la journée."),
   aimyon("馬鹿騒[ばかさわ]ぎした奴[やつ]らがアホみたいに{撮[と]りまくった}",
     "Des types surexcités ont {mitraillé} la scène comme des idiots :", "生きていたんだよな", 2016,
     "撮る → 撮り + まくる : faire sans retenue, encore et encore."));
