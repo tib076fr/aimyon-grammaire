@@ -988,8 +988,15 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .fiche-kanji mark { background: var(--accent-doux); color: var(--accent); border-radius: 3px; padding: 0 1px; }
 .fiche-kanji cite { display: flex; align-items: center; gap: 10px; }
 .pochette-kanji { border-radius: 6px; flex: none; }
-.vocabulaire { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.vocabulaire li { padding: 10px 14px; border: 1px solid var(--bord); border-radius: 10px; display: grid; gap: 2px; }
+.vocabulaire { list-style: none; padding: 0; margin: 0; }
+/* Vocabulaire en lexique : le mot à gauche, le sens à droite */
+.vocabulaire li {
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 14px; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--bord);
+}
+.vocabulaire li:first-child { border-top: 1px solid var(--bord); }
+.vocabulaire .voc-mot { grid-row: 1 / span 2; }
+.vocabulaire .voc-sens, .vocabulaire .voc-en { grid-column: 2; }
 .vocabulaire .voc-mot { font-size: 1.35rem; line-height: 2; }
 .vocabulaire .voc-mot ruby rt { font-size: 0.55em; }
 .voc-sens { font-weight: 600; }
@@ -1014,3 +1021,22 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .kanji-lectures .lecture { white-space: nowrap; }
 .tete-kanji-liste { padding-top: 24px; }
 .navigation-kanji { grid-template-columns: 1fr 1fr; }
+
+/* Fiche kanji sur ordinateur : bandeau (kanji, lectures, tracé), puis deux colonnes
+   (la chanson et les autres lignes à gauche, le vocabulaire à droite) */
+@media (min-width: 1000px) {
+  .kanji-haut { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: start; }
+  .kanji-haut .kanji-tete { display: contents; }
+  .kanji-haut .k-traits { margin-top: 0; }
+  .kanji-haut .trace-anime { flex-direction: column; align-items: center; }
+  .kanji-haut .etapes-traits { grid-template-columns: repeat(auto-fill, 52px); max-width: 240px; }
+  .kanji-bas {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: 40px; align-items: start; margin-top: 8px;
+  }
+  .kanji-bas .k-chanson { grid-column: 1; grid-row: 1; }
+  .kanji-bas .k-autres { grid-column: 1; grid-row: 2; }
+  .kanji-bas .k-vocabulaire { grid-column: 2; grid-row: 1 / span 2; }
+  .kanji-bas .k-chanson:only-child, .kanji-bas .k-vocabulaire:only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) { .vocabulaire li { grid-template-columns: 6.5rem minmax(0, 1fr); } }

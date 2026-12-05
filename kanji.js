@@ -113,6 +113,7 @@ function afficherKanji(k) {
   zoneKanji.innerHTML = `
     <p class="fil-ariane"><a href="kanji.html">← Kanji</a></p>
     <article class="fiche fiche-kanji">
+      <div class="kanji-haut">
       <div class="kanji-tete">
         <h1 class="kanji-grand"><span lang="ja">${k}</span><span class="lecteur-ecran"> : ${echapper(sens.join(", "))}</span></h1>
         <div class="kanji-infos">
@@ -134,7 +135,7 @@ function afficherKanji(k) {
         </div>
       </div>
 
-      <section class="kanji-section" aria-labelledby="titre-traits">
+      <section class="kanji-section k-traits" aria-labelledby="titre-traits">
         <h2 id="titre-traits">Ordre des traits</h2>
         <div class="trace-anime">
           <div role="img" aria-label="${k} tracé trait par trait, ${f.traits} traits">${svgKanji(f, { numeros: true, classe: "svg-anime" })}</div>
@@ -144,14 +145,17 @@ function afficherKanji(k) {
           ${f.trace.map((_, i) => `<li><span class="lecteur-ecran">Trait ${i + 1} sur ${f.traits}</span>${svgKanji(f, { jusqua: i + 1, nouveau: true })}</li>`).join("")}
         </ol>
       </section>
+      </div>
+
+      <div class="kanji-bas">
 
       ${exemple ? `
-      <section class="kanji-section" aria-labelledby="titre-chanson">
+      <section class="kanji-section k-chanson" aria-labelledby="titre-chanson">
         <h2 id="titre-chanson">Dans une chanson</h2>
         ${blocChanson(exemple, k)}
       </section>` : ""}
 
-      <section class="kanji-section" aria-labelledby="titre-vocabulaire">
+      <section class="kanji-section k-vocabulaire" aria-labelledby="titre-vocabulaire">
         <h2 id="titre-vocabulaire">Vocabulaire</h2>
         <ul class="vocabulaire">
           ${f.vocabulaire.map((v) => `<li>
@@ -163,18 +167,20 @@ function afficherKanji(k) {
       </section>
 
       ${autres.length ? `
-      <section class="kanji-section" aria-labelledby="titre-autres">
+      <section class="kanji-section k-autres" aria-labelledby="titre-autres">
         <h2 id="titre-autres">Ailleurs sur le site</h2>
         <ul class="autres-lignes">
           ${autres.map((ex) => `<li><p class="japonais" lang="ja">${furiganaAvecKanji(ex.japonais, k)}</p>
             <p class="autre-source">♪ <span lang="ja">${htmlTitre(ex.chanson)}</span> · <a href="${lienFiche(ex.point)}"><span lang="ja">${echapper(ex.point.titre)}</span> ›</a></p></li>`).join("")}
         </ul>
       </section>` : ""}
+      </div>
 
       ${f.elements.length ? `<p class="kanji-elements"><span class="etiquette">Éléments</span> <span lang="ja">${f.elements.map(echapper).join("・")}</span></p>` : ""}
       <p class="sources">Sources : KANJIDIC2 et JMdict (EDRDG) · KanjiVG ·
         <a href="https://jisho.org/search/${encodeURIComponent(k)}%20%23kanji" target="_blank" rel="noopener">Jisho ↗</a> ·
-        <a href="https://jpdb.io/kanji/${encodeURIComponent(k)}" target="_blank" rel="noopener">jpdb ↗</a></p>
+        <a href="https://jpdb.io/kanji/${encodeURIComponent(k)}" target="_blank" rel="noopener">jpdb ↗</a> ·
+        <a href="https://www.wanikani.com/kanji/${encodeURIComponent(k)}" target="_blank" rel="noopener">WaniKani ↗</a></p>
     </article>
     <nav class="navigation-fiche navigation-kanji" aria-label="Autres kanji">
       ${index > 0 ? `<a class="voisine precedente" href="kanji.html?k=${encodeURIComponent(LISTE_KANJI[index - 1])}"><span class="lecteur-ecran">Kanji précédent : </span><span aria-hidden="true">‹</span> <span lang="ja">${LISTE_KANJI[index - 1]}</span></a>` : "<span></span>"}
