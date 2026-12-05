@@ -142,7 +142,7 @@ function nettoyer(ligne) {
 }
 // Idéophonogramme simple : « 形声。「A」+音符「B」。 »
 function formeSimple(k, ligne) {
-  const m = nettoyer(ligne).match(/^\*\s*形声(?:文字)?。\s*「([^」\s（*]+)[^」]*」(?:（[^）]*）)?\s*[+＋]\s*音符\s*「([^」\s]+)\s*」。/);
+  const m = nettoyer(ligne).match(/^\*\s*形声(?:文字)?[、。]\s*「([^」\s（*]+)[^」]*」(?:（[^）]*）)?\s*[+＋]\s*(?:音符|声符)\s*「([^」\s（(]+)[^」]*」(?:。|\s*$)/);
   return m ? `${element(m[1], k)} donne le sens, ${m[2]} la prononciation.` : null;
 }
 function origine(k) {
