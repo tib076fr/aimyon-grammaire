@@ -900,19 +900,36 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 @media (min-width: 1000px) { .exemples { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .piste { position: relative; } /* contient les textes masqués pour lecteurs d'écran */
 
-/* ---------- Ordinateur : plus de carrousel, tout est visible ----------
-   La chanson principale en grand à gauche, les autres empilées à droite,
-   la phrase modèle en dessous sur toute la largeur. */
+/* Onglets des chansons : seulement sur ordinateur */
+.onglets { display: none; }
+.piste > blockquote[hidden] { display: none; }
+
+/* ---------- Ordinateur : les chansons en onglets ----------
+   Une rangée de pastilles (pochette + titre) au-dessus d'une seule carte
+   pleine largeur ; la phrase modèle en dessous. */
 @media (min-width: 1000px) {
   .exemples > .carrousel, .carrousel ~ blockquote { grid-column: 1 / -1; }
-  .piste {
-    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px;
-    overflow: visible; scroll-snap-type: none; align-items: start; padding-bottom: 0;
-  }
-  .exemples .piste > blockquote:first-child { grid-column: 1; grid-row: 1; }
-  .exemples .piste > blockquote:first-child:nth-last-child(3) { grid-row: 1 / span 2; }
-  .exemples .piste > blockquote:not(:first-child) { grid-column: 2; }
-  .piste > blockquote.court .japonais { font-size: 1.1rem; }
-  .piste > blockquote.court cite .pochette img { width: 44px; height: 44px; }
+  .piste { display: block; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
   .carrousel-nav { display: none; }
+  .onglets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .onglets [role="tab"] {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 16px 5px 6px;
+    border-radius: 999px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte);
+    font: inherit; font-size: 0.95rem; cursor: pointer;
+  }
+  .onglets [role="tab"]:hover { border-color: var(--accent); }
+  .onglets [role="tab"][aria-selected="true"] {
+    border-color: var(--accent); background: var(--accent-doux); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600;
+  }
+  .onglets img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .onglets [role="tab"]:not(:has(img)) { padding-left: 16px; }
+
+  /* Deux colonnes : l'explication à gauche, les exemples à droite */
+  [data-presentation="deuxcol"] .fiche {
+    display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 40px;
+    grid-template-rows: repeat(5, auto) 1fr; align-items: start;
+  }
+  [data-presentation="deuxcol"] .fiche > * { grid-column: 1; }
+  [data-presentation="deuxcol"] .fiche > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  [data-presentation="deuxcol"] .fiche-tete { flex-wrap: wrap; }
 }

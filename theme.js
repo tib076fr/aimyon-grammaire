@@ -6,6 +6,7 @@
 //    data-ambiance   souci (par défaut) | sakura | encre
 //    data-taille     normal | grand
 //    data-police     gothique | mincho
+//    data-presentation  onglets | deuxcol (fiches sur ordinateur)
 //    classe traductions-cachees : traductions des exemples floutées
 // ============================================================
 (function () {
@@ -28,6 +29,7 @@
     racine.dataset.ambiance = ambiance === "sakura" || ambiance === "encre" ? ambiance : "souci";
     racine.dataset.taille = lire("taille") === "grand" ? "grand" : "normal";
     racine.dataset.police = lire("police") === "mincho" ? "mincho" : "gothique";
+    racine.dataset.presentation = lire("presentation") === "deuxcol" ? "deuxcol" : "onglets";
     racine.classList.toggle("traductions-cachees", lire("traductions-cachees") === "1");
     if (document.readyState !== "loading") majCouleurBarre();
   }

@@ -105,14 +105,27 @@ function creerExemple(ex) {
     </blockquote>`;
 }
 
-// Plusieurs chansons pour un même point : une carte par chanson, que l'on fait
-// glisser (on voit le bord de la suivante) ; flèches et points pour la souris.
+// Plusieurs chansons pour un même point : une carte par chanson.
+// Sur téléphone, on les fait glisser (on voit le bord de la suivante) ;
+// sur ordinateur, une rangée d'onglets (pochette + titre) montre une carte à la fois.
+let numeroCarrousel = 0;
 function creerCarrousel(extraits) {
   if (extraits.length < 2) return extraits.map((ex) => creerExemple(ex)).join("");
   const n = extraits.length;
+  const k = ++numeroCarrousel;
+  const onglets = extraits.map((ex, i) => {
+    const pochette = POCHETTES[ex.chanson.replace(" (album)", "")];
+    const image = pochette
+      ? `<img src="${echapper(urlSure(pochette.image))}" alt="" width="32" height="32" loading="lazy" data-retirer="soi">`
+      : "";
+    return `<button type="button" role="tab" id="onglet-${k}-${i}" aria-controls="carte-${k}-${i}"
+      aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${image}<span class="onglet-titre" lang="ja">${htmlTitre(ex.chanson)}</span></button>`;
+  }).join("");
+  const cartes = extraits.map((ex, i) => creerExemple(ex).replace("<blockquote ", `<blockquote id="carte-${k}-${i}" `)).join("");
   return `
     <div class="carrousel" role="region" aria-label="${n} chansons pour ce point">
-      <div class="piste" tabindex="0">${extraits.map((ex) => creerExemple(ex)).join("")}</div>
+      <div class="onglets" role="tablist" aria-label="Choisir la chanson">${onglets}</div>
+      <div class="piste" tabindex="0">${cartes}</div>
       <div class="carrousel-nav">
         <button type="button" class="carrousel-prec" aria-label="Chanson précédente" disabled>‹</button>
         <span class="carrousel-points" aria-hidden="true">${extraits.map((_, i) => `<i${i === 0 ? ' class="actif"' : ""}></i>`).join("")}</span>
@@ -283,16 +296,59 @@ document.addEventListener("click", (e) => {
   const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   piste.scrollBy({ left: bouton.classList.contains("carrousel-suiv") ? pas : -pas, behavior: doux ? "smooth" : "auto" });
 });
-// Sur ordinateur la piste n'est plus un carrousel : elle sort de l'ordre de tabulation.
+// Sur ordinateur, le carrousel devient des onglets : une seule carte visible,
+// les autres masquées ; la piste sort de l'ordre de tabulation.
 const grandEcran = window.matchMedia("(min-width: 1000px)");
+function montrerCarte(carrousel, actif) {
+  const onglets = [...carrousel.querySelectorAll('[role="tab"]')];
+  const cartes = [...carrousel.querySelector(".piste").children];
+  onglets.forEach((o, i) => {
+    o.setAttribute("aria-selected", i === actif);
+    o.tabIndex = i === actif ? 0 : -1;
+  });
+  cartes.forEach((c, i) => {
+    if (grandEcran.matches) {
+      c.setAttribute("role", "tabpanel");
+      c.setAttribute("aria-labelledby", onglets[i].id);
+      c.hidden = i !== actif;
+    } else {
+      c.removeAttribute("role");
+      c.removeAttribute("aria-labelledby");
+      c.hidden = false;
+    }
+  });
+  carrousel.dataset.actif = actif;
+}
 function majPistes() {
-  document.querySelectorAll(".piste").forEach((piste) => {
+  document.querySelectorAll(".carrousel").forEach((carrousel) => {
+    const piste = carrousel.querySelector(".piste");
     if (grandEcran.matches) piste.removeAttribute("tabindex");
     else piste.setAttribute("tabindex", "0");
+    montrerCarte(carrousel, Number(carrousel.dataset.actif || 0));
   });
 }
 majPistes();
 grandEcran.addEventListener("change", majPistes);
+document.addEventListener("click", (e) => {
+  const onglet = e.target.closest('.onglets [role="tab"]');
+  if (!onglet) return;
+  const carrousel = onglet.closest(".carrousel");
+  montrerCarte(carrousel, [...carrousel.querySelectorAll('[role="tab"]')].indexOf(onglet));
+});
+// Clavier : flèches gauche / droite, Début et Fin entre les onglets
+document.addEventListener("keydown", (e) => {
+  const onglet = e.target.closest && e.target.closest('.onglets [role="tab"]');
+  if (!onglet) return;
+  const carrousel = onglet.closest(".carrousel");
+  const onglets = [...carrousel.querySelectorAll('[role="tab"]')];
+  const i = onglets.indexOf(onglet);
+  const cible = { ArrowRight: (i + 1) % onglets.length, ArrowLeft: (i - 1 + onglets.length) % onglets.length,
+    Home: 0, End: onglets.length - 1 }[e.key];
+  if (cible === undefined) return;
+  e.preventDefault();
+  montrerCarte(carrousel, cible);
+  onglets[cible].focus();
+});
 document.addEventListener("scroll", (e) => {
   if (e.target instanceof Element && e.target.classList.contains("piste")) majCarrousel(e.target.closest(".carrousel"));
 }, true);

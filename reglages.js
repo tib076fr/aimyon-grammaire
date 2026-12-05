@@ -12,7 +12,7 @@ const CLE_LANGUE = "aimyon-grammaire:langue";
 const CLE_TRADUCTIONS = "aimyon-grammaire:traductions-cachees"; // "1" = traductions floutées
 const CLE_TITRES_REGLAGE = "aimyon-grammaire:titres"; // "international" ou "original"
 // Apparence, lue par theme.js : nom du groupe de boutons radio -> valeur par défaut
-const APPARENCE = { mode: "auto", ambiance: "souci", taille: "normal", police: "gothique" };
+const APPARENCE = { mode: "auto", ambiance: "souci", taille: "normal", police: "gothique", presentation: "onglets" };
 
 function lireReglage(cle) {
   try { return localStorage.getItem(cle); } catch (e) { return null; }
