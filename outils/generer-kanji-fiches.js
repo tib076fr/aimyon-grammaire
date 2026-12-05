@@ -243,13 +243,15 @@ for (const n of NIVEAUX) {
     const e = exemple(k); if (e) stats.exemple++;
     sortie[k] = { ...kd, niveau: n, elements: KRAD[k] || [], trace: vg.traits, numeros: vg.numeros, vocabulaire, origine: o, exemple: e,
       ...(e ? {} : { chansons: chansonsAvec(k) }) };
-    liste[k] = [n, (kd.fr[0] || kd.en[0] || "")];
+    // Lectures en kana sans okurigana (ひと.つ -> ひと) pour la recherche en kana ou en romaji, et tous les sens.
+    const lectures = [...new Set([...kd.on, ...kd.kun].map((l) => l.split(".")[0].replace(/-/g, "")))].join(" ");
+    liste[k] = [n, (kd.fr[0] || kd.en[0] || ""), lectures, (kd.fr.length ? kd.fr : kd.en).join(" ; ")];
   }
   fs.writeFileSync(path.join(racine, `data-kanji-${n.toLowerCase()}.js`), entete +
     `KANJI_FICHES[${JSON.stringify(n)}] = {\n` + Object.entries(sortie).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n};\n");
 }
 fs.writeFileSync(path.join(racine, "data-kanji-liste.js"), entete +
-  "// La liste de tous les kanji : caractère -> [niveau, premier sens]. Les fiches sont dans data-kanji-n5.js … n1.js.\n" +
+  "// La liste de tous les kanji : caractère -> [niveau, premier sens, lectures en kana, tous les sens]. Les fiches sont dans data-kanji-n5.js … n1.js.\n" +
   "const KANJI_LISTE = " + JSON.stringify(liste) + ";\nconst KANJI_FICHES = {};\n");
 console.log(Object.keys(liste).length, "kanji ; vocabulaire choisi à la main :", stats.vocabMain, "; origine :", stats.origine,
   "; exemple :", stats.exemple, "; traits KanjiVG ≠ KANJIDIC2 :", stats.ecartTraits.join(""));

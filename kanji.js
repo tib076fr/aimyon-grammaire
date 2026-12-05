@@ -102,33 +102,94 @@ function afficherListe() {
       <h1>Kanji</h1>
       <p>Une fiche par kanji : lectures, sens, origine, ordre des traits, une ligne de chanson d'Aimyon quand il y en a une, et le vocabulaire courant qui l'utilise.</p>
       <p class="reglage-aide">${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
-      <label class="recherche-kanji">Chercher un kanji ou un sens
-        <input type="search" id="recherche-kanji" autocomplete="off" spellcheck="false"></label>
+      <div class="recherche-kanji">
+      <label for="recherche-kanji">Chercher un kanji, une lecture ou un sens</label>
+      <input type="search" id="recherche-kanji" autocomplete="off" spellcheck="false" autocapitalize="none" enterkeyhint="search"
+        placeholder="人, ひと, hito, être humain…" aria-describedby="aide-recherche-kanji">
+      <p id="aide-recherche-kanji" class="reglage-aide">Lectures en kana ou en romaji (hito, kou, shi ou si…).</p>
+      </div>
+      <div class="filtre-niveaux-kanji">
+        <span class="etiquette-filtre" id="etiquette-niveaux-kanji">Niveau</span>
+        <div class="puces" role="group" aria-labelledby="etiquette-niveaux-kanji">
+          ${["Tous", ...NIVEAUX].map((n) => `<button type="button" class="puce${n === "Tous" ? "" : " puce-" + n}" data-niveau="${n}" aria-pressed="${n === "Tous"}">${n === "Tous" ? "Tous" : `<span class="pastille" aria-hidden="true"></span>${n}`}</button>`).join("")}
+        </div>
+      </div>
       <p id="compte-kanji" class="reglage-aide" role="status"></p>
     </div>
     ${NIVEAUX.map((n) => {
       const ks = LISTE_KANJI.filter((k) => KANJI_LISTE[k][0] === n);
       return `
-    <section class="niveau-kanji" aria-labelledby="titre-${n}">
+    <section class="niveau-kanji" data-niveau="${n}" aria-labelledby="titre-${n}">
       <h2 id="titre-${n}">${n} <span class="compte-niveau">${ks.length} kanji</span></h2>
       <ul class="grille-kanji">
-        ${ks.map((k) => `<li data-cherche="${echapper((k + " " + KANJI_LISTE[k][1]).toLowerCase())}"><a href="kanji.html?k=${encodeURIComponent(k)}">
+        ${ks.map((k) => `<li data-k="${k}"><a href="kanji.html?k=${encodeURIComponent(k)}">
           <span class="tuile-kanji" lang="ja">${k}</span><span class="tuile-sens">${echapper(KANJI_LISTE[k][1])}</span></a></li>`).join("")}
       </ul>
     </section>`;
     }).join("")}`;
   const champ = document.getElementById("recherche-kanji");
-  champ.addEventListener("input", () => {
-    const q = champ.value.trim().toLowerCase();
-    let n = 0;
-    for (const li of zoneKanji.querySelectorAll(".grille-kanji li")) {
-      const ok = !q || li.dataset.cherche.includes(q);
-      li.hidden = !ok;
-      if (ok) n++;
-    }
-    for (const section of zoneKanji.querySelectorAll(".niveau-kanji")) section.hidden = !section.querySelector("li:not([hidden])");
-    document.getElementById("compte-kanji").textContent = q ? `${n} kanji trouvé${n > 1 ? "s" : ""}` : "";
+  const niveaux = new Set(); // niveaux cochés ; vide = tous
+  const puces = zoneKanji.querySelectorAll(".filtre-niveaux-kanji .puce");
+  for (const puce of puces) puce.addEventListener("click", () => {
+    const n = puce.dataset.niveau;
+    if (n === "Tous") niveaux.clear();
+    else if (niveaux.has(n)) niveaux.delete(n);
+    else niveaux.add(n);
+    if (niveaux.size === NIVEAUX.length) niveaux.clear();
+    for (const p of puces) p.setAttribute("aria-pressed", p.dataset.niveau === "Tous" ? !niveaux.size : niveaux.has(p.dataset.niveau));
+    filtrer();
   });
+  champ.addEventListener("input", filtrer);
+
+  function filtrer() {
+    const cherche = preparerRecherche(champ.value);
+    let n = 0;
+    for (const section of zoneKanji.querySelectorAll(".niveau-kanji")) {
+      const niveauOk = !niveaux.size || niveaux.has(section.dataset.niveau);
+      let visibles = 0;
+      for (const li of section.querySelectorAll(".grille-kanji li")) {
+        const ok = niveauOk && (!cherche || correspond(li.dataset.k, cherche));
+        li.hidden = !ok;
+        if (ok) visibles++;
+      }
+      section.hidden = !visibles;
+      n += visibles;
+    }
+    document.getElementById("compte-kanji").textContent = cherche || niveaux.size ? `${n} kanji trouvé${n > 1 ? "s" : ""}` : "";
+  }
+}
+
+// ---------- Recherche : kanji, sens (sans tenir compte des accents), lecture en kana ou en romaji ----------
+const sansAccents = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Romaji comparable : Hepburn (si -> shi, tu -> tsu…), voyelles longues ramenées à une seule (voir romaji.js).
+function romajiComparable(t) {
+  return simplifierRomaji(t.toLowerCase()
+    .replace(/[âā]/g, "a").replace(/[îī]/g, "i").replace(/[êē]/g, "e")
+    .replace(/si/g, "shi").replace(/ti/g, "chi").replace(/tu/g, "tsu").replace(/(?<![sc])hu/g, "fu").replace(/zi/g, "ji")
+    .replace(/sy([aou])/g, "sh$1").replace(/[tc]y([aou])/g, "ch$1").replace(/[zj]y([aou])/g, "j$1")
+    .replace(/n'/g, "n"));
+}
+const LECTURES_ROMAJI = {};
+for (const k of LISTE_KANJI) LECTURES_ROMAJI[k] = KANJI_LISTE[k][2].split(" ").filter(Boolean).map((l) => romajiComparable(kanaVersRomaji(l)));
+const motsSeuls = (t) => " " + sansAccents(t).replace(/[^a-z0-9]+/g, " ").trim();
+const SENS_MOTS = {};
+for (const k of LISTE_KANJI) SENS_MOTS[k] = motsSeuls(KANJI_LISTE[k][3] || KANJI_LISTE[k][1]);
+function preparerRecherche(valeur) {
+  const q = valeur.trim();
+  if (!q) return null;
+  const kanji = [...q].filter((c) => KANJI_LISTE[c]);
+  const kana = /^[\u3040-\u30ff\s]+$/.test(q);
+  const latin = /^[a-zA-Z\u00c0-\u017f' -]+$/.test(q);
+  return {
+    kanji,
+    texte: motsSeuls(q).trim(),
+    romaji: kana ? romajiComparable(kanaVersRomaji(q)) : latin ? romajiComparable(q) : null,
+  };
+}
+function correspond(k, c) {
+  if (c.kanji.length) return c.kanji.includes(k);
+  if (c.romaji && LECTURES_ROMAJI[k].some((l) => l.startsWith(c.romaji))) return true;
+  return !!c.texte && SENS_MOTS[k].includes(" " + c.texte); // le sens doit commencer un mot (« eau » ne trouve pas « beau »)
 }
 
 function afficherKanji(k) {
