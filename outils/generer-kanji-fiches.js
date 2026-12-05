@@ -85,6 +85,7 @@ for (const bloc of fs.readFileSync(path.join(dossier, "JMdict_e"), "utf8").split
 // Vocabulaire choisi à la main (avec le sens en français) : kanji, mot, lecture, sens, « irr » si lecture irrégulière
 const CHOIX = {};
 for (const [k, mot, lecture, fr, irr] of lireTsv("vocabulaire.tsv")) {
+  if (!mot.includes(k)) { console.warn(`vocabulaire.tsv : ${mot} ne contient pas ${k}, ignoré`); continue; }
   const en = MOT.get(mot + "|" + lecture);
   if (!en) { console.warn(`vocabulaire.tsv : ${mot} (${lecture}) absent de JMdict, ignoré`); continue; }
   (CHOIX[k] = CHOIX[k] || []).push({ mot, lecture, fr, en, ...(irr === "irr" ? { irregulier: true } : {}) });

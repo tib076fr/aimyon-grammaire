@@ -325,3 +325,663 @@
 父	お父さん	おとうさん	papa, père	
 父	祖父	そふ	grand-père	
 父	父親	ちちおや	père	
+会	会う	あう	rencontrer, voir (quelqu'un)	
+会	会社	かいしゃ	entreprise	
+会	会話	かいわ	conversation	
+会	社会	しゃかい	société	
+同	同じ	おなじ	pareil, le même	
+同	同時	どうじ	en même temps	
+同	同級生	どうきゅうせい	camarade de classe	
+同	共同	きょうどう	en commun, collectif	
+自	自分	じぶん	soi-même	
+自	自由	じゆう	liberté, libre	
+自	自然	しぜん	nature ; naturel	
+自	自信	じしん	confiance en soi	
+事	事	こと	chose, fait	
+事	仕事	しごと	travail	
+事	大事	だいじ	important, précieux	
+事	返事	へんじ	réponse	
+社	会社	かいしゃ	entreprise	
+社	社会	しゃかい	société	
+社	神社	じんじゃ	sanctuaire shintō	
+社	社長	しゃちょう	patron, PDG	
+力	力	ちから	force	
+力	努力	どりょく	effort	
+力	魅力	みりょく	charme, attrait	
+力	協力	きょうりょく	coopération	
+立	立つ	たつ	se tenir debout	
+立	立派	りっぱ	magnifique, remarquable	
+立	役に立つ	やくにたつ	être utile	
+立	独立	どくりつ	indépendance	
+手	手	て	main	
+手	手紙	てがみ	lettre (courrier)	
+手	選手	せんしゅ	joueur, athlète	
+手	相手	あいて	partenaire, interlocuteur	
+地	地図	ちず	carte (géographique)	
+地	地球	ちきゅう	la Terre	
+地	地震	じしん	tremblement de terre	
+地	地下鉄	ちかてつ	métro	
+田	田んぼ	たんぼ	rizière	
+田	田舎	いなか	campagne	irr
+田	水田	すいでん	rizière inondée	
+田	田植え	たうえ	repiquage du riz	
+方	方	かた	personne (poli) ; façon de	
+方	夕方	ゆうがた	fin d'après-midi, soir	
+方	方法	ほうほう	méthode	
+方	味方	みかた	allié	
+発	出発	しゅっぱつ	départ	
+発	発表	はっぴょう	annonce, présentation	
+発	発見	はっけん	découverte	
+発	発音	はつおん	prononciation	
+目	目	め	œil	
+目	目的	もくてき	but, objectif	
+目	目立つ	めだつ	se faire remarquer	
+目	真面目	まじめ	sérieux	irr
+場	場所	ばしょ	endroit, lieu	
+場	場合	ばあい	cas, situation	
+場	会場	かいじょう	salle, lieu (d'un événement)	
+場	駐車場	ちゅうしゃじょう	parking	
+者	者	もの	personne (humble)	
+者	医者	いしゃ	médecin	
+者	若者	わかもの	jeune, jeunes gens	
+者	記者	きしゃ	journaliste	
+業	授業	じゅぎょう	cours (en classe)	
+業	卒業	そつぎょう	fin d'études, diplôme	
+業	産業	さんぎょう	industrie	
+業	作業	さぎょう	travail, tâche	
+明	明るい	あかるい	lumineux ; gai	
+明	説明	せつめい	explication	
+明	明日	あした	demain	irr
+明	明らか	あきらか	évident	
+新	新しい	あたらしい	nouveau	
+新	新聞	しんぶん	journal	
+新	新幹線	しんかんせん	shinkansen	
+新	最新	さいしん	le plus récent	
+正	正しい	ただしい	correct, juste	
+正	正月	しょうがつ	le Nouvel An	
+正	正直	しょうじき	honnête	
+正	正解	せいかい	bonne réponse	
+京	東京	とうきょう	Tokyo	
+京	京都	きょうと	Kyoto	
+京	上京	じょうきょう	monter à la capitale	
+京	帰京	ききょう	rentrer à Tokyo	
+公	公園	こうえん	parc	
+公	公共	こうきょう	public	
+公	主人公	しゅじんこう	héros, personnage principal	
+公	公開	こうかい	ouverture au public, publication	
+通	通る	とおる	passer	
+通	通う	かよう	fréquenter, aller régulièrement	
+通	普通	ふつう	ordinaire, normal	
+通	交通	こうつう	circulation, transports	
+員	会社員	かいしゃいん	employé de bureau	
+員	店員	てんいん	vendeur, employé de magasin	
+員	全員	ぜんいん	tout le monde	
+員	社員	しゃいん	employé	
+理	理由	りゆう	raison, motif	
+理	料理	りょうり	cuisine, plat	
+理	無理	むり	impossible, déraisonnable	
+理	理解	りかい	compréhension	
+体	体	からだ	corps	
+体	体育	たいいく	éducation physique	
+体	全体	ぜんたい	l'ensemble	
+体	大体	だいたい	à peu près	
+開	開ける	あける	ouvrir	
+開	開く	ひらく	ouvrir, s'ouvrir	
+開	公開	こうかい	ouverture au public, publication	
+開	開始	かいし	début, commencement	
+文	文	ぶん	phrase	
+文	文化	ぶんか	culture	
+文	文学	ぶんがく	littérature	
+文	作文	さくぶん	rédaction	
+問	問題	もんだい	problème, question	
+問	質問	しつもん	question	
+問	問い	とい	question	
+問	訪問	ほうもん	visite	
+代	時代	じだい	époque	
+代	代わり	かわり	remplacement, à la place	
+代	代わる	かわる	remplacer	
+代	電気代	でんきだい	facture d'électricité	
+作	作る	つくる	fabriquer, faire	
+作	作品	さくひん	œuvre	
+作	作家	さっか	écrivain	
+作	作曲	さっきょく	composition musicale	
+用	用	よう	affaire, chose à faire	
+用	用意	ようい	préparation	
+用	使用	しよう	utilisation	
+用	利用	りよう	utilisation, usage	
+動	動く	うごく	bouger	
+動	運動	うんどう	exercice physique ; mouvement	
+動	動物	どうぶつ	animal	
+動	感動	かんどう	émotion, être ému	
+言	言う	いう	dire	
+言	言葉	ことば	mot, langage	
+言	一言	ひとこと	un mot	
+言	独り言	ひとりごと	soliloque, parler tout seul	
+強	強い	つよい	fort	
+強	勉強	べんきょう	étude, étudier	
+強	強さ	つよさ	force	
+強	強引	ごういん	forcé, par la force	
+野	野菜	やさい	légume	
+野	野球	やきゅう	base-ball	
+野	野原	のはら	plaine, prairie	
+野	分野	ぶんや	domaine	
+思	思う	おもう	penser	
+思	思い出	おもいで	souvenir	
+思	不思議	ふしぎ	mystérieux, étrange	
+思	思い出す	おもいだす	se souvenir	
+家	家	いえ	maison	
+家	家族	かぞく	famille	
+家	家庭	かてい	foyer, famille	
+家	作家	さっか	écrivain	
+主	主人	しゅじん	mari ; maître	
+主	主人公	しゅじんこう	héros, personnage principal	
+主	主に	おもに	principalement	
+主	主婦	しゅふ	femme au foyer	
+題	問題	もんだい	problème, question	
+題	宿題	しゅくだい	devoirs	
+題	話題	わだい	sujet de conversation	
+題	題名	だいめい	titre	
+町	町	まち	ville, quartier	
+町	町長	ちょうちょう	maire (d'une commune)	
+町	下町	したまち	quartier populaire	
+町	港町	みなとまち	ville portuaire	
+意	意味	いみ	sens, signification	
+意	意見	いけん	avis, opinion	
+意	注意	ちゅうい	attention, avertissement	
+意	意外	いがい	inattendu	
+心	心	こころ	cœur, esprit	
+心	心配	しんぱい	inquiétude	
+心	安心	あんしん	soulagement, tranquillité	
+心	中心	ちゅうしん	centre	
+度	今度	こんど	cette fois ; la prochaine fois	
+度	一度	いちど	une fois	
+度	温度	おんど	température	
+度	支度	したく	préparatifs	
+教	教える	おしえる	enseigner ; indiquer	
+教	教室	きょうしつ	salle de classe	
+教	教会	きょうかい	église	
+教	宗教	しゅうきょう	religion	
+持	持つ	もつ	tenir, avoir	
+持	気持ち	きもち	sentiment, sensation	
+持	金持ち	かねもち	riche	
+持	持って行く	もっていく	emporter	
+多	多い	おおい	nombreux	
+多	多分	たぶん	probablement	
+多	多少	たしょう	plus ou moins	
+多	滅多に	めったに	rarement	
+口	口	くち	bouche	
+口	入口	いりぐち	entrée	
+口	出口	でぐち	sortie	
+口	悪口	わるぐち	médisance	
+元	元気	げんき	en forme	
+元	元	もと	origine ; ancien	
+元	地元	じもと	le pays natal, la ville où l'on vit	
+元	足元	あしもと	sous les pieds, les pas	
+近	近い	ちかい	proche	
+近	近く	ちかく	près, à proximité	
+近	最近	さいきん	récemment	
+近	近所	きんじょ	voisinage	
+考	考える	かんがえる	réfléchir, penser	
+考	考え	かんがえ	idée, pensée	
+考	参考	さんこう	référence	
+考	思考	しこう	pensée, réflexion	
+画	映画	えいが	film, cinéma	
+画	計画	けいかく	projet, plan	
+画	漫画	まんが	manga	
+画	画家	がか	peintre	
+海	海	うみ	mer	
+海	海外	かいがい	l'étranger (outre-mer)	
+海	海岸	かいがん	bord de mer	
+海	北海道	ほっかいどう	Hokkaidō	
+早	早い	はやい	tôt ; rapide	
+早	早く	はやく	tôt ; vite	
+早	早速	さっそく	immédiatement	
+早	早朝	そうちょう	tôt le matin	
+不	不安	ふあん	inquiétude, anxiété	
+不	不思議	ふしぎ	mystérieux, étrange	
+不	不便	ふべん	peu pratique	
+不	不幸	ふこう	malheur	
+売	売る	うる	vendre	
+売	売れる	うれる	se vendre	
+売	売り場	うりば	rayon, comptoir de vente	
+売	発売	はつばい	mise en vente, sortie	
+世	世界	せかい	monde	
+世	世話	せわ	soin, aide	
+世	世の中	よのなか	le monde, la société	
+世	世代	せだい	génération	
+知	知る	しる	savoir, connaître	
+知	知らせる	しらせる	informer	
+知	知識	ちしき	connaissances	
+知	知り合い	しりあい	connaissance (personne)	
+院	病院	びょういん	hôpital	
+院	大学院	だいがくいん	études supérieures (master, doctorat)	
+院	入院	にゅういん	hospitalisation	
+院	美容院	びよういん	salon de coiffure	
+計	時計	とけい	montre, horloge	irr
+計	計画	けいかく	projet, plan	
+計	合計	ごうけい	total	
+計	計算	けいさん	calcul	
+足	足	あし	pied, jambe	
+足	足りる	たりる	suffire	
+足	足音	あしおと	bruit de pas	
+足	遠足	えんそく	excursion	
+界	世界	せかい	monde	
+界	限界	げんかい	limite	
+界	境界	きょうかい	frontière, limite	
+界	業界	ぎょうかい	secteur, milieu professionnel	
+字	字	じ	caractère, écriture	
+字	漢字	かんじ	kanji	
+字	文字	もじ	lettre, caractère	
+字	名字	みょうじ	nom de famille	
+音	音	おと	son, bruit	
+音	音楽	おんがく	musique	
+音	発音	はつおん	prononciation	
+音	本音	ほんね	ce que l'on pense vraiment	
+朝	朝	あさ	matin	
+朝	今朝	けさ	ce matin	irr
+朝	朝ご飯	あさごはん	petit-déjeuner	
+朝	毎朝	まいあさ	chaque matin	
+以	以上	いじょう	au-delà de ; ci-dessus	
+以	以下	いか	en dessous de ; ci-dessous	
+以	以外	いがい	à part, sauf	
+以	以前	いぜん	autrefois, avant	
+台	台所	だいどころ	cuisine (pièce)	
+台	台	だい	support, socle	
+台	台風	たいふう	typhon	
+台	舞台	ぶたい	scène	
+広	広い	ひろい	vaste, spacieux	
+広	広場	ひろば	place (publique)	
+広	広告	こうこく	publicité	
+広	広がる	ひろがる	s'étendre	
+道	道	みち	chemin, route	
+道	歩道	ほどう	trottoir	
+道	水道	すいどう	eau courante	
+道	柔道	じゅうどう	judo	
+安	安い	やすい	bon marché	
+安	安心	あんしん	soulagement, tranquillité	
+安	不安	ふあん	inquiétude, anxiété	
+安	安全	あんぜん	sécurité	
+重	重い	おもい	lourd	
+重	重ねる	かさねる	superposer, empiler	
+重	重要	じゅうよう	important	
+重	体重	たいじゅう	poids (du corps)	
+赤	赤	あか	rouge	
+赤	赤い	あかい	rouge	
+赤	赤ちゃん	あかちゃん	bébé	
+赤	真っ赤	まっか	tout rouge	
+青	青	あお	bleu ; vert	
+青	青い	あおい	bleu	
+青	青空	あおぞら	ciel bleu	
+青	青春	せいしゅん	jeunesse	
+工	工場	こうじょう	usine	
+工	工事	こうじ	travaux	
+工	工夫	くふう	astuce, ingéniosité	
+工	人工	じんこう	artificiel	
+止	止まる	とまる	s'arrêter	
+止	止める	とめる	arrêter	
+止	中止	ちゅうし	annulation	
+止	禁止	きんし	interdiction	
+集	集める	あつめる	rassembler, collectionner	
+集	集まる	あつまる	se rassembler	
+集	集中	しゅうちゅう	concentration	
+集	特集	とくしゅう	dossier spécial	
+物	物	もの	chose, objet	
+物	買い物	かいもの	courses, achats	
+物	動物	どうぶつ	animal	
+物	荷物	にもつ	bagage	
+切	切る	きる	couper	
+切	大切	たいせつ	précieux, important	
+切	切符	きっぷ	billet, ticket	
+切	親切	しんせつ	gentil	
+使	使う	つかう	utiliser	
+使	大使館	たいしかん	ambassade	
+使	使用	しよう	utilisation	
+使	天使	てんし	ange	
+品	品物	しなもの	article, marchandise	
+品	作品	さくひん	œuvre	
+品	食品	しょくひん	aliment, produit alimentaire	
+品	商品	しょうひん	marchandise, produit	
+死	死ぬ	しぬ	mourir	
+死	死	し	la mort	
+死	必死	ひっし	désespéré, de toutes ses forces	
+死	死亡	しぼう	décès	
+始	始める	はじめる	commencer	
+始	始まる	はじまる	commencer (de soi-même)	
+始	開始	かいし	début, commencement	
+始	始発	しはつ	premier train	
+楽	楽しい	たのしい	agréable, amusant	
+楽	音楽	おんがく	musique	
+楽	楽	らく	confortable, facile	
+楽	楽しみ	たのしみ	plaisir, avoir hâte	
+運	運動	うんどう	exercice physique ; mouvement	
+運	運転	うんてん	conduite (d'un véhicule)	
+運	運ぶ	はこぶ	transporter	
+運	運命	うんめい	destin	
+少	少し	すこし	un peu	
+少	少ない	すくない	peu nombreux	
+少	少年	しょうねん	garçon, jeune garçon	
+少	少女	しょうじょ	jeune fille	
+終	終わる	おわる	finir	
+終	終わり	おわり	la fin	
+終	最終	さいしゅう	dernier, final	
+終	終電	しゅうでん	dernier train	
+花	花	はな	fleur	
+花	花火	はなび	feu d'artifice	
+花	花見	はなみ	contemplation des cerisiers	
+花	花束	はなたば	bouquet	
+住	住む	すむ	habiter	
+住	住所	じゅうしょ	adresse	
+住	住民	じゅうみん	habitant	
+住	住まい	すまい	logement	
+親	親	おや	parent	
+親	親切	しんせつ	gentil	
+親	両親	りょうしん	les parents	
+親	親友	しんゆう	meilleur ami	
+真	真ん中	まんなか	le milieu, le centre	
+真	写真	しゃしん	photo	
+真	真面目	まじめ	sérieux	irr
+真	真実	しんじつ	vérité	
+有	有名	ゆうめい	célèbre	
+有	有る	ある	exister, y avoir	
+有	有料	ゆうりょう	payant	
+有	所有	しょゆう	possession	
+別	別	べつ	autre, différent	
+別	別れる	わかれる	se séparer, rompre	
+別	特別	とくべつ	spécial	
+別	別々	べつべつ	séparément	
+夕	夕方	ゆうがた	fin d'après-midi, soir	
+夕	夕日	ゆうひ	soleil couchant	
+夕	夕飯	ゆうはん	dîner	
+夕	七夕	たなばた	Tanabata (fête des étoiles)	irr
+急	急ぐ	いそぐ	se dépêcher	
+急	急に	きゅうに	soudain	
+急	特急	とっきゅう	express (train)	
+急	救急車	きゅうきゅうしゃ	ambulance	
+送	送る	おくる	envoyer ; accompagner	
+送	放送	ほうそう	diffusion (radio, télé)	
+送	送料	そうりょう	frais d'envoi	
+送	見送る	みおくる	raccompagner, voir partir	
+特	特に	とくに	particulièrement	
+特	特別	とくべつ	spécial	
+特	特急	とっきゅう	express (train)	
+特	独特	どくとく	unique, singulier	
+答	答える	こたえる	répondre	
+答	答え	こたえ	réponse	
+答	回答	かいとう	réponse (à une enquête)	
+答	解答	かいとう	solution (d'un exercice)	
+夜	夜	よる	nuit	
+夜	今夜	こんや	ce soir, cette nuit	
+夜	夜中	よなか	milieu de la nuit	
+夜	深夜	しんや	tard dans la nuit	
+転	運転	うんてん	conduite (d'un véhicule)	
+転	自転車	じてんしゃ	vélo	
+転	転ぶ	ころぶ	tomber, trébucher	
+転	回転	かいてん	rotation	
+店	店	みせ	magasin, boutique	
+店	喫茶店	きっさてん	café (salon de thé)	
+店	店員	てんいん	vendeur, employé de magasin	
+店	本店	ほんてん	magasin principal	
+帰	帰る	かえる	rentrer	
+帰	帰り	かえり	retour	
+帰	日帰り	ひがえり	aller-retour dans la journée	
+帰	帰国	きこく	retour au pays	
+研	研究	けんきゅう	recherche	
+研	研修	けんしゅう	formation, stage	
+研	研ぐ	とぐ	aiguiser ; laver (le riz)	
+研	研究所	けんきゅうじょ	laboratoire, institut de recherche	
+歌	歌	うた	chanson	
+歌	歌う	うたう	chanter	
+歌	歌手	かしゅ	chanteur, chanteuse	
+歌	歌詞	かし	paroles (d'une chanson)	
+図	地図	ちず	carte (géographique)	
+図	図書館	としょかん	bibliothèque	
+図	合図	あいず	signal	
+図	図	ず	figure, schéma	
+室	教室	きょうしつ	salle de classe	
+室	室内	しつない	intérieur (d'une pièce)	
+室	会議室	かいぎしつ	salle de réunion	
+室	和室	わしつ	pièce à la japonaise	
+究	研究	けんきゅう	recherche	
+究	究極	きゅうきょく	ultime	
+究	探究	たんきゅう	recherche, quête	
+究	研究者	けんきゅうしゃ	chercheur	
+歩	歩く	あるく	marcher	
+歩	散歩	さんぽ	promenade	
+歩	一歩	いっぽ	un pas	
+歩	歩道	ほどう	trottoir	
+風	風	かぜ	vent	
+風	台風	たいふう	typhon	
+風	風邪	かぜ	rhume	irr
+風	風呂	ふろ	bain	
+紙	紙	かみ	papier	
+紙	手紙	てがみ	lettre (courrier)	
+紙	表紙	ひょうし	couverture (d'un livre)	
+紙	折り紙	おりがみ	origami	
+起	起きる	おきる	se lever ; se produire	
+起	起こす	おこす	réveiller ; provoquer	
+起	早起き	はやおき	lever matinal	
+起	起こる	おこる	se produire	
+着	着る	きる	porter, mettre (un vêtement)	
+着	着く	つく	arriver	
+着	着物	きもの	kimono	
+着	水着	みずぎ	maillot de bain	
+黒	黒	くろ	noir	
+黒	黒い	くろい	noir	
+黒	黒板	こくばん	tableau noir	
+黒	真っ黒	まっくろ	tout noir	
+病	病気	びょうき	maladie	
+病	病院	びょういん	hôpital	
+病	病む	やむ	être malade	
+病	看病	かんびょう	soins à un malade	
+春	春	はる	printemps	
+春	青春	せいしゅん	jeunesse	
+春	春休み	はるやすみ	vacances de printemps	
+春	立春	りっしゅん	début du printemps (calendrier)	
+待	待つ	まつ	attendre	
+待	期待	きたい	attente, espoir	
+待	招待	しょうたい	invitation	
+待	待ち合わせ	まちあわせ	rendez-vous	
+族	家族	かぞく	famille	
+族	民族	みんぞく	peuple, ethnie	
+族	親族	しんぞく	parenté, famille	
+族	水族館	すいぞくかん	aquarium	
+料	料理	りょうり	cuisine, plat	
+料	料金	りょうきん	tarif, prix	
+料	材料	ざいりょう	ingrédients, matériaux	
+料	無料	むりょう	gratuit	
+銀	銀行	ぎんこう	banque	
+銀	銀	ぎん	argent (métal)	
+銀	銀色	ぎんいろ	argenté	
+銀	銀河	ぎんが	galaxie, Voie lactée	
+建	建物	たてもの	bâtiment	
+建	建てる	たてる	construire	
+建	建築	けんちく	architecture	
+建	建設	けんせつ	construction	
+色	色	いろ	couleur	
+色	景色	けしき	paysage	
+色	色々	いろいろ	divers, toutes sortes de	
+色	黄色	きいろ	jaune	
+走	走る	はしる	courir	
+走	ご馳走	ごちそう	festin, régal	
+走	走り出す	はしりだす	se mettre à courir	
+走	暴走	ぼうそう	emballement, folle course	
+秋	秋	あき	automne	
+秋	秋晴れ	あきばれ	beau temps d'automne	
+秋	春夏秋冬	しゅんかしゅうとう	les quatre saisons	
+秋	晩秋	ばんしゅう	fin de l'automne	
+医	医者	いしゃ	médecin	
+医	医学	いがく	médecine (science)	
+医	歯医者	はいしゃ	dentiste	
+医	医療	いりょう	soins médicaux	
+仕	仕事	しごと	travail	
+仕	仕方	しかた	moyen, façon	
+仕	仕方がない	しかたがない	on n'y peut rien	
+仕	仕組み	しくみ	mécanisme, structure	
+夏	夏	なつ	été	
+夏	夏休み	なつやすみ	vacances d'été	
+夏	真夏	まなつ	plein été	
+夏	初夏	しょか	début de l'été	
+去	去年	きょねん	l'année dernière	
+去	過去	かこ	le passé	
+去	去る	さる	quitter, s'en aller	
+去	消去	しょうきょ	effacement	
+味	味	あじ	goût, saveur	
+味	意味	いみ	sens, signification	
+味	趣味	しゅみ	passe-temps	
+味	興味	きょうみ	intérêt	
+犬	犬	いぬ	chien	
+犬	子犬	こいぬ	chiot	
+犬	番犬	ばんけん	chien de garde	
+犬	盲導犬	もうどうけん	chien guide d'aveugle	
+古	古い	ふるい	vieux, ancien	
+古	中古	ちゅうこ	d'occasion	
+古	古代	こだい	l'Antiquité	
+古	稽古	けいこ	entraînement, répétition	
+写	写真	しゃしん	photo	
+写	写す	うつす	recopier ; photographier	
+写	描写	びょうしゃ	description, représentation	
+写	写る	うつる	apparaître (sur une photo)	
+買	買う	かう	acheter	
+買	買い物	かいもの	courses, achats	
+買	売買	ばいばい	achat et vente	
+買	買い手	かいて	acheteur	
+週	週	しゅう	semaine	
+週	今週	こんしゅう	cette semaine	
+週	週末	しゅうまつ	week-end	
+週	毎週	まいしゅう	chaque semaine	
+私	私	わたし	je, moi	
+私	私立	しりつ	privé (école)	
+私	私服	しふく	tenue de ville	
+私	私たち	わたしたち	nous	
+注	注意	ちゅうい	attention, avertissement	
+注	注文	ちゅうもん	commande	
+注	注ぐ	そそぐ	verser	
+注	注目	ちゅうもく	attention, intérêt	
+試	試験	しけん	examen	
+試	試合	しあい	match	
+試	試す	ためす	essayer, tester	
+試	試着	しちゃく	essayage	
+悪	悪い	わるい	mauvais	
+悪	悪口	わるぐち	médisance	
+悪	最悪	さいあく	le pire	
+悪	悪魔	あくま	démon	
+験	試験	しけん	examen	
+験	経験	けいけん	expérience	
+験	体験	たいけん	expérience vécue	
+験	実験	じっけん	expérience (scientifique)	
+英	英語	えいご	anglais (langue)	
+英	英国	えいこく	Royaume-Uni	
+英	英雄	えいゆう	héros	
+英	英会話	えいかいわ	conversation anglaise	
+館	図書館	としょかん	bibliothèque	
+館	映画館	えいがかん	cinéma (salle)	
+館	旅館	りょかん	auberge japonaise	
+館	美術館	びじゅつかん	musée d'art	
+屋	部屋	へや	pièce, chambre	irr
+屋	屋上	おくじょう	toit-terrasse	
+屋	本屋	ほんや	librairie	
+屋	八百屋	やおや	marchand de légumes	irr
+曜	日曜日	にちようび	dimanche	
+曜	月曜日	げつようび	lundi	
+曜	曜日	ようび	jour de la semaine	
+曜	土曜日	どようび	samedi	
+質	質問	しつもん	question	
+質	品質	ひんしつ	qualité	
+質	性質	せいしつ	nature, caractère	
+質	本質	ほんしつ	essence	
+肉	肉	にく	viande	
+肉	牛肉	ぎゅうにく	bœuf (viande)	
+肉	筋肉	きんにく	muscle	
+肉	皮肉	ひにく	ironie	
+鳥	鳥	とり	oiseau	
+鳥	小鳥	ことり	petit oiseau	
+鳥	焼き鳥	やきとり	brochettes de poulet	
+鳥	白鳥	はくちょう	cygne	
+習	習う	ならう	apprendre (auprès de quelqu'un)	
+習	練習	れんしゅう	entraînement, exercice	
+習	復習	ふくしゅう	révision	
+習	習慣	しゅうかん	habitude	
+冬	冬	ふゆ	hiver	
+冬	冬休み	ふゆやすみ	vacances d'hiver	
+冬	真冬	まふゆ	plein hiver	
+冬	冬眠	とうみん	hibernation	
+昼	昼	ひる	midi ; la journée	
+昼	昼ご飯	ひるごはん	déjeuner	
+昼	昼間	ひるま	la journée	
+昼	昼休み	ひるやすみ	pause de midi	
+茶	お茶	おちゃ	thé	
+茶	茶色	ちゃいろ	marron	
+茶	喫茶店	きっさてん	café (salon de thé)	
+茶	紅茶	こうちゃ	thé noir	
+洋	洋服	ようふく	vêtements occidentaux	
+洋	西洋	せいよう	l'Occident	
+洋	太平洋	たいへいよう	océan Pacifique	
+洋	洋食	ようしょく	cuisine occidentale	
+弟	弟	おとうと	petit frère	
+弟	兄弟	きょうだい	frères et sœurs	
+弟	弟子	でし	disciple, élève	
+弟	従弟	いとこ	cousin (plus jeune)	irr
+旅	旅	たび	voyage	
+旅	旅行	りょこう	voyage	
+旅	旅館	りょかん	auberge japonaise	
+旅	旅立つ	たびだつ	partir en voyage	
+牛	牛	うし	bœuf, vache	
+牛	牛乳	ぎゅうにゅう	lait	
+牛	牛肉	ぎゅうにく	bœuf (viande)	
+牛	牛丼	ぎゅうどん	bol de riz au bœuf	
+映	映画	えいが	film, cinéma	
+映	映る	うつる	se refléter	
+映	映像	えいぞう	image, vidéo	
+映	上映	じょうえい	projection (d'un film)	
+兄	兄	あに	(mon) grand frère	
+兄	お兄さん	おにいさん	grand frère	irr
+兄	兄弟	きょうだい	frères et sœurs	
+兄	兄貴	あにき	grand frère (familier)	
+服	服	ふく	vêtement	
+服	洋服	ようふく	vêtements occidentaux	
+服	制服	せいふく	uniforme	
+服	和服	わふく	vêtement japonais	
+妹	妹	いもうと	petite sœur	
+妹	姉妹	しまい	sœurs	
+妹	妹さん	いもうとさん	votre petite sœur	
+妹	義妹	ぎまい	belle-sœur (plus jeune)	
+駅	駅	えき	gare	
+駅	駅前	えきまえ	devant la gare	
+駅	駅員	えきいん	employé de gare	
+駅	駅弁	えきべん	bentō vendu en gare	
+姉	姉	あね	(ma) grande sœur	
+姉	お姉さん	おねえさん	grande sœur	irr
+姉	姉妹	しまい	sœurs	
+姉	姉さん	ねえさん	grande sœur	irr
+勉	勉強	べんきょう	étude, étudier	
+勉	勤勉	きんべん	travailleur, assidu	
+勉	勉強家	べんきょうか	bûcheur	
+勉	勉学	べんがく	études	
+魚	魚	さかな	poisson	
+魚	金魚	きんぎょ	poisson rouge	
+魚	人魚	にんぎょ	sirène	
+魚	魚屋	さかなや	poissonnerie	
+借	借りる	かりる	emprunter	
+借	借金	しゃっきん	dette	
+借	貸し借り	かしかり	prêts et emprunts	
+借	借家	しゃくや	maison louée	
+飲	飲む	のむ	boire	
+飲	飲み物	のみもの	boisson	
+飲	飲み会	のみかい	soirée arrosée	
+飲	飲食	いんしょく	boire et manger	
+飯	ご飯	ごはん	riz cuit ; repas	
+飯	晩ご飯	ばんごはん	dîner	
+飯	朝ご飯	あさごはん	petit-déjeuner	
+飯	飯	めし	repas (familier)	
+漢	漢字	かんじ	kanji	
+漢	漢方	かんぽう	médecine chinoise	
+漢	漢和辞典	かんわじてん	dictionnaire de kanji	
+漢	漢文	かんぶん	chinois classique	
+貸	貸す	かす	prêter	
+貸	貸し出し	かしだし	prêt (de livres)	
+貸	賃貸	ちんたい	location	
+貸	貸し切り	かしきり	privatisé, réservé	
+堂	食堂	しょくどう	cantine, réfectoire	
+堂	堂々	どうどう	digne, majestueux	
+堂	講堂	こうどう	amphithéâtre, salle de conférence	
+堂	本堂	ほんどう	bâtiment principal d'un temple	
