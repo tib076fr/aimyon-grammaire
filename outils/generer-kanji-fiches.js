@@ -17,7 +17,7 @@
 //   - origine (字源) : Wiktionnaire japonais (CC BY-SA 4.0), sections relevées dans outils/kanji/wiktionnaire-jigen.json,
 //     résumées en français (automatiquement pour les idéophonogrammes simples, à la main dans outils/kanji/origines.tsv) ;
 //   - choix faits à la main dans outils/kanji/ : vocabulaire.tsv (mots et sens en français),
-//     extraits.tsv (lignes de chansons ajoutées pour les kanji), exemples.tsv (ligne choisie).
+//     sens.tsv (sens en français absents de KANJIDIC2), extraits.tsv (lignes de chansons ajoutées pour les kanji), exemples.tsv (ligne choisie).
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -49,6 +49,8 @@ for (const bloc of fs.readFileSync(path.join(dossier, "kanjidic2.xml"), "utf8").
     classe: un(/<grade>(\d+)<\/grade>/), frequence: un(/<freq>(\d+)<\/freq>/),
   };
 }
+// Sens en français écrits à la main (sens.tsv) pour les kanji que KANJIDIC2 ne traduit pas en français.
+for (const [k, sens] of lireTsv("sens.tsv")) if (KD[k] && !KD[k].fr.length) KD[k].fr = sens.split(" ; ").map((x) => x.trim());
 // KRADFILE remplace certaines formes de clé par un kanji courant qui les contient (汁 pour 氵, etc.,
 // voir la documentation de KRADFILE) : on rétablit la forme réelle pour l'affichage.
 const SUBSTITUTS_KRAD = { 化: "亻", 个: "𠆢", 并: "丷", 刈: "刂", 込: "辶", 尚: "⺌", 忙: "忄", 扎: "扌", 汁: "氵",
