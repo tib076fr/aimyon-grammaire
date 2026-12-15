@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src 'self' https://frbqermnwxpobgpfnkds.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf6ef">
@@ -12,6 +12,7 @@
   <title>Réglages — Aimyon 文法</title>
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
+  <script src="compte.js"></script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -28,11 +29,14 @@
 
   <header>
     <h1>Réglages</h1>
-    <p>Tes préférences, gardées dans ce navigateur pour toutes les pages</p>
+    <p>Tes préférences, pour toutes les pages : gardées dans ce navigateur, ou sur tous tes appareils si tu te connectes</p>
   </header>
 
   <main id="contenu" tabindex="-1">
     <section class="reglages">
+      <h2>Compte</h2>
+      <div id="compte-zone" class="compte-zone"></div>
+
       <h2>Apparence</h2>
       <fieldset class="reglage-choix choix-segmente">
         <legend>Mode</legend>

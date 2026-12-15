@@ -1175,3 +1175,18 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .etape-programme { flex-wrap: wrap; }
   .etape-programme .bouton-secondaire { margin-left: 36px; }
 }
+
+/* ---------- Réglages : compte ---------- */
+.compte-zone { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 18px; margin: 8px 0 6px; }
+.compte-zone p { margin: 8px 0; }
+.compte-formulaire label { display: block; font-weight: 700; margin-bottom: 4px; }
+.compte-formulaire input {
+  font: inherit; width: 100%; max-width: 360px; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--discret); background: var(--fond); color: var(--texte);
+}
+.compte-formulaire input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.compte-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.compte-boutons button { min-height: 44px; }
+.compte-boutons button:disabled { opacity: 0.6; cursor: progress; }
+.compte-message:empty { display: none; }
+.compte-message { font-weight: 700; }

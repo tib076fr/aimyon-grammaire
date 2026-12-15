@@ -59,6 +59,13 @@ function optionsJourCours() {
     `<option value="${j}"${programme.jourCours === j ? " selected" : ""}>${JOURS_SEMAINE[j]}</option>`).join("");
 }
 
+// Où est gardée l'avancée : ce navigateur seul, ou le compte (compte.js)
+function noteSauvegarde() {
+  return window.compteAimyon && compteAimyon.connecte()
+    ? `<p class="reglage-aide">Avancée synchronisée avec votre compte : vous la retrouvez sur tous vos appareils connectés.</p>`
+    : `<p class="reglage-aide">Avancée gardée dans ce navigateur uniquement. Pour la retrouver sur tous vos appareils, <a href="reglages.html">connectez-vous dans les Réglages</a>.</p>`;
+}
+
 function afficherProgramme() {
   if (!programme.debut) {
     zoneProgramme.innerHTML = `
@@ -67,7 +74,7 @@ function afficherProgramme() {
       <p class="programme-reglage"><label for="jour-cours-debut">Jour de votre cours</label>
         <select id="jour-cours-debut">${optionsJourCours()}</select></p>
       <p><button type="button" class="bouton-principal" data-programme="commencer">Commencer le programme aujourd'hui</button></p>
-      <p class="reglage-aide">Votre avancée est gardée dans ce navigateur uniquement (le PC et l'iPhone ont chacun la leur).</p>`;
+      ${noteSauvegarde()}`;
     return;
   }
   const aujourdhui = new Date();
@@ -123,7 +130,7 @@ function afficherProgramme() {
       <p class="programme-reglage"><label for="date-debut">Date de début</label>
         <input type="date" id="date-debut" value="${programme.debut}" max="${dateCle(aujourdhui)}"></p>
       <p><button type="button" class="bouton-secondaire" data-programme="recommencer">Recommencer le programme aujourd'hui</button></p>
-      <p class="reglage-aide">Votre avancée est gardée dans ce navigateur uniquement (le PC et l'iPhone ont chacun la leur).</p>
+      ${noteSauvegarde()}
     </details>`;
 }
 
@@ -220,6 +227,15 @@ zoneProgramme.addEventListener("change", (e) => {
   if (ouvert) zoneProgramme.querySelector(".programme-detail").open = true;
   const meme = document.getElementById(id);
   if (meme) meme.focus();
+});
+
+// Une synchronisation a apporté une avancée faite sur un autre appareil
+window.addEventListener("aimyon:synchro", () => {
+  try { programme = { debut: null, jourCours: null, jours: {}, objectifs: {}, ...(JSON.parse(localStorage.getItem(CLE_PROGRAMME) || "null") || {}) }; } catch (e) { return; }
+  const detail = zoneProgramme.querySelector(".programme-detail");
+  const ouvert = detail && detail.open;
+  afficherProgramme();
+  if (ouvert) zoneProgramme.querySelector(".programme-detail").open = true;
 });
 
 document.getElementById("titre-programme").tabIndex = -1;
