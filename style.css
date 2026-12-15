@@ -1141,3 +1141,37 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .liste-phrases-cours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
 }
 .phrases-cours-bloc h2 { font-size: 1rem; margin: 14px 0 4px; }
+
+/* ---------- Oral : mon programme ---------- */
+.mon-programme { margin-bottom: 16px; }
+.mon-programme h2:focus { outline: none; }
+.programme-semaine { font-size: 1.05rem; margin: 0 0 2px; }
+.programme-fini { padding: 10px 14px; border-radius: 10px; background: var(--fond); border: 1px solid var(--accent); }
+.semaine-programme { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 0; margin: 12px 0 4px; max-width: 460px; }
+.jour-programme { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--discret); }
+.jour-pastille { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bord); background: transparent; }
+.jour-partiel .jour-pastille { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.jour-fait .jour-pastille { border-color: var(--accent); background: var(--accent); }
+.jour-aujourdhui .jour-nom { color: var(--texte); font-weight: 700; }
+.jour-aujourdhui .jour-pastille { box-shadow: 0 0 0 3px var(--carte), 0 0 0 5px var(--texte); }
+.titre-etapes { font-size: 1rem; margin: 18px 0 6px; }
+.etapes-programme { list-style: none; padding: 0; margin: 0; }
+.etape-programme { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bord); }
+.etape-programme:last-child { border-bottom: 0; }
+.etape-programme input[type="checkbox"] { width: 24px; height: 24px; flex: none; accent-color: var(--accent); margin: 0; }
+.etape-programme label { flex: 1; cursor: pointer; }
+.etape-texte { display: block; color: var(--discret); font-size: 0.9rem; }
+.etape-faite label strong { text-decoration: line-through; text-decoration-thickness: 1px; }
+.etape-programme .bouton-secondaire { flex: none; min-height: 44px; padding: 8px 16px; }
+.programme-compte { color: var(--discret); font-size: 0.9rem; margin: 8px 0 0; }
+.programme-detail { margin-top: 16px; border-top: 1px solid var(--bord); padding-top: 10px; }
+.programme-detail summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.programme-detail h3 { font-size: 1rem; margin: 14px 0 4px; }
+.programme-reglage { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.programme-reglage select, .programme-reglage input {
+  font: inherit; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte);
+}
+@media (max-width: 600px) {
+  .etape-programme { flex-wrap: wrap; }
+  .etape-programme .bouton-secondaire { margin-left: 36px; }
+}

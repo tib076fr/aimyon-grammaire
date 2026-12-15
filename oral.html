@@ -36,27 +36,29 @@
   </header>
 
   <main id="contenu" tabindex="-1" class="page-revision page-oral">
-    <details class="programme-oral">
-      <summary>Programme conseillé : 15 à 20 minutes par jour</summary>
-      <div class="programme-contenu">
+    <section class="fiche mon-programme" aria-labelledby="titre-programme">
+      <div class="fiche-tete"><h2 id="titre-programme">Mon programme : 15 à 20 minutes par jour</h2></div>
+      <div id="programme-zone"></div>
+      <details class="programme-detail">
+        <summary>Le programme en détail</summary>
         <ol class="etapes-oral">
-          <li><strong>Répéter (5 min).</strong> Le mode « Répéter » ci-dessous : écoutez la phrase, répétez-la en même temps que la voix, puis seul. Une dizaine de phrases.</li>
-          <li><strong>Traduire à l'oral (5 min).</strong> Le mode « Traduire » : lisez le français et dites la phrase japonaise à voix haute avant de voir la réponse.</li>
-          <li><strong>Parler seul (3 à 5 min).</strong> Répondez à voix haute aux questions du sujet du jour, plus bas. Enregistrez-vous de temps en temps.</li>
+          <li><strong>Répéter (5 min).</strong> Écoutez la phrase, répétez-la en même temps que la voix, puis seul. Une dizaine de phrases.</li>
+          <li><strong>Traduire à l'oral (5 min).</strong> Lisez le français et dites la phrase japonaise à voix haute avant de voir la réponse.</li>
+          <li><strong>Parler seul (3 à 5 min).</strong> Répondez à voix haute aux questions du sujet du jour. Enregistrez-vous de temps en temps.</li>
           <li><strong>Écouter (5 min, en trajet par exemple).</strong> Un podcast à votre niveau, sans tout comprendre.</li>
         </ol>
-        <p>Une fois par semaine, remplacez l'étape 3 par 20 à 30 minutes de conversation : un tuteur en ligne, un échange linguistique ou le cours.</p>
-        <h2>Sur 12 semaines</h2>
+        <p>Le jour du cours, le cours remplace l'étape 3 : avant, revoyez les phrases de cours ; pendant, utilisez-les et parlez le plus possible.</p>
+        <h3>Sur 12 semaines</h3>
         <ul>
           <li><strong>Semaines 1 à 4 :</strong> phrases N5 et N4, voix lente si besoin. Préparez une présentation de vous-même et apprenez-la par cœur.</li>
-          <li><strong>Semaines 5 à 8 :</strong> phrases N4 et N3 à vitesse normale ; après un podcast, résumez-le en une minute.</li>
-          <li><strong>Semaines 9 à 12 :</strong> phrases N3, furigana masqués, sans regarder l'indice.</li>
+          <li><strong>Semaines 5 à 8 :</strong> phrases N4 et N3 à vitesse normale ; après un podcast, résumez-le en une minute à voix haute.</li>
+          <li><strong>Semaines 9 à 12 :</strong> phrases N3, furigana masqués, sans ouvrir l'indice.</li>
         </ul>
-        <p>Pour mesurer vos progrès : enregistrez-vous deux minutes sur le sujet du lundi le premier jour, puis à la fin de la 12e semaine, et comparez.</p>
-      </div>
-    </details>
+        <p>Pour mesurer vos progrès : enregistrez-vous deux minutes en vous présentant le premier jour, puis à la fin de la 12e semaine, et comparez.</p>
+      </details>
+    </section>
 
-    <details class="programme-oral phrases-cours-bloc" open>
+    <details class="programme-oral phrases-cours-bloc" id="bloc-phrases-cours">
       <summary>Pour le cours : les phrases utiles</summary>
       <p class="reglage-aide">En registre détendu, comme avec une prof que l'on tutoie, sans être trop familier ; la forme polie est donnée dans la note. Faites-les valider par votre prof : elle vous dira ce qui se dit le plus.</p>
       <div id="phrases-cours"></div>
@@ -87,7 +89,7 @@
 
     <article id="carte-oral" class="fiche question" aria-live="polite"></article>
 
-    <section class="fiche sujet-oral" aria-labelledby="titre-sujet">
+    <section class="fiche sujet-oral" id="section-sujet" aria-labelledby="titre-sujet">
       <div class="fiche-tete"><h2 id="titre-sujet">Parler seul : le sujet du jour</h2></div>
       <div id="sujet-oral"></div>
     </section>
@@ -120,5 +122,6 @@
   <script src="data-liens.js"></script>
   <script src="romaji.js"></script>
   <script src="oral.js"></script>
+  <script src="programme.js"></script>
 </body>
 </html>
