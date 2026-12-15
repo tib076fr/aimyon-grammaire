@@ -1089,3 +1089,45 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
 .niveau-kanji[hidden], .grille-kanji li[hidden] { display: none; }
 .liste-chansons-kanji { padding-left: 1.2em; margin: 6px 0 0; line-height: 1.9; }
 .liste-chansons-kanji a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+/* ---------- Révision : onglets Quiz / Oral ---------- */
+.onglets-revision { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; }
+.onglets-revision a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte); font-weight: 700; text-decoration: none;
+}
+.onglets-revision a:hover { border-color: var(--accent); }
+.onglets-revision a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+
+/* ---------- Page Oral ---------- */
+.programme-oral { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 18px; margin: 0 0 16px; }
+.programme-oral summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.programme-oral h2 { font-size: 1.05rem; margin: 16px 0 6px; }
+.programme-oral li { margin: 6px 0; }
+.etapes-oral { padding-left: 1.4em; }
+button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
+.oral-progression { margin: 0 0 10px; color: var(--discret); font-size: 0.9rem; }
+.oral-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.oral-boutons button, .oral-bilan button { min-height: 44px; padding: 8px 16px; }
+.oral-boutons [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.oral-audio { display: block; width: 100%; max-width: 420px; margin: 8px 0; }
+.oral-audio[hidden] { display: none; }
+.oral-message:empty { display: none; }
+.oral-point { font-size: 0.9rem; color: var(--discret); }
+.oral-reponse .japonais { font-size: 1.2rem; margin: 14px 0 4px; }
+.oral-reponse .japonais:focus { outline: none; }
+.oral-question { font-weight: 700; margin: 16px 0 8px; }
+.oral-bilan { display: flex; flex-wrap: wrap; gap: 8px; }
+.traduction-a-dire { font-size: 1.15rem; }
+.oral-a-revoir li { margin: 4px 0; }
+.sujet-oral { margin-top: 18px; }
+.questions-sujet { padding-left: 1.4em; }
+.questions-sujet li { margin: 12px 0; }
+.questions-sujet .japonais { font-size: 1.1rem; margin-right: 8px; }
+.bouton-ecoute-sujet {
+  font: inherit; font-size: 0.85rem; cursor: pointer; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte); vertical-align: middle;
+}
+.bouton-ecoute-sujet:hover { border-color: var(--accent); }
+.questions-sujet details { margin-top: 4px; color: var(--discret); font-size: 0.9rem; }
+.questions-sujet summary { cursor: pointer; }

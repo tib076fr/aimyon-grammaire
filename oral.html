@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="icon" href="icone.png">
+  <title>Oral — Aimyon 文法</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Aimyon <span lang="ja">文法</span></a>
+    <div class="nav-liens">
+      <a href="index.html">Sommaire</a>
+      <a href="chansons.html">Chansons</a>
+      <a href="kanji.html">Kanji</a>
+      <a href="revision.html" aria-current="page">Révision</a>
+      <a href="reglages.html" class="nav-reglages" title="Réglages" aria-label="Réglages">⚙</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Oral</h1>
+    <p>Parler à voix haute : répéter des phrases, puis les retrouver à partir du français.</p>
+    <nav class="onglets-revision" aria-label="Type de révision">
+      <a href="revision.html">Quiz de grammaire</a>
+      <a href="oral.html" aria-current="page">Oral</a>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1" class="page-revision page-oral">
+    <details class="programme-oral">
+      <summary>Programme conseillé : 15 à 20 minutes par jour</summary>
+      <div class="programme-contenu">
+        <ol class="etapes-oral">
+          <li><strong>Répéter (5 min).</strong> Le mode « Répéter » ci-dessous : écoutez la phrase, répétez-la en même temps que la voix, puis seul. Une dizaine de phrases.</li>
+          <li><strong>Traduire à l'oral (5 min).</strong> Le mode « Traduire » : lisez le français et dites la phrase japonaise à voix haute avant de voir la réponse.</li>
+          <li><strong>Parler seul (3 à 5 min).</strong> Répondez à voix haute aux questions du sujet du jour, plus bas. Enregistrez-vous de temps en temps.</li>
+          <li><strong>Écouter (5 min, en trajet par exemple).</strong> Un podcast à votre niveau, sans tout comprendre.</li>
+        </ol>
+        <p>Une fois par semaine, remplacez l'étape 3 par 20 à 30 minutes de conversation : un tuteur en ligne, un échange linguistique ou le cours.</p>
+        <h2>Sur 12 semaines</h2>
+        <ul>
+          <li><strong>Semaines 1 à 4 :</strong> phrases N5 et N4, voix lente si besoin. Préparez une présentation de vous-même et apprenez-la par cœur.</li>
+          <li><strong>Semaines 5 à 8 :</strong> phrases N4 et N3 à vitesse normale ; après un podcast, résumez-le en une minute.</li>
+          <li><strong>Semaines 9 à 12 :</strong> phrases N3, furigana masqués, sans regarder l'indice.</li>
+        </ul>
+        <p>Pour mesurer vos progrès : enregistrez-vous deux minutes sur le sujet du lundi le premier jour, puis à la fin de la 12e semaine, et comparez.</p>
+      </div>
+    </details>
+
+    <section class="panneau-filtres" aria-label="Réglages de l'entraînement">
+      <div class="groupe-filtres">
+        <span class="etiquette-filtre" id="etiquette-exercice">Exercice</span>
+        <div id="exercice-oral" class="puces" role="group" aria-labelledby="etiquette-exercice"></div>
+      </div>
+      <div class="groupe-filtres">
+        <span class="etiquette-filtre" id="etiquette-niveaux-oral">Niveau</span>
+        <div id="niveaux-oral" class="puces" role="group" aria-labelledby="etiquette-niveaux-oral"></div>
+      </div>
+      <div class="groupe-filtres">
+        <span class="etiquette-filtre" id="etiquette-sources-oral">Phrases</span>
+        <div id="sources-oral" class="puces" role="group" aria-labelledby="etiquette-sources-oral"></div>
+      </div>
+      <div class="groupe-filtres">
+        <span class="etiquette-filtre" id="etiquette-voix">Voix</span>
+        <div id="vitesse-oral" class="puces" role="group" aria-labelledby="etiquette-voix"></div>
+      </div>
+      <div class="ligne-bas-filtres">
+        <label class="interrupteur"><input type="checkbox" class="case-furigana" checked><span class="interrupteur-piste" aria-hidden="true"></span> Furigana</label>
+      </div>
+      <p id="info-voix" class="reglage-aide" hidden></p>
+    </section>
+
+    <article id="carte-oral" class="fiche question" aria-live="polite"></article>
+
+    <section class="fiche sujet-oral" aria-labelledby="titre-sujet">
+      <div class="fiche-tete"><h2 id="titre-sujet">Parler seul : le sujet du jour</h2></div>
+      <div id="sujet-oral"></div>
+    </section>
+  </main>
+
+  <footer>
+    Les extraits de chansons sont les mêmes courtes citations que sur les fiches. Paroles © Aimyon et ses ayants droit.
+    La voix est la synthèse vocale de votre appareil ; les enregistrements restent dans votre navigateur et ne sont envoyés nulle part.
+    <p class="pied-liens"><a href="accessibilite.html">Accessibilité : non conforme</a></p>
+  </footer>
+
+  <script src="commun.js"></script>
+  <script src="data-titres.js"></script>
+  <script src="loupe-kanji.js"></script>
+  <script src="data.js"></script>
+  <script src="data-n5.js"></script>
+  <script src="data-n4.js"></script>
+  <script src="data-n3.js"></script>
+  <script src="data-n2.js"></script>
+  <script src="data-n1.js"></script>
+  <script src="data-hors-jlpt.js"></script>
+  <script src="data-sources.js"></script>
+  <script src="data-paroles.js"></script>
+  <script src="data-contexte.js"></script>
+  <script src="data-anecdotes.js"></script>
+  <script src="data-pochettes.js"></script>
+  <script src="data-categories.js"></script>
+  <script src="data-lectures.js"></script>
+  <script src="data-details.js"></script>
+  <script src="data-liens.js"></script>
+  <script src="romaji.js"></script>
+  <script src="oral.js"></script>
+</body>
+</html>
