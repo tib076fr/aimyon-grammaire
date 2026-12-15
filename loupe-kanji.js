@@ -250,7 +250,7 @@
     const lignes = [];
     if (f.classe) lignes.push(classe(f.classe));
     if (f.frequence) lignes.push(`${f.frequence}<sup>e</sup> kanji le plus fréquent dans la presse (sur 2&nbsp;500)`);
-    if (f.jlpt) lignes.push(`JLPT d'avant 2010 : niveau ${f.jlpt} (le niveau 4 était le plus facile)`);
+    if (f.jlpt) lignes.push(`JLPT d'avant 2010 : niveau ${f.jlpt} (4 = le plus facile)`);
     const elements = (f.elements || []).length
       ? `<div class="loupe-elements"><span class="loupe-etiquette">Éléments</span> ${f.elements.map((e) => `<span class="loupe-element" lang="ja">${echapper(e)}</span>`).join("")}</div>`
       : "";

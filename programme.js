@@ -28,27 +28,27 @@ const dateLongue = (d) => d.toLocaleDateString("fr-FR", { weekday: "long", day: 
 
 const PHASES = [
   { de: 1, a: 4, nom: "Phase 1 : les bases à voix haute", niveaux: ["N5", "N4"],
-    conseil: "Phrases N5 et N4. Prenez la voix lente si besoin.",
-    objectif: { id: "presentation", texte: "Préparer une présentation de vous-même (1 à 2 minutes) et l'apprendre par cœur." } },
+    conseil: "Voix lente si besoin.",
+    objectif: { id: "presentation", texte: "Apprendre par cœur une présentation de soi (1 à 2 min)." } },
   { de: 5, a: 8, nom: "Phase 2 : la vitesse normale", niveaux: ["N4", "N3"],
-    conseil: "Phrases N4 et N3, voix normale.",
-    objectif: { id: "podcast", parSemaine: true, texte: "Cette semaine : après un podcast, le résumer en une minute à voix haute." } },
+    conseil: "Voix normale.",
+    objectif: { id: "podcast", parSemaine: true, texte: "Résumer un podcast en une minute, à voix haute." } },
   { de: 9, a: Infinity, nom: "Phase 3 : sans filet", niveaux: ["N3"],
-    conseil: "Phrases N3. Masquez les furigana (interrupteur des réglages) et n'ouvrez pas l'indice.",
-    objectif: { id: "final", texte: "Fin de la semaine 12 : vous enregistrer 2 minutes en vous présentant, puis comparer avec le premier enregistrement." } },
+    conseil: "Sans furigana ni indice.",
+    objectif: { id: "final", texte: "Semaine 12 : s'enregistrer 2 min en se présentant et comparer avec le premier jour." } },
 ];
 const phaseDe = (semaine) => PHASES.find((p) => semaine >= p.de && semaine <= p.a);
 
 function etapesDuJour(estJourCours, phase) {
   const sujet = SUJETS[new Date().getDay()];
   const etapes = [];
-  if (estJourCours) etapes.push({ id: "avant-cours", titre: "Avant le cours (5 min)", texte: "Revoir les phrases de cours et les mots pour meubler.", bouton: "Lancer", action: "cours" });
+  if (estJourCours) etapes.push({ id: "avant-cours", titre: "Avant le cours (5 min)", texte: "Les phrases de cours.", bouton: "Lancer", action: "cours" });
   etapes.push(
-    { id: "repeter", titre: "Répéter (5 min)", texte: `Dix phrases ${phase.niveaux.join(" et ")} : écoutez, répétez avec la voix, puis seul.`, bouton: "Lancer", action: "repeter" },
-    { id: "traduire", titre: "Traduire à l'oral (5 min)", texte: "Lisez le français, dites le japonais à voix haute, puis vérifiez.", bouton: "Lancer", action: "traduire" });
-  if (estJourCours) etapes.push({ id: "parler", titre: "Le cours", texte: "Placez les phrases de cours et parlez le plus possible, même avec des erreurs." });
-  else etapes.push({ id: "parler", titre: "Parler seul (3 à 5 min)", texte: `Sujet du jour : « ${sujet.titre} ». Répondez à voix haute aux trois questions.`, bouton: "Voir le sujet", action: "sujet" });
-  etapes.push({ id: "ecouter", titre: "Écouter (5 min)", texte: "Un podcast à votre niveau, en trajet par exemple, sans chercher à tout comprendre." });
+    { id: "repeter", titre: "Répéter (5 min)", texte: `10 phrases ${phase.niveaux.join(" et ")}.`, bouton: "Lancer", action: "repeter" },
+    { id: "traduire", titre: "Traduire à l'oral (5 min)", texte: "Du français au japonais, à voix haute.", bouton: "Lancer", action: "traduire" });
+  if (estJourCours) etapes.push({ id: "parler", titre: "Le cours", texte: "Placer les phrases de cours." });
+  else etapes.push({ id: "parler", titre: "Parler seul (3 à 5 min)", texte: `Sujet du jour : ${sujet.titre.toLowerCase()}.`, bouton: "Voir le sujet", action: "sujet" });
+  etapes.push({ id: "ecouter", titre: "Écouter (5 min)", texte: "Un podcast à votre niveau." });
   return etapes;
 }
 
@@ -62,15 +62,14 @@ function optionsJourCours() {
 // Où est gardée l'avancée : ce navigateur seul, ou le compte (compte.js)
 function noteSauvegarde() {
   return window.compteAimyon && compteAimyon.connecte()
-    ? `<p class="reglage-aide">Avancée synchronisée avec votre compte : vous la retrouvez sur tous vos appareils connectés.</p>`
-    : `<p class="reglage-aide">Avancée gardée dans ce navigateur uniquement. Pour la retrouver sur tous vos appareils, <a href="compte.html?retour=oral.html">connectez-vous</a>.</p>`;
+    ? ""
+    : `<p class="reglage-aide">Avancée gardée sur cet appareil. <a href="compte.html?retour=oral.html">Se connecter</a> pour la retrouver partout.</p>`;
 }
 
 function afficherProgramme() {
   if (!programme.debut) {
     zoneProgramme.innerHTML = `
-      <p>Douze semaines, de 15 à 20 minutes par jour : répéter, traduire à voix haute, parler seul, écouter.
-        Chaque jour, cochez les étapes faites ; les boutons lancent directement le bon exercice.</p>
+      <p>12 semaines, 15 à 20 minutes par jour.</p>
       <p class="programme-reglage"><label for="jour-cours-debut">Jour de votre cours</label>
         <select id="jour-cours-debut">${optionsJourCours()}</select></p>
       <p><button type="button" class="bouton-principal" data-programme="commencer">Commencer le programme aujourd'hui</button></p>
@@ -88,7 +87,7 @@ function afficherProgramme() {
 
   // Objectifs : premier enregistrement (semaine 1), puis celui de la phase
   const objectifs = [];
-  if (semaine === 1) objectifs.push({ id: "enregistrement-j1", texte: "Premier jour : vous enregistrer 2 minutes en vous présentant (avec l'enregistreur de votre téléphone, pour le garder)." });
+  if (semaine === 1) objectifs.push({ id: "enregistrement-j1", texte: "Premier jour : s'enregistrer 2 min en se présentant (avec le téléphone, pour garder le fichier)." });
   objectifs.push({ ...phase.objectif, id: phase.objectif.parSemaine ? `${phase.objectif.id}-s${semaine}` : phase.objectif.id });
 
   // Les 7 jours de la semaine du programme
@@ -107,7 +106,7 @@ function afficherProgramme() {
 
   zoneProgramme.innerHTML = `
     <p class="programme-semaine"><strong>Semaine ${semaine}${semaine > 12 ? "" : " sur 12"}</strong> · ${phase.nom}</p>
-    ${semaine > 12 ? `<p class="programme-fini">Les 12 semaines sont passées : faites l'enregistrement final et comparez. Vous pouvez continuer ainsi, ou recommencer un cycle dans les réglages du programme.</p>` : ""}
+    ${semaine > 12 ? `<p class="programme-fini">Les 12 semaines sont passées : faites l'enregistrement final.</p>` : ""}
     <p class="reglage-aide">${phase.conseil}</p>
     <ol class="semaine-programme" aria-label="Cette semaine">${bandeau}</ol>
     <h3 class="titre-etapes">Aujourd'hui, ${dateLongue(aujourdhui)}${estJourCours ? " (jour de cours)" : ""}</h3>

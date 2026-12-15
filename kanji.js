@@ -182,8 +182,7 @@ function afficherListe() {
   zoneKanji.innerHTML = `
     <div class="tete-kanji-liste">
       <h1>Kanji</h1>
-      <p>Une fiche par kanji : lectures, sens, origine, ordre des traits, une ligne de chanson d'Aimyon quand il y en a une, et le vocabulaire courant qui l'utilise.</p>
-      <p class="reglage-aide">${LISTE_KANJI.length} kanji. Le JLPT ne publie plus de liste officielle de kanji depuis 2010 ; les niveaux sont ceux qu'affiche Jisho, tirés des listes de Jonathan Waller.</p>
+      <p class="reglage-aide">${LISTE_KANJI.length.toLocaleString("fr-FR")} kanji, niveaux JLPT de Jisho.</p>
       ${elementsChoisis.length ? `
       <div class="filtre-element" role="region" aria-label="Filtre par élément">
         <p><strong>Kanji contenant</strong> ${elementsChoisis.map((e) => `<span class="element-choisi"><span lang="ja">${e}</span> (${echapper(ELEMENTS_NOMS[e])})${elementsChoisis.length > 1
@@ -370,7 +369,6 @@ function afficherKanji(k) {
 
       <section class="kanji-section k-dico" aria-labelledby="titre-dico">
         <h2 id="titre-dico">Tous les mots avec <span lang="ja">${k}</span></h2>
-        <p class="reglage-aide">Tout JMdict : les mots courants d'abord, sens en français quand JMdict en donne un, sinon en anglais.</p>
         <div class="zone-dico"><button type="button" class="bouton-dico" data-k="${k}">Afficher les mots</button></div>
       </section>
 
@@ -387,7 +385,6 @@ function afficherKanji(k) {
       ${f.elements.length ? `
       <section class="kanji-section kanji-elements" aria-labelledby="titre-elements">
         <h2 id="titre-elements">Éléments</h2>
-        <p class="reglage-aide">Les parties qui composent ce kanji (KRADFILE). Choisissez-en une pour voir les autres kanji qui la contiennent.</p>
         <ul class="liste-elements">
           ${f.elements.map((e) => `<li>${lienElement(e)}</li>`).join("")}
         </ul>

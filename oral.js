@@ -133,9 +133,9 @@ const PHRASES_COURS = [
   { fr: "J'ai oublié !", ja: "忘[わす]れちゃった！",
     note: "〜ちゃった = 〜てしまった à l'oral : « zut, j'ai oublié ». Forme polie : 忘[わす]れてしまいました。" },
   { fr: "Je le savais pourtant !", ja: "あ、知[し]ってたのに！",
-    note: "Quand la réponse vous revient trop tard : のに exprime le regret. Pour « je le savais, j'avais raison » : やっぱり！" },
+    note: "のに = regret. « J'avais raison » : やっぱり！" },
   { fr: "Je sais.", ja: "知[し]ってる。",
-    note: "Pour un fait ou un mot qu'on connaît. « Je sais pas » : 知[し]らない。 « Je comprends » : 分[わ]かる。 Forme polie : 知[し]っています。" },
+    note: "« Je sais pas » : 知[し]らない。 Forme polie : 知[し]っています。" },
   { fr: "Plus lentement, s'il te plaît.", ja: "もうちょっとゆっくり話[はな]してもらえる？",
     note: "〜てもらえる？ adoucit la demande (« tu pourrais… ? »). Plus court : ゆっくりお願[ねが]い。 Forme polie : もう少[すこ]しゆっくり話[はな]してください。" },
   { fr: "Ce kanji, ça se lit comment ?", ja: "この漢字[かんじ]、なんて読[よ]むの？",
@@ -152,23 +152,23 @@ const PHRASES_COURS = [
 // Mots pour meubler (フィラー) et pour montrer qu'on écoute (相槌[あいづち])
 const FILLERS_COURS = [
   { fr: "Euh… (je cherche ce que je vais dire)", ja: "えーと…",
-    note: "Le « euh » de base, aussi えっと。 Remplacer le « euh » français par えーと est l'habitude la plus utile à prendre." },
+    note: "Aussi : えっと。" },
   { fr: "Euh… (pour prendre la parole)", ja: "あのー…",
-    note: "Pour se lancer ou hésiter avant une question : あのー、質問[しつもん]があるんだけど…" },
+    note: "あのー、質問[しつもん]があるんだけど…" },
   { fr: "Hmm…", ja: "うーん…",
-    note: "Quand on réfléchit ou qu'on hésite à répondre." },
+    note: "" },
   { fr: "Voyons…", ja: "そうだね…",
-    note: "Pour gagner du temps avant de répondre à une question. Forme polie : そうですね…" },
+    note: "Forme polie : そうですね…" },
   { fr: "Comment dire…", ja: "なんていうか…",
-    note: "Quand on cherche ses mots. Aussi : なんだろう…" },
+    note: "Aussi : なんだろう…" },
   { fr: "C'est quoi, déjà ?", ja: "あれ、なんだっけ？",
-    note: "〜っけ = « déjà ? » quand un mot vous échappe." },
+    note: "〜っけ = « déjà ? »" },
   { fr: "Bon… / Disons…", ja: "まあ…",
-    note: "Adoucit ou nuance ce qu'on va dire : まあ、いいかな (« bon, ça va »)." },
+    note: "まあ、いいかな (« bon, ça va »)." },
   { fr: "Genre… / En fait…", ja: "なんか…",
-    note: "Très courant à l'oral, comme « genre » en français : à petite dose." },
+    note: "À petite dose." },
   { fr: "Ah, je vois.", ja: "なるほど。",
-    note: "Pour montrer qu'on suit : うん (oui), へえ (ah bon ?), そうなんだ (ah, d'accord). En japonais, on en place beaucoup pendant que l'autre parle." },
+    note: "Aussi : うん (oui), へえ (ah bon ?), そうなんだ (ah, d'accord)." },
 ];
 const POINT_COURS = { niveau: "Cours", titre: null };
 const EXEMPLES_COURS = [...PHRASES_COURS, ...FILLERS_COURS].map((p) => ({ japonais: p.ja, traduction: p.fr, note: p.note }));
@@ -205,12 +205,11 @@ function nouvelleSeance() {
 
 function afficherAccueil(nombre) {
   const consigne = reglagesOral.exercice === "repeter"
-    ? "Écoutez chaque phrase, répétez-la à voix haute en même temps que la voix, puis seul. Enregistrez-vous pour comparer."
-    : "Lisez la phrase en français et dites-la en japonais, à voix haute, avant de voir la réponse. Les phrases non trouvées reviennent à la fin.";
+    ? "Écoutez, répétez avec la voix, puis seul."
+    : "Dites la phrase en japonais avant de voir la réponse.";
   zoneCarte.innerHTML = `
     <div class="fiche-tete"><h2>${EXERCICES[reglagesOral.exercice]} : ${seance.total} phrases</h2></div>
     <p>${consigne}</p>
-    <p class="reglage-aide">Tirées au hasard parmi ${nombre} phrases.</p>
     <div class="fiche-pied"><button type="button" class="bouton-principal" data-action="suivante">Commencer</button></div>`;
 }
 
@@ -234,7 +233,7 @@ function phraseSuivante() {
     <p class="oral-message reglage-aide" role="status"></p>`;
   const lienPoint = point.titre
     ? `<p class="oral-point">Point de grammaire : <a href="fiches.html?p=${encodeURIComponent(point.titre)}" lang="ja">${echapper(point.titre)}</a></p>`
-    : `<p class="oral-point">${noteHtml(ex.note)}</p>`;
+    : ex.note ? `<p class="oral-point">${noteHtml(ex.note)}</p>` : "";
 
   if (reglagesOral.exercice === "repeter") {
     zoneCarte.innerHTML = `
@@ -309,7 +308,7 @@ function afficherBilan() {
       ${seance.ratees.length ? `<p>À revoir :</p><ul class="oral-a-revoir">${[...new Set(seance.ratees.map((e) => e.point.titre ? e.point : e.ex))].map((p) =>
         p.titre ? `<li><a href="fiches.html?p=${encodeURIComponent(p.titre)}" lang="ja">${echapper(p.titre)}</a></li>`
           : `<li>${echapper(p.traduction)} <span lang="ja">${enHtml(p.japonais)}</span></li>`).join("")}</ul>` : ""}`
-      : `<p>${seance.total} phrases répétées. Pour la suite, passez au mode « Traduire », puis au sujet du jour.</p>`}
+      : `<p>${seance.total} phrases répétées.</p>`}
     <div class="fiche-pied"><button type="button" class="bouton-principal" data-action="nouvelle">Nouvelle séance</button></div>`;
   zoneCarte.querySelector("h2").tabIndex = -1;
   zoneCarte.querySelector("h2").focus();
@@ -368,7 +367,7 @@ if (voixPossible) {
   document.getElementById("vitesse-oral").closest(".groupe-filtres").hidden = true;
   const info = document.getElementById("info-voix");
   info.hidden = false;
-  info.textContent = "Ce navigateur ne propose pas de synthèse vocale : l'écoute des phrases n'est pas disponible.";
+  info.textContent = "Pas de synthèse vocale dans ce navigateur.";
 }
 
 // ---------- Sujet du jour (parler seul) ----------
@@ -406,7 +405,7 @@ const SUJETS = [
 function afficherSujet() {
   const sujet = SUJETS[new Date().getDay()];
   document.getElementById("sujet-oral").innerHTML = `
-    <p><strong>${echapper(sujet.titre)}.</strong> Répondez à voix haute, en 2 ou 3 minutes, avec des phrases simples. Un mot vous manque ? Notez-le, cherchez-le après.</p>
+    <p><strong>${echapper(sujet.titre)}.</strong> 2 à 3 minutes, à voix haute.</p>
     <ol class="questions-sujet">${sujet.questions.map(([ja, fr]) => `<li><span class="japonais" lang="ja">${enHtml(ja)}</span>
       ${voixPossible ? `<button type="button" class="bouton-ecoute-sujet" data-texte="${echapper(ja)}" aria-label="Écouter la question">Écouter</button>` : ""}
       <details><summary>Traduction</summary>${echapper(fr)}</details></li>`).join("")}</ol>`;
@@ -423,9 +422,9 @@ function afficherPhrasesCours() {
       <p class="cours-fr">${echapper(p.fr)}</p>
       <p class="cours-ja"><span class="japonais" lang="ja">${enHtml(p.ja)}</span>
         ${voixPossible ? `<button type="button" class="bouton-ecoute-sujet" data-texte="${echapper(p.ja)}" aria-label="Écouter : ${echapper(p.fr)}">Écouter</button>` : ""}</p>
-      <p class="cours-note">${noteHtml(p.note)}</p></li>`).join("")}</ol>`;
+      ${p.note ? `<p class="cours-note">${noteHtml(p.note)}</p>` : ""}</li>`).join("")}</ol>`;
   zonePhrases.innerHTML = `<h2>Les phrases</h2>${liste(PHRASES_COURS)}
-    <h3>Pour meubler et montrer qu'on écoute</h3>${liste(FILLERS_COURS)}
+    <h2>Pour meubler</h2>${liste(FILLERS_COURS)}
     <p><button type="button" class="bouton-principal" id="entrainer-cours">M'entraîner sur ces phrases</button></p>`;
   zonePhrases.addEventListener("click", (e) => {
     const ecoute = e.target.closest(".bouton-ecoute-sujet");

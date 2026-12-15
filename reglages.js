@@ -30,7 +30,7 @@ function ecrireReglage(cle, valeur) {
 const statut = document.getElementById("reglages-statut");
 let minuterieStatut = null;
 function annoncer(ok) {
-  statut.textContent = ok ? "✓ Enregistré" : "Le navigateur bloque l'enregistrement (navigation privée ?) : le réglage ne vaut que pour cette page.";
+  statut.textContent = ok ? "✓ Enregistré" : "Non enregistré (navigation privée ?).";
   clearTimeout(minuterieStatut);
   if (ok) minuterieStatut = setTimeout(() => { statut.textContent = ""; }, 2000);
 }
@@ -184,7 +184,7 @@ async function telecharger() {
     if (navigator.storage && navigator.storage.persist) await navigator.storage.persist().catch(() => false);
     await afficherHorsLigne(false);
   } catch (erreur) {
-    zone.etat.textContent = "Le téléchargement a échoué (" + erreur.message + "). Vérifie la connexion et réessaie.";
+    zone.etat.textContent = "Échec du téléchargement (" + erreur.message + ").";
   } finally {
     occupe(false);
   }
@@ -214,7 +214,7 @@ async function majDisponible(infos) {
 
 async function afficherHorsLigne(verifier = true) {
   if (!horsLignePossible) {
-    zone.etat.textContent = "Ce navigateur ne permet pas le mode hors ligne (navigation privée, ou page ouverte depuis un fichier local).";
+    zone.etat.textContent = "Mode hors ligne indisponible dans ce navigateur.";
     return;
   }
   const infos = await lireInfos();
@@ -228,14 +228,14 @@ async function afficherHorsLigne(verifier = true) {
   const base = `✓ Téléchargé le ${dateLisible(infos.date)} (${Object.keys(infos.versions).length} fichiers, ${taille(infos.taille)}).`;
   zone.etat.textContent = base;
   if (!verifier) return;
-  if (!navigator.onLine) { zone.etat.textContent = base + " Hors connexion : impossible de chercher une mise à jour."; return; }
-  zone.etat.textContent = base + " Recherche d'une mise à jour…";
+  if (!navigator.onLine) { zone.etat.textContent = base + ""; return; }
+  zone.etat.textContent = base + " Vérification…";
   try {
     const nouvelle = await majDisponible(infos);
-    zone.etat.textContent = base + (nouvelle ? " Une mise à jour du site est disponible." : " C'est la dernière version.");
+    zone.etat.textContent = base + (nouvelle ? " Mise à jour disponible." : " À jour.");
     zone.maj.hidden = !nouvelle;
   } catch (erreur) {
-    zone.etat.textContent = base + " Impossible de vérifier les mises à jour pour l'instant.";
+    zone.etat.textContent = base + "";
   }
 }
 

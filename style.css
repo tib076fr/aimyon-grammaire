@@ -1208,7 +1208,7 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .nav-compte-texte { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (max-width: 480px) { .nav { gap: 6px; } .nav-liens { margin-left: 0; } }
-.compte-resume { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 4px 18px; margin: 8px 0 6px; }
+.compte-resume p { margin: 4px 0 8px; }
 #compte-page { max-width: 640px; }
 .compte-bloc { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 6px 22px 14px; margin: 0 0 16px; }
 .compte-bloc h2 { font-size: 1.15rem; margin: 14px 0 6px; }

@@ -38,7 +38,6 @@
 
   <header>
     <h1>Réglages</h1>
-    <p>Tes préférences, pour toutes les pages : gardées dans ce navigateur, ou sur tous tes appareils si tu te connectes</p>
   </header>
 
   <main id="contenu" tabindex="-1">
@@ -52,14 +51,12 @@
         <label><input type="radio" name="mode" value="auto"> Automatique</label>
         <label><input type="radio" name="mode" value="clair"> Clair</label>
         <label><input type="radio" name="mode" value="sombre"> Sombre</label>
-        <p class="reglage-aide">« Automatique » suit le réglage de ton téléphone ou de ton ordinateur.</p>
       </fieldset>
       <fieldset class="reglage-choix choix-segmente">
         <legend>Couleurs</legend>
         <label><input type="radio" name="ambiance" value="souci"> <span class="pastille-ambiance ambiance-souci" aria-hidden="true"></span> Souci</label>
         <label><input type="radio" name="ambiance" value="sakura"> <span class="pastille-ambiance ambiance-sakura" aria-hidden="true"></span> Sakura</label>
         <label><input type="radio" name="ambiance" value="encre"> <span class="pastille-ambiance ambiance-encre" aria-hidden="true"></span> Encre</label>
-        <p class="reglage-aide">Souci : l'orange de マリーゴールド. Sakura : le rose de 桜が降る夜は. Encre : noir et blanc, le plus sobre.</p>
       </fieldset>
       <fieldset class="reglage-choix choix-segmente">
         <legend>Taille du texte</legend>
@@ -70,43 +67,39 @@
         <legend>Police japonaise</legend>
         <label><input type="radio" name="police" value="gothique"> Gothique <span class="exemple-police police-gothique" lang="ja">文法</span></label>
         <label><input type="radio" name="police" value="mincho"> Mincho <span class="exemple-police police-mincho" lang="ja">文法</span></label>
-        <p class="reglage-aide">Le mincho est la police des livres et des sous-titres ; s'habituer aux deux aide à reconnaître les kanji partout. Il utilise les polices installées sur l'appareil.</p>
       </fieldset>
       <fieldset class="reglage-choix choix-segmente">
         <legend>Fiches sur ordinateur</legend>
         <label><input type="radio" name="presentation" value="onglets"> Une colonne</label>
         <label><input type="radio" name="presentation" value="deuxcol"> Deux colonnes</label>
-        <p class="reglage-aide">Dans les deux cas, une chanson à la fois : on passe de l'une à l'autre avec les onglets (pochette et titre). « Deux colonnes » garde l'explication à gauche et les exemples à droite. Sur téléphone, les chansons se font toujours glisser.</p>
       </fieldset>
 
       <h2>Fiches</h2>
       <label class="interrupteur">
         <input type="checkbox" id="reglage-furigana">
         <span class="interrupteur-piste" aria-hidden="true"></span>
-        Afficher les furigana (la lecture en petits kana au-dessus des kanji)
+        Furigana
       </label>
 
       <label class="interrupteur">
         <input type="checkbox" id="reglage-traductions">
         <span class="interrupteur-piste" aria-hidden="true"></span>
-        Masquer les traductions des exemples (un toucher pour les voir)
+        Masquer les traductions des exemples
       </label>
-      <p class="reglage-aide">Pour lire d'abord le japonais seul et vérifier ensuite si l'on a compris.</p>
 
       <h2>Chansons</h2>
       <label class="interrupteur">
         <input type="checkbox" id="reglage-titres">
         <span class="interrupteur-piste" aria-hidden="true"></span>
-        Titres internationaux (le titre anglais officiel, quand il existe)
+        Titres internationaux (anglais officiel)
       </label>
-      <p class="reglage-aide">Le titre anglais publié par la maison de disques hors du Japon (« マリーゴールド » → « Marigold »). Une chanson sans titre anglais officiel garde son titre original : rien n'est traduit.</p>
 
       <h2>Loupe</h2>
-      <p class="reglage-aide">Au survol d'une phrase d'exemple en japonais (ou en la touchant sur téléphone), une fenêtre montre le mot et le kanji, comme l'extension 10ten.</p>
+      <p class="reglage-aide">Survole ou touche un exemple en japonais pour voir le sens des mots et des kanji.</p>
       <label class="interrupteur">
         <input type="checkbox" id="reglage-loupe">
         <span class="interrupteur-piste" aria-hidden="true"></span>
-        Activer la loupe (mots et kanji)
+        Activer la loupe
       </label>
       <label class="interrupteur">
         <input type="checkbox" id="reglage-surlignage">
@@ -118,20 +111,19 @@
         <legend>Langue des explications de la loupe</legend>
         <label><input type="radio" name="langue" value="fr"> Français si possible, sinon anglais</label>
         <label><input type="radio" name="langue" value="en"> Anglais</label>
-        <p class="reglage-aide">Les dictionnaires (JMdict et KANJIDIC2) ne traduisent pas tout en français : environ un mot sur trois et la plupart des kanji du site ont une traduction française.</p>
       </fieldset>
 
       <h2>Hors ligne</h2>
-      <p class="reglage-aide">Télécharge tout le site (fiches, chansons, révision) et les dictionnaires de la loupe dans ce navigateur, pour s'en servir sans connexion. Les pochettes, hébergées par Apple, ne sont pas incluses.</p>
+      <p class="reglage-aide">Pour utiliser le site sans connexion (sauf les pochettes).</p>
       <div id="hors-ligne" class="hors-ligne">
         <p id="hors-ligne-etat" class="hors-ligne-etat">…</p>
         <div class="hors-ligne-boutons">
-          <button type="button" id="hors-ligne-telecharger" class="lien-hasard" hidden>Télécharger pour l'utiliser hors ligne</button>
+          <button type="button" id="hors-ligne-telecharger" class="lien-hasard" hidden>Télécharger</button>
           <button type="button" id="hors-ligne-maj" class="lien-hasard" hidden>Mettre à jour</button>
           <button type="button" id="hors-ligne-supprimer" class="lien-hasard bouton-discret" hidden>Supprimer les données hors ligne</button>
         </div>
         <progress id="hors-ligne-progression" max="1" value="0" hidden></progress>
-        <p class="reglage-aide">Sur iPhone, Safari peut effacer ces données si le site n'est pas ouvert pendant plusieurs semaines, sauf s'il est ajouté à l'écran d'accueil.</p>
+        <p class="reglage-aide">Sur iPhone, ajoute le site à l'écran d'accueil : sinon Safari peut effacer ces données au bout de quelques semaines.</p>
       </div>
 
       <p class="reglage-pied">
@@ -142,7 +134,6 @@
   </main>
 
   <footer>
-    Les réglages sont enregistrés dans ce navigateur (stockage local) ; si tu te connectes, ils sont aussi synchronisés avec ton compte.
     <p class="pied-liens"><a href="accessibilite.html">Accessibilité : non conforme</a></p>
   </footer>
 

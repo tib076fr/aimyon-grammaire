@@ -189,7 +189,7 @@
     invalid_credentials: "E-mail ou mot de passe incorrect.",
     user_already_exists: "Un compte existe déjà avec cet e-mail : utilise « Se connecter ».",
     email_exists: "Un compte existe déjà avec cet e-mail : utilise « Se connecter ».",
-    weak_password: "Mot de passe trop court : 6 caractères au moins (plus, c'est mieux).",
+    weak_password: "Mot de passe trop court (6 caractères minimum).",
     validation_failed: "Vérifie l'adresse e-mail.",
     email_address_invalid: "Cette adresse e-mail n'est pas acceptée.",
     signup_disabled: "Les nouvelles inscriptions sont fermées.",
@@ -253,7 +253,7 @@
            <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
            <li><button type="button" data-menu="deconnexion">Se déconnecter</button></li>
          </ul>`
-      : `<p class="menu-compte-etat">Non connecté : tes réglages restent dans ce navigateur.</p>
+      : `<p class="menu-compte-etat">Non connecté</p>
          <ul class="menu-compte-liens">
            <li><a href="${lienCompte}"${courant("compte.html")}>Se connecter ou créer un compte</a></li>
            <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
@@ -262,7 +262,7 @@
   document.addEventListener("click", async (e) => {
     if (!(e.target.closest && e.target.closest("#menu-compte [data-menu='deconnexion']"))) return;
     await deconnecter();
-    afficherCompte("Déconnecté. Tes réglages restent sur cet appareil.");
+    afficherCompte("Déconnecté.");
     const bouton = document.querySelector(".nav-compte");
     if (bouton) bouton.focus();
   });
@@ -272,10 +272,8 @@
     const zone = document.getElementById("compte-resume");
     if (!zone) return;
     zone.innerHTML = session
-      ? `<p>Connecté avec <strong>${echapperC(session.user.email)}</strong> : ces réglages sont synchronisés sur tous tes appareils.</p>
-         <p><a href="compte.html">Gérer mon compte</a></p>`
-      : `<p>Ces réglages sont gardés dans ce navigateur. Connecte-toi pour les retrouver sur tous tes appareils.</p>
-         <p><a href="compte.html?retour=reglages.html">Se connecter ou créer un compte</a></p>`;
+      ? `<p>Connecté avec <strong>${echapperC(session.user.email)}</strong> · <a href="compte.html">Gérer</a></p>`
+      : `<p>Non connecté : réglages gardés sur cet appareil · <a href="compte.html?retour=reglages.html">Se connecter</a></p>`;
   }
 
   let modeCreation = false;
@@ -289,7 +287,6 @@
         <section class="compte-bloc" aria-labelledby="titre-synchro">
           <h2 id="titre-synchro" tabindex="-1">Connecté</h2>
           <p>Compte : <strong>${echapperC(session.user.email)}</strong></p>
-          <p>Tes réglages et ton programme d'oral sont les mêmes sur tous les appareils où tu es connecté.</p>
           <p class="reglage-aide" id="date-synchro">${synchro ? "Dernière synchronisation : " + synchro + "." : "Pas encore synchronisé."}</p>
           <p class="compte-boutons">
             <button type="button" class="bouton-secondaire" data-compte="synchro">Synchroniser maintenant</button>
@@ -312,7 +309,7 @@
         </section>
         <section class="compte-bloc compte-danger" aria-labelledby="titre-suppression">
           <h2 id="titre-suppression">Supprimer mon compte</h2>
-          <p>Le compte et tout ce qui est synchronisé sont effacés définitivement. Les réglages de cet appareil restent dans ce navigateur.</p>
+          <p>Efface définitivement le compte et les données synchronisées.</p>
           <p><label class="compte-confirmation"><input type="checkbox" id="confirmer-suppression"> Je veux supprimer mon compte définitivement</label></p>
           <p class="compte-boutons"><button type="button" class="bouton-secondaire bouton-danger" data-compte="suppression">Supprimer mon compte</button></p>
           <p class="compte-message" role="status" id="message-suppression"></p>
@@ -326,7 +323,6 @@
             <button type="button" data-mode="creation" aria-pressed="${creation}">Créer un compte</button>
           </div>
           <h2 id="titre-connexion" tabindex="-1">${creation ? "Créer un compte" : "Se connecter"}</h2>
-          <p class="reglage-aide">${creation ? "Les réglages de cet appareil seront enregistrés dans ton nouveau compte." : "Tu retrouveras tes réglages et ton programme d'oral."}</p>
           <form class="compte-formulaire" data-formulaire="connexion" novalidate>
             <p><label for="compte-email">E-mail</label>
               <input type="email" id="compte-email" autocomplete="username" required spellcheck="false" autocapitalize="off"></p>
@@ -339,10 +335,9 @@
           </form>
           ${msg("message-compte")}
           ${creation ? "" : `<details class="compte-oubli"><summary>Mot de passe oublié ?</summary>
-            <p>Le site n'envoie pas d'e-mail : le mot de passe se réinitialise depuis le tableau de bord Supabase du projet (Authentication › Users).</p></details>`}
+            <p>À réinitialiser dans Supabase : Authentication › Users.</p></details>`}
         </section>
-        <p class="reglage-aide">Le compte est facultatif : sans lui, le site fonctionne pareil et garde tes réglages dans ce navigateur.
-          Avec lui, ton e-mail, tes réglages et tes cases cochées sont stockés chez Supabase (service d'hébergement de données) ; rien d'autre n'est envoyé.</p>`;
+        <p class="reglage-aide">Le compte est facultatif. Il stocke chez Supabase ton e-mail, tes réglages et ton avancée.</p>`;
     }
   }
 
@@ -389,7 +384,7 @@
       const retour = pageRetour();
       if (retour && !(r && r.modifieIci)) { location.href = retour; return; }
       modeCreation = false;
-      afficherCompte(creation ? "Compte créé : les réglages de cet appareil y sont enregistrés." : "Connecté : tes réglages sont synchronisés.");
+      afficherCompte(creation ? "Compte créé." : "Connecté.");
       const titre = document.getElementById("titre-synchro");
       if (titre) titre.focus();
     } catch (e) {
@@ -409,7 +404,7 @@
     try {
       await changerMotDePasse(champ.value);
       champ.value = champ2.value = "";
-      ecrireMessage("message-mdp", "Mot de passe changé. Utilise-le sur tes autres appareils à la prochaine connexion.");
+      ecrireMessage("message-mdp", "Mot de passe changé.");
     } catch (e) {
       ecrireMessage("message-mdp", e.code === "same_password" ? "C'est déjà ton mot de passe actuel." : texteErreur(e), true);
     }
@@ -441,12 +436,12 @@
       bouton.disabled = true;
       ecrireMessage("message-compte", "Synchronisation…");
       const r = await synchroniser("manuelle");
-      if (r.ok) afficherPage(r.modifieIci ? "Synchronisé : des réglages venus d'un autre appareil ont été appliqués." : "Synchronisé.");
+      if (r.ok) afficherPage(r.modifieIci ? "Synchronisé : changements d'un autre appareil appliqués." : "Synchronisé.");
       const b = document.querySelector("#compte-page [data-compte='synchro']");
       if (b) { b.disabled = false; b.focus(); }
     } else if (action === "deconnexion") {
       await deconnecter();
-      afficherCompte("Déconnecté. Tes réglages restent sur cet appareil.");
+      afficherCompte("Déconnecté.");
       document.getElementById("titre-connexion").focus();
     } else if (action === "suppression") {
       const caseConfirmation = document.getElementById("confirmer-suppression");
@@ -455,12 +450,12 @@
       ecrireMessage("message-suppression", "Suppression…");
       try {
         await supprimerCompte();
-        afficherCompte("Compte supprimé. Les réglages de cet appareil restent dans ce navigateur.");
+        afficherCompte("Compte supprimé.");
         document.getElementById("titre-connexion").focus();
       } catch (err) {
         bouton.disabled = false;
         ecrireMessage("message-suppression", err.statut === 404 || err.code === "PGRST202"
-          ? "La suppression de compte n'est pas encore activée sur le projet Supabase."
+          ? "Suppression non activée sur le projet Supabase."
           : texteErreur(err), true);
       }
     }
