@@ -125,31 +125,53 @@ async function basculerEnregistrement(bouton) {
 }
 
 // ---------- Séance ----------
-// ---------- Phrases utiles pendant le cours (registre poli, pour parler au professeur) ----------
+// ---------- Phrases utiles pendant le cours ----------
+// Registre détendu (comme avec une prof qu'on tutoie) ; la forme polie est donnée dans la note.
 const PHRASES_COURS = [
-  { fr: "Je n'ai pas compris.", ja: "すみません、よく分[わ]かりませんでした。",
-    note: "Au présent, 分[わ]かりません = « je ne comprends pas ». Le passé 分[わ]かりませんでした convient juste après une explication." },
-  { fr: "J'ai oublié.", ja: "忘[わす]れてしまいました。",
-    note: "〜てしまう ajoute le regret (« zut, j'ai oublié »). Plus simple : 忘[わす]れました。 Entre amis : 忘[わす]れちゃった。" },
-  { fr: "Ah, je le savais pourtant !", ja: "あ、知[し]ってたのに！",
+  { fr: "J'ai pas compris.", ja: "ごめん、よく分[わ]からなかった。",
+    note: "Au présent, 分[わ]からない = « je comprends pas ». Forme polie : よく分[わ]かりませんでした。" },
+  { fr: "J'ai oublié !", ja: "忘[わす]れちゃった！",
+    note: "〜ちゃった = 〜てしまった à l'oral : « zut, j'ai oublié ». Forme polie : 忘[わす]れてしまいました。" },
+  { fr: "Je le savais pourtant !", ja: "あ、知[し]ってたのに！",
     note: "Quand la réponse vous revient trop tard : のに exprime le regret. Pour « je le savais, j'avais raison » : やっぱり！" },
-  { fr: "Je sais.", ja: "知[し]っています。",
-    note: "Pour un fait ou un mot que vous connaissez. « Je ne sais pas » se dit 知[し]りません (et non 知[し]っていません). Pour « je comprends » : 分[わ]かります。" },
-  { fr: "Plus lentement, s'il vous plaît.", ja: "もう少[すこ]しゆっくり話[はな]してください。",
-    note: "Plus court : ゆっくりお願[ねが]いします。" },
-  { fr: "Comment se lit ce kanji ?", ja: "この漢字[かんじ]は何[なん]と読[よ]みますか。",
-    note: "On dit aussi : この漢字[かんじ]はどう読[よ]みますか。" },
-  { fr: "Attendez, s'il vous plaît, je suis en train d'écrire.", ja: "ちょっと待[ま]ってください。今[いま]、書[か]いているところです。",
-    note: "〜ているところ = « être en train de », au moment même où l'on parle." },
-  { fr: "Vous pouvez répéter, s'il vous plaît ?", ja: "もう一度[いちど]お願[ねが]いします。",
-    note: "Ou : もう一度[いちど]言[い]ってください。" },
-  { fr: "Qu'est-ce que ça veut dire ?", ja: "どういう意味[いみ]ですか。",
-    note: "Pour un mot précis : 「〇〇」はどういう意味[いみ]ですか。 Plus familier : 〇〇って何[なん]ですか。" },
-  { fr: "Comment dit-on « parapluie » en japonais ?", ja: "「parapluie」は日本語[にほんご]で何[なん]と言[い]いますか。",
-    note: "Mettez le mot français à la place de « parapluie ». Ici, la réponse serait 傘[かさ]。" },
+  { fr: "Je sais.", ja: "知[し]ってる。",
+    note: "Pour un fait ou un mot qu'on connaît. « Je sais pas » : 知[し]らない。 « Je comprends » : 分[わ]かる。 Forme polie : 知[し]っています。" },
+  { fr: "Plus lentement, s'il te plaît.", ja: "もうちょっとゆっくり話[はな]してもらえる？",
+    note: "〜てもらえる？ adoucit la demande (« tu pourrais… ? »). Plus court : ゆっくりお願[ねが]い。 Forme polie : もう少[すこ]しゆっくり話[はな]してください。" },
+  { fr: "Ce kanji, ça se lit comment ?", ja: "この漢字[かんじ]、なんて読[よ]むの？",
+    note: "〜の？ rend la question plus détendue. Forme polie : この漢字[かんじ]は何[なん]と読[よ]みますか。" },
+  { fr: "Attends, s'il te plaît, je suis en train d'écrire.", ja: "ちょっと待[ま]って、今[いま]書[か]いてるところ。",
+    note: "〜てるところ (= 〜ているところ) : « être en train de », au moment même. Forme polie : ちょっと待[ま]ってください。今[いま]、書[か]いているところです。" },
+  { fr: "Tu peux répéter, s'il te plaît ?", ja: "もう一回[いっかい]言[い]ってもらえる？",
+    note: "Plus court : もう一回[いっかい]お願[ねが]い。 Forme polie : もう一度[いちど]お願[ねが]いします。" },
+  { fr: "Ça veut dire quoi ?", ja: "それ、どういう意味[いみ]？",
+    note: "Pour un mot précis : 「〇〇」ってどういう意味[いみ]？ ou 〇〇って何[なに]？ Forme polie : どういう意味[いみ]ですか。" },
+  { fr: "Comment on dit « parapluie » en japonais ?", ja: "「parapluie」って日本語[にほんご]でなんて言[い]うの？",
+    note: "À l'oral, って remplace souvent は. Ici, la réponse serait 傘[かさ]。 Forme polie : 「parapluie」は日本語[にほんご]で何[なん]と言[い]いますか。" },
+];
+// Mots pour meubler (フィラー) et pour montrer qu'on écoute (相槌[あいづち])
+const FILLERS_COURS = [
+  { fr: "Euh… (je cherche ce que je vais dire)", ja: "えーと…",
+    note: "Le « euh » de base, aussi えっと。 Remplacer le « euh » français par えーと est l'habitude la plus utile à prendre." },
+  { fr: "Euh… (pour prendre la parole)", ja: "あのー…",
+    note: "Pour se lancer ou hésiter avant une question : あのー、質問[しつもん]があるんだけど…" },
+  { fr: "Hmm…", ja: "うーん…",
+    note: "Quand on réfléchit ou qu'on hésite à répondre." },
+  { fr: "Voyons…", ja: "そうだね…",
+    note: "Pour gagner du temps avant de répondre à une question. Forme polie : そうですね…" },
+  { fr: "Comment dire…", ja: "なんていうか…",
+    note: "Quand on cherche ses mots. Aussi : なんだろう…" },
+  { fr: "C'est quoi, déjà ?", ja: "あれ、なんだっけ？",
+    note: "〜っけ = « déjà ? » quand un mot vous échappe." },
+  { fr: "Bon… / Disons…", ja: "まあ…",
+    note: "Adoucit ou nuance ce qu'on va dire : まあ、いいかな (« bon, ça va »)." },
+  { fr: "Genre… / En fait…", ja: "なんか…",
+    note: "Très courant à l'oral, comme « genre » en français : à petite dose." },
+  { fr: "Ah, je vois.", ja: "なるほど。",
+    note: "Pour montrer qu'on suit : うん (oui), へえ (ah bon ?), そうなんだ (ah, d'accord). En japonais, on en place beaucoup pendant que l'autre parle." },
 ];
 const POINT_COURS = { niveau: "Cours", titre: null };
-const EXEMPLES_COURS = PHRASES_COURS.map((p) => ({ japonais: p.ja, traduction: p.fr, note: p.note }));
+const EXEMPLES_COURS = [...PHRASES_COURS, ...FILLERS_COURS].map((p) => ({ japonais: p.ja, traduction: p.fr, note: p.note }));
 // Note en français contenant du japonais : chaque passage japonais reçoit lang="ja"
 const noteHtml = (note) => enHtml(note).replace(/[ぁ-ゖァ-ヺー一-龯々〇「」。、！？]+/g, (m) => `<span lang="ja">${m}</span>`);
 
@@ -397,11 +419,13 @@ document.getElementById("sujet-oral").addEventListener("click", (e) => {
 // ---------- Liste des phrases du cours ----------
 function afficherPhrasesCours() {
   const zonePhrases = document.getElementById("phrases-cours");
-  zonePhrases.innerHTML = `<ol class="liste-phrases-cours">${PHRASES_COURS.map((p) => `<li>
+  const liste = (phrases) => `<ol class="liste-phrases-cours">${phrases.map((p) => `<li>
       <p class="cours-fr">${echapper(p.fr)}</p>
       <p class="cours-ja"><span class="japonais" lang="ja">${enHtml(p.ja)}</span>
         ${voixPossible ? `<button type="button" class="bouton-ecoute-sujet" data-texte="${echapper(p.ja)}" aria-label="Écouter : ${echapper(p.fr)}">Écouter</button>` : ""}</p>
-      <p class="cours-note">${noteHtml(p.note)}</p></li>`).join("")}</ol>
+      <p class="cours-note">${noteHtml(p.note)}</p></li>`).join("")}</ol>`;
+  zonePhrases.innerHTML = `<h2>Les phrases</h2>${liste(PHRASES_COURS)}
+    <h3>Pour meubler et montrer qu'on écoute</h3>${liste(FILLERS_COURS)}
     <p><button type="button" class="bouton-principal" id="entrainer-cours">M'entraîner sur ces phrases</button></p>`;
   zonePhrases.addEventListener("click", (e) => {
     const ecoute = e.target.closest(".bouton-ecoute-sujet");

@@ -1140,3 +1140,4 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 @media (min-width: 900px) {
   .liste-phrases-cours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
 }
+.phrases-cours-bloc h2 { font-size: 1rem; margin: 14px 0 4px; }
