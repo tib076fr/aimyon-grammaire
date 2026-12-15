@@ -63,7 +63,7 @@ function optionsJourCours() {
 function noteSauvegarde() {
   return window.compteAimyon && compteAimyon.connecte()
     ? `<p class="reglage-aide">Avancée synchronisée avec votre compte : vous la retrouvez sur tous vos appareils connectés.</p>`
-    : `<p class="reglage-aide">Avancée gardée dans ce navigateur uniquement. Pour la retrouver sur tous vos appareils, <a href="reglages.html">connectez-vous dans les Réglages</a>.</p>`;
+    : `<p class="reglage-aide">Avancée gardée dans ce navigateur uniquement. Pour la retrouver sur tous vos appareils, <a href="compte.html?retour=oral.html">connectez-vous</a>.</p>`;
 }
 
 function afficherProgramme() {

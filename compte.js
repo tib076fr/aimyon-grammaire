@@ -1,5 +1,6 @@
 // ============================================================
-//  COMPTE (facultatif) : connexion par e-mail et mot de passe, et
+//  COMPTE (facultatif) : connexion par e-mail et mot de passe (page
+//  compte.html, bouton en haut à droite de chaque page), et
 //  synchronisation entre appareils de tout ce que le site garde dans
 //  le navigateur (réglages, programme d'oral…), via Supabase.
 //
@@ -97,7 +98,7 @@
       }));
       return true;
     } catch (e) {
-      if (e.statut >= 400 && e.statut < 500) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi."); }
+      if (e.statut >= 400 && e.statut < 500) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi.", true); }
       return false;
     }
   }
@@ -175,8 +176,8 @@
         afficherCompte();
         return { ok: true, modifieIci };
       } catch (e) {
-        if (e.statut === 401) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi."); }
-        else afficherCompte(navigator.onLine === false ? "Hors ligne : la synchronisation reprendra au retour du réseau." : "La synchronisation a échoué (" + e.message + ").");
+        if (e.statut === 401) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi.", true); }
+        else afficherCompte(navigator.onLine === false ? "Hors ligne : la synchronisation reprendra au retour du réseau." : "La synchronisation a échoué (" + e.message + ").", true);
         return { ok: false };
       }
     })();
@@ -210,88 +211,236 @@
     oublierSession();
   }
 
-  // ---------- Interface (page Réglages) ----------
+  async function changerMotDePasse(nouveau) {
+    if (!(await sessionValide())) throw Object.assign(new Error("session"), { code: "session" });
+    await appel("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: nouveau }) }, true);
+  }
+  async function supprimerCompte() {
+    if (!(await sessionValide())) throw Object.assign(new Error("session"), { code: "session" });
+    await appel("/rest/v1/rpc/supprimer_mon_compte", { method: "POST", body: "{}" }, true);
+    oublierSession();
+  }
+
+  // ---------- Interface ----------
   const echapperC = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  function afficherCompte(message) {
-    const zone = document.getElementById("compte-zone");
+  const pageActuelle = () => (location.pathname.split("/").pop() || "index.html") + location.search;
+  // Page où revenir après la connexion (seulement une page du site)
+  function pageRetour() {
+    const r = new URLSearchParams(location.search).get("retour");
+    return r && /^[a-z-]+\.html(\?[^#]*)?$/.test(r) && !r.startsWith("compte.html") ? r : null;
+  }
+  const dateSynchro = () => {
+    const d = Number(lire(CLE_DERNIERE));
+    return d ? new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : null;
+  };
+
+  // Bouton en haut à droite, sur toutes les pages
+  function afficherBoutonNav() {
+    for (const lien of document.querySelectorAll(".nav-compte")) {
+      const texte = lien.querySelector(".nav-compte-texte");
+      if (texte) texte.textContent = session ? "Mon compte" : "Se connecter";
+      lien.classList.toggle("est-connecte", !!session);
+      lien.title = session ? "Connecté : " + session.user.email : "Se connecter";
+      if (!pageActuelle().startsWith("compte.html")) lien.href = "compte.html?retour=" + encodeURIComponent(pageActuelle());
+    }
+  }
+
+  // Résumé dans la page Réglages
+  function afficherResume() {
+    const zone = document.getElementById("compte-resume");
     if (!zone) return;
-    const ancien = zone.querySelector(".compte-message");
-    const texte = message !== undefined ? message : (ancien ? ancien.textContent : "");
+    zone.innerHTML = session
+      ? `<p>Connecté avec <strong>${echapperC(session.user.email)}</strong> : ces réglages sont synchronisés sur tous tes appareils.</p>
+         <p><a href="compte.html">Gérer mon compte</a></p>`
+      : `<p>Ces réglages sont gardés dans ce navigateur. Connecte-toi pour les retrouver sur tous tes appareils.</p>
+         <p><a href="compte.html?retour=reglages.html">Se connecter ou créer un compte</a></p>`;
+  }
+
+  let modeCreation = false;
+  function afficherPage(message, estErreur) {
+    const zone = document.getElementById("compte-page");
+    if (!zone) return;
+    const msg = (cls) => `<p class="compte-message${estErreur ? " compte-erreur" : ""}" role="${estErreur ? "alert" : "status"}" id="${cls}">${message ? echapperC(message) : ""}</p>`;
     if (session) {
-      const derniere = Number(lire(CLE_DERNIERE));
+      const synchro = dateSynchro();
       zone.innerHTML = `
-        <p>Connecté avec <strong>${echapperC(session.user.email)}</strong>. Tes réglages et ton programme sont les mêmes sur tous les appareils où tu es connecté.</p>
-        <p class="reglage-aide">${derniere ? "Dernière synchronisation : " + new Date(derniere).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) + "." : "Pas encore synchronisé."}</p>
-        <p class="compte-boutons">
-          <button type="button" class="bouton-secondaire" data-compte="synchro">Synchroniser maintenant</button>
-          <button type="button" class="bouton-secondaire" data-compte="deconnexion">Se déconnecter</button>
-        </p>
-        <p class="compte-message" role="status">${echapperC(texte)}</p>`;
-    } else {
-      zone.innerHTML = `
-        <p>Facultatif : connecte-toi pour retrouver tes réglages et ton programme d'oral sur tous tes appareils (PC, iPhone…).</p>
-        <form class="compte-formulaire" novalidate>
-          <p><label for="compte-email">E-mail</label>
-            <input type="email" id="compte-email" name="email" autocomplete="username" required spellcheck="false" autocapitalize="off"></p>
-          <p><label for="compte-mdp">Mot de passe</label>
-            <input type="password" id="compte-mdp" name="password" autocomplete="current-password" required minlength="6"></p>
+        <section class="compte-bloc" aria-labelledby="titre-synchro">
+          <h2 id="titre-synchro" tabindex="-1">Connecté</h2>
+          <p>Compte : <strong>${echapperC(session.user.email)}</strong></p>
+          <p>Tes réglages et ton programme d'oral sont les mêmes sur tous les appareils où tu es connecté.</p>
+          <p class="reglage-aide" id="date-synchro">${synchro ? "Dernière synchronisation : " + synchro + "." : "Pas encore synchronisé."}</p>
           <p class="compte-boutons">
-            <button type="submit" class="bouton-principal">Se connecter</button>
-            <button type="button" class="bouton-secondaire" data-compte="creation">Créer mon compte</button>
+            <button type="button" class="bouton-secondaire" data-compte="synchro">Synchroniser maintenant</button>
+            <button type="button" class="bouton-secondaire" data-compte="deconnexion">Se déconnecter</button>
           </p>
-        </form>
-        <p class="compte-message" role="status">${echapperC(texte)}</p>
-        <p class="reglage-aide">Tes données (e-mail, réglages, cases cochées) sont stockées chez Supabase, un service d'hébergement de données ; rien d'autre n'est envoyé.</p>`;
+          ${msg("message-compte")}
+        </section>
+        <section class="compte-bloc" aria-labelledby="titre-mdp">
+          <h2 id="titre-mdp">Changer le mot de passe</h2>
+          <form class="compte-formulaire" data-formulaire="mdp" novalidate>
+            <input type="email" autocomplete="username" value="${echapperC(session.user.email)}" hidden>
+            <p><label for="nouveau-mdp">Nouveau mot de passe</label>
+              <input type="password" id="nouveau-mdp" autocomplete="new-password" minlength="6" required aria-describedby="aide-mdp"></p>
+            <p class="reglage-aide" id="aide-mdp">6 caractères au moins.</p>
+            <p><label for="nouveau-mdp-2">Confirmer le mot de passe</label>
+              <input type="password" id="nouveau-mdp-2" autocomplete="new-password" required></p>
+            <p class="compte-boutons"><button type="submit" class="bouton-secondaire">Changer le mot de passe</button></p>
+            <p class="compte-message" role="status" id="message-mdp"></p>
+          </form>
+        </section>
+        <section class="compte-bloc compte-danger" aria-labelledby="titre-suppression">
+          <h2 id="titre-suppression">Supprimer mon compte</h2>
+          <p>Le compte et tout ce qui est synchronisé sont effacés définitivement. Les réglages de cet appareil restent dans ce navigateur.</p>
+          <p><label class="compte-confirmation"><input type="checkbox" id="confirmer-suppression"> Je veux supprimer mon compte définitivement</label></p>
+          <p class="compte-boutons"><button type="button" class="bouton-secondaire bouton-danger" data-compte="suppression">Supprimer mon compte</button></p>
+          <p class="compte-message" role="status" id="message-suppression"></p>
+        </section>`;
+    } else {
+      const creation = modeCreation;
+      zone.innerHTML = `
+        <section class="compte-bloc compte-connexion" aria-labelledby="titre-connexion">
+          <div class="compte-modes" role="group" aria-label="J'ai déjà un compte ou non">
+            <button type="button" data-mode="connexion" aria-pressed="${!creation}">Se connecter</button>
+            <button type="button" data-mode="creation" aria-pressed="${creation}">Créer un compte</button>
+          </div>
+          <h2 id="titre-connexion" tabindex="-1">${creation ? "Créer un compte" : "Se connecter"}</h2>
+          <p class="reglage-aide">${creation ? "Les réglages de cet appareil seront enregistrés dans ton nouveau compte." : "Tu retrouveras tes réglages et ton programme d'oral."}</p>
+          <form class="compte-formulaire" data-formulaire="connexion" novalidate>
+            <p><label for="compte-email">E-mail</label>
+              <input type="email" id="compte-email" autocomplete="username" required spellcheck="false" autocapitalize="off"></p>
+            <p><label for="compte-mdp">Mot de passe</label>
+              <input type="password" id="compte-mdp" autocomplete="${creation ? "new-password" : "current-password"}" required minlength="6"${creation ? ' aria-describedby="aide-mdp-creation"' : ""}></p>
+            ${creation ? `<p class="reglage-aide" id="aide-mdp-creation">6 caractères au moins.</p>
+            <p><label for="compte-mdp-2">Confirmer le mot de passe</label>
+              <input type="password" id="compte-mdp-2" autocomplete="new-password" required></p>` : ""}
+            <p class="compte-boutons"><button type="submit" class="bouton-principal">${creation ? "Créer mon compte" : "Se connecter"}</button></p>
+          </form>
+          ${msg("message-compte")}
+          ${creation ? "" : `<details class="compte-oubli"><summary>Mot de passe oublié ?</summary>
+            <p>Le site n'envoie pas d'e-mail : le mot de passe se réinitialise depuis le tableau de bord Supabase du projet (Authentication › Users).</p></details>`}
+        </section>
+        <p class="reglage-aide">Le compte est facultatif : sans lui, le site fonctionne pareil et garde tes réglages dans ce navigateur.
+          Avec lui, ton e-mail, tes réglages et tes cases cochées sont stockés chez Supabase (service d'hébergement de données) ; rien d'autre n'est envoyé.</p>`;
     }
   }
-  function messageCompte(texte) {
-    const zone = document.getElementById("compte-zone");
-    const p = zone && zone.querySelector(".compte-message");
-    if (p) p.textContent = texte;
+
+  function afficherCompte(message, estErreur) {
+    afficherBoutonNav();
+    afficherResume();
+    const zone = document.getElementById("compte-page");
+    if (!zone) return;
+    const etat = session ? "connecte" : "deconnecte";
+    // Même état qu'affiché et pas de message : on ne touche qu'à la date (pour ne pas effacer une saisie)
+    if (message === undefined && zone.dataset.etat === etat) {
+      const date = document.getElementById("date-synchro");
+      const synchro = dateSynchro();
+      if (date && synchro) date.textContent = "Dernière synchronisation : " + synchro + ".";
+      return;
+    }
+    zone.dataset.etat = etat;
+    afficherPage(message, estErreur);
   }
-  async function soumettre(creation) {
-    const zone = document.getElementById("compte-zone");
-    const email = zone.querySelector("#compte-email").value.trim();
-    const mdp = zone.querySelector("#compte-mdp").value;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { messageCompte("Indique une adresse e-mail valide."); zone.querySelector("#compte-email").focus(); return; }
-    if (mdp.length < 6) { messageCompte("Le mot de passe doit faire 6 caractères au moins."); zone.querySelector("#compte-mdp").focus(); return; }
-    for (const b of zone.querySelectorAll("button")) b.disabled = true;
-    messageCompte(creation ? "Création du compte…" : "Connexion…");
+  const ecrireMessage = (id, texte, erreur) => {
+    const p = document.getElementById(id);
+    if (!p) return;
+    p.classList.toggle("compte-erreur", !!erreur);
+    p.setAttribute("role", erreur ? "alert" : "status");
+    p.textContent = texte;
+  };
+  const texteErreur = (e) => MESSAGES[e.code] || (e.code === "confirmation" ? e.message
+    : e.code === "session" ? "Ta session a expiré : reconnecte-toi." : "Échec : " + e.message);
+
+  async function soumettreConnexion(formulaire) {
+    const email = formulaire.querySelector("#compte-email").value.trim();
+    const mdp = formulaire.querySelector("#compte-mdp").value;
+    const confirmation = formulaire.querySelector("#compte-mdp-2");
+    const erreur = (texte, champ) => { ecrireMessage("message-compte", texte, true); champ.setAttribute("aria-invalid", "true"); champ.focus(); };
+    for (const champ of formulaire.querySelectorAll("input")) champ.removeAttribute("aria-invalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erreur("Indique une adresse e-mail valide.", formulaire.querySelector("#compte-email"));
+    if (mdp.length < 6) return erreur("Le mot de passe doit faire 6 caractères au moins.", formulaire.querySelector("#compte-mdp"));
+    if (confirmation && confirmation.value !== mdp) return erreur("Les deux mots de passe ne sont pas identiques.", confirmation);
+    for (const b of formulaire.querySelectorAll("button")) b.disabled = true;
+    ecrireMessage("message-compte", modeCreation ? "Création du compte…" : "Connexion…");
     try {
+      const creation = modeCreation;
       const r = await connecter(email, mdp, creation);
-      afficherCompte(r && r.ok ? (creation ? "Compte créé : les réglages de cet appareil y sont enregistrés." : "Connecté : tes réglages sont synchronisés.") : undefined);
-      const bouton = document.querySelector("#compte-zone [data-compte='synchro']");
-      if (bouton) bouton.focus();
+      const retour = pageRetour();
+      if (retour && !(r && r.modifieIci)) { location.href = retour; return; }
+      modeCreation = false;
+      afficherCompte(creation ? "Compte créé : les réglages de cet appareil y sont enregistrés." : "Connecté : tes réglages sont synchronisés.");
+      const titre = document.getElementById("titre-synchro");
+      if (titre) titre.focus();
     } catch (e) {
-      for (const b of zone.querySelectorAll("button")) b.disabled = false;
-      messageCompte(MESSAGES[e.code] || (e.code === "confirmation" ? e.message : "Échec : " + e.message));
+      for (const b of formulaire.querySelectorAll("button")) b.disabled = false;
+      ecrireMessage("message-compte", texteErreur(e), true);
     }
   }
+  async function soumettreMotDePasse(formulaire) {
+    const champ = formulaire.querySelector("#nouveau-mdp");
+    const champ2 = formulaire.querySelector("#nouveau-mdp-2");
+    for (const c of [champ, champ2]) c.removeAttribute("aria-invalid");
+    if (champ.value.length < 6) { ecrireMessage("message-mdp", "Le mot de passe doit faire 6 caractères au moins.", true); champ.setAttribute("aria-invalid", "true"); champ.focus(); return; }
+    if (champ2.value !== champ.value) { ecrireMessage("message-mdp", "Les deux mots de passe ne sont pas identiques.", true); champ2.setAttribute("aria-invalid", "true"); champ2.focus(); return; }
+    const bouton = formulaire.querySelector("button");
+    bouton.disabled = true;
+    ecrireMessage("message-mdp", "Enregistrement…");
+    try {
+      await changerMotDePasse(champ.value);
+      champ.value = champ2.value = "";
+      ecrireMessage("message-mdp", "Mot de passe changé. Utilise-le sur tes autres appareils à la prochaine connexion.");
+    } catch (e) {
+      ecrireMessage("message-mdp", e.code === "same_password" ? "C'est déjà ton mot de passe actuel." : texteErreur(e), true);
+    }
+    bouton.disabled = false;
+  }
+
   document.addEventListener("submit", (e) => {
-    if (!e.target.closest || !e.target.closest("#compte-zone")) return;
+    const formulaire = e.target.closest && e.target.closest("#compte-page form");
+    if (!formulaire) return;
     e.preventDefault();
-    soumettre(false);
+    if (formulaire.dataset.formulaire === "mdp") soumettreMotDePasse(formulaire);
+    else soumettreConnexion(formulaire);
   });
   document.addEventListener("click", async (e) => {
-    const bouton = e.target.closest && e.target.closest("#compte-zone [data-compte]");
+    const mode = e.target.closest && e.target.closest("#compte-page [data-mode]");
+    if (mode) {
+      const email = document.getElementById("compte-email");
+      const garde = email ? email.value : "";
+      modeCreation = mode.dataset.mode === "creation";
+      afficherPage("");
+      document.getElementById("compte-email").value = garde;
+      document.querySelector(`#compte-page [data-mode="${mode.dataset.mode}"]`).focus();
+      return;
+    }
+    const bouton = e.target.closest && e.target.closest("#compte-page [data-compte]");
     if (!bouton) return;
     const action = bouton.dataset.compte;
-    if (action === "creation") {
-      const champ = document.getElementById("compte-mdp");
-      if (champ) champ.autocomplete = "new-password";
-      soumettre(true);
-    } else if (action === "synchro") {
+    if (action === "synchro") {
       bouton.disabled = true;
-      messageCompte("Synchronisation…");
+      ecrireMessage("message-compte", "Synchronisation…");
       const r = await synchroniser("manuelle");
-      if (r.ok) messageCompte(r.modifieIci ? "Synchronisé : des réglages venus d'un autre appareil ont été appliqués." : "Synchronisé.");
-      const b = document.querySelector("#compte-zone [data-compte='synchro']");
-      if (b) b.disabled = false;
+      if (r.ok) afficherPage(r.modifieIci ? "Synchronisé : des réglages venus d'un autre appareil ont été appliqués." : "Synchronisé.");
+      const b = document.querySelector("#compte-page [data-compte='synchro']");
+      if (b) { b.disabled = false; b.focus(); }
     } else if (action === "deconnexion") {
       await deconnecter();
       afficherCompte("Déconnecté. Tes réglages restent sur cet appareil.");
-      const champ = document.getElementById("compte-email");
-      if (champ) champ.focus();
+      document.getElementById("titre-connexion").focus();
+    } else if (action === "suppression") {
+      const caseConfirmation = document.getElementById("confirmer-suppression");
+      if (!caseConfirmation.checked) { ecrireMessage("message-suppression", "Coche d'abord la case de confirmation.", true); caseConfirmation.focus(); return; }
+      bouton.disabled = true;
+      ecrireMessage("message-suppression", "Suppression…");
+      try {
+        await supprimerCompte();
+        afficherCompte("Compte supprimé. Les réglages de cet appareil restent dans ce navigateur.");
+        document.getElementById("titre-connexion").focus();
+      } catch (err) {
+        bouton.disabled = false;
+        ecrireMessage("message-suppression", err.statut === 404 || err.code === "PGRST202"
+          ? "La suppression de compte n'est pas encore activée sur le projet Supabase."
+          : texteErreur(err), true);
+      }
     }
   });
 
@@ -300,6 +449,7 @@
 
   // ---------- Démarrage ----------
   function demarrer() {
+    if (new URLSearchParams(location.search).get("mode") === "creation") modeCreation = true;
     afficherCompte();
     if (session) synchroniser("chargement");
   }

@@ -1176,9 +1176,41 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .etape-programme .bouton-secondaire { margin-left: 36px; }
 }
 
-/* ---------- Réglages : compte ---------- */
-.compte-zone { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 18px; margin: 8px 0 6px; }
-.compte-zone p { margin: 8px 0; }
+/* ---------- Compte ---------- */
+.nav-liens { margin-left: auto; }
+.nav-compte {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte); text-decoration: none; font-size: 0.92rem; font-weight: 700; white-space: nowrap;
+}
+.nav-compte:hover { border-color: var(--accent); }
+.nav-compte.est-connecte { background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
+.nav-compte[aria-current="page"] { border-color: var(--accent); }
+.nav-compte-icone { flex: none; }
+@media (max-width: 700px) {
+  .nav-compte { padding: 6px 8px; min-width: 40px; justify-content: center; }
+  .nav-compte-texte { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+@media (max-width: 480px) { .nav { gap: 6px; } .nav-liens { margin-left: 0; } }
+.compte-resume { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 4px 18px; margin: 8px 0 6px; }
+#compte-page { max-width: 640px; }
+.compte-bloc { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 6px 22px 14px; margin: 0 0 16px; }
+.compte-bloc h2 { font-size: 1.15rem; margin: 14px 0 6px; }
+.compte-bloc h2:focus { outline: none; }
+.compte-bloc p { margin: 8px 0; }
+.compte-modes { display: flex; gap: 4px; padding: 4px; margin: 14px 0 4px; border-radius: 999px; background: var(--fond); border: 1px solid var(--bord); width: fit-content; max-width: 100%; }
+.compte-modes button {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 0; background: transparent; color: var(--discret);
+}
+.compte-modes button[aria-pressed="true"] { background: var(--carte); color: var(--texte); box-shadow: var(--ombre); }
+.compte-oubli { margin-top: 10px; color: var(--discret); font-size: 0.92rem; }
+.compte-oubli summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.compte-erreur { color: #b3261e; }
+:root[data-sombre] .compte-erreur, :root[data-sombre] .bouton-danger { color: #ff8a80; }
+:root[data-sombre] .compte-confirmation input { accent-color: #ff8a80; }
+.compte-danger { border-color: color-mix(in srgb, #b3261e 45%, var(--bord)); }
+.compte-confirmation { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.compte-confirmation input { width: 22px; height: 22px; accent-color: #b3261e; }
+.bouton-danger { color: #b3261e; border-color: color-mix(in srgb, #b3261e 50%, var(--bord)); }
 .compte-formulaire label { display: block; font-weight: 700; margin-bottom: 4px; }
 .compte-formulaire input {
   font: inherit; width: 100%; max-width: 360px; min-height: 44px; padding: 8px 12px; border-radius: 10px;
@@ -1190,3 +1222,17 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 .compte-boutons button:disabled { opacity: 0.6; cursor: progress; }
 .compte-message:empty { display: none; }
 .compte-message { font-weight: 700; }
+/* Barre du haut sur mobile : tout doit tenir, roue des réglages et bouton compte compris */
+@media (max-width: 480px) {
+  .nav { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .nav-liens { gap: 0; }
+  .nav-liens a { padding: 8px 6px; font-size: 0.86rem; }
+  .nav-liens a.nav-reglages { padding: 6px 5px; }
+  .nav-compte { min-width: 38px; min-height: 38px; padding: 4px 7px; }
+}
+@media (max-width: 360px) {
+  .nav-liens a { padding: 8px 4px; font-size: 0.78rem; }
+  .nav-liens a.nav-reglages { padding: 6px 3px; }
+  .nav-compte { min-width: 34px; min-height: 34px; padding: 3px 5px; }
+  .nav-compte-icone { width: 18px; height: 18px; }
+}
