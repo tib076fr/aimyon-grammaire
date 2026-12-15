@@ -23,9 +23,17 @@
       <a href="chansons.html">Chansons</a>
       <a href="kanji.html">Kanji</a>
       <a href="revision.html">Révision</a>
-      <a href="reglages.html" class="nav-reglages" title="Réglages" aria-label="Réglages">⚙</a>
     </div>
-    <a href="compte.html" class="nav-compte"><svg class="nav-compte-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="nav-compte-texte">Se connecter</span></a>
+    <div class="nav-menu">
+      <button type="button" class="nav-compte" aria-expanded="false" aria-controls="menu-compte"><svg class="nav-compte-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="nav-compte-texte">Se connecter</span><span class="lecteur-ecran"> et réglages</span></button>
+      <div class="menu-compte" id="menu-compte" hidden>
+        <p class="menu-compte-etat">Non connecté</p>
+        <ul class="menu-compte-liens">
+          <li><a href="compte.html" data-menu="compte">Se connecter ou créer un compte</a></li>
+          <li><a href="reglages.html">Réglages</a></li>
+        </ul>
+      </div>
+    </div>
   </nav>
 
   <header class="hero">

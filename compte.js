@@ -234,16 +234,38 @@
     return d ? new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : null;
   };
 
-  // Bouton en haut à droite, sur toutes les pages
+  // Menu en haut à droite, sur toutes les pages (ouverture gérée par commun.js)
   function afficherBoutonNav() {
-    for (const lien of document.querySelectorAll(".nav-compte")) {
-      const texte = lien.querySelector(".nav-compte-texte");
+    const surCompte = pageActuelle().startsWith("compte.html");
+    const lienCompte = surCompte ? "compte.html" : "compte.html?retour=" + encodeURIComponent(pageActuelle());
+    for (const bouton of document.querySelectorAll(".nav-compte")) {
+      const texte = bouton.querySelector(".nav-compte-texte");
       if (texte) texte.textContent = session ? "Mon compte" : "Se connecter";
-      lien.classList.toggle("est-connecte", !!session);
-      lien.title = session ? "Connecté : " + session.user.email : "Se connecter";
-      if (!pageActuelle().startsWith("compte.html")) lien.href = "compte.html?retour=" + encodeURIComponent(pageActuelle());
+      bouton.classList.toggle("est-connecte", !!session);
     }
+    const menu = document.getElementById("menu-compte");
+    if (!menu) return;
+    const courant = (page) => (pageActuelle().startsWith(page) ? ' aria-current="page"' : "");
+    menu.innerHTML = session
+      ? `<p class="menu-compte-etat">Connecté avec<br><strong>${echapperC(session.user.email)}</strong></p>
+         <ul class="menu-compte-liens">
+           <li><a href="compte.html"${courant("compte.html")}>Mon compte</a></li>
+           <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
+           <li><button type="button" data-menu="deconnexion">Se déconnecter</button></li>
+         </ul>`
+      : `<p class="menu-compte-etat">Non connecté : tes réglages restent dans ce navigateur.</p>
+         <ul class="menu-compte-liens">
+           <li><a href="${lienCompte}"${courant("compte.html")}>Se connecter ou créer un compte</a></li>
+           <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
+         </ul>`;
   }
+  document.addEventListener("click", async (e) => {
+    if (!(e.target.closest && e.target.closest("#menu-compte [data-menu='deconnexion']"))) return;
+    await deconnecter();
+    afficherCompte("Déconnecté. Tes réglages restent sur cet appareil.");
+    const bouton = document.querySelector(".nav-compte");
+    if (bouton) bouton.focus();
+  });
 
   // Résumé dans la page Réglages
   function afficherResume() {

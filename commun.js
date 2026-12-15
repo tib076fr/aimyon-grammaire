@@ -153,3 +153,30 @@ document.addEventListener("click", (e) => {
 });
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", preparerFiltresRepliables);
 else preparerFiltresRepliables();
+
+// ============================================================
+//  MENU EN HAUT À DROITE (compte et réglages) : bouton qui déplie
+//  une petite liste de liens. Échap, un clic à côté ou la sortie
+//  du focus le referment. Son contenu est mis à jour par compte.js.
+// ============================================================
+(function () {
+  const bouton = document.querySelector(".nav-compte[aria-controls]");
+  const menu = bouton && document.getElementById(bouton.getAttribute("aria-controls"));
+  if (!menu) return;
+  const ouvrir = (ouvert) => {
+    bouton.setAttribute("aria-expanded", String(ouvert));
+    menu.hidden = !ouvert;
+  };
+  bouton.addEventListener("click", () => ouvrir(menu.hidden));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { ouvrir(false); bouton.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !bouton.contains(e.target)) ouvrir(false);
+  });
+  menu.parentElement.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !menu.parentElement.contains(e.relatedTarget)) ouvrir(false);
+  });
+  // Un clic sur un lien ou un bouton du menu le referme
+  menu.addEventListener("click", (e) => { if (e.target.closest("a, button")) ouvrir(false); });
+})();

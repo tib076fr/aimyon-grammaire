@@ -684,8 +684,6 @@ button.bouton-secondaire { font: inherit; cursor: pointer; }
 }
 
 /* ---------- Page Réglages ---------- */
-.nav-liens a.nav-reglages { font-size: 1.05rem; padding: 6px 10px; }
-@media (max-width: 480px) { .nav-liens a.nav-reglages { padding: 6px 6px; } }
 .reglages { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 8px 20px 18px; margin: 16px 0 32px; }
 .reglages h2 { font-size: 1.1rem; margin: 18px 0 4px; }
 .reglages .interrupteur { display: flex; margin: 4px 0; }
@@ -697,7 +695,7 @@ button.bouton-secondaire { font: inherit; cursor: pointer; }
 .reglage-choix input { accent-color: var(--accent); width: 18px; height: 18px; }
 .reglage-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 20px 0 0; }
 .lien-hasard:disabled { opacity: 0.45; cursor: default; }
-@media (max-width: 360px) { .nav-liens { gap: 0; } .nav-liens a { padding: 8px 4px; font-size: 0.82rem; } .nav-liens a.nav-reglages { padding: 6px 3px; } }
+@media (max-width: 360px) { .nav-liens { gap: 0; } .nav-liens a { padding: 8px 4px; font-size: 0.82rem; } }
 .hors-ligne-etat { margin: 6px 0 10px; }
 .hors-ligne-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
 .hors-ligne progress { width: 100%; height: 8px; margin-top: 10px; accent-color: var(--accent); }
@@ -1179,12 +1177,31 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 /* ---------- Compte ---------- */
 .nav-liens { margin-left: auto; }
 .nav-compte {
+  font: inherit; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px;
   border: 1px solid var(--bord); background: var(--carte); color: var(--texte); text-decoration: none; font-size: 0.92rem; font-weight: 700; white-space: nowrap;
 }
 .nav-compte:hover { border-color: var(--accent); }
 .nav-compte.est-connecte { background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
-.nav-compte[aria-current="page"] { border-color: var(--accent); }
+.nav-compte.est-actif, .nav-compte[aria-expanded="true"] { border-color: var(--accent); }
+.nav-menu { position: relative; flex: none; }
+.menu-compte {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+  width: max-content; min-width: 220px; max-width: min(300px, calc(100vw - 16px));
+  background: var(--carte); color: var(--texte); border: 1px solid var(--bord); border-radius: 14px;
+  box-shadow: var(--ombre-forte); padding: 8px;
+}
+.menu-compte[hidden] { display: none; }
+.menu-compte-etat { margin: 4px 8px 8px; font-size: 0.85rem; color: var(--discret); overflow-wrap: anywhere; }
+.menu-compte-etat strong { color: var(--texte); }
+.menu-compte-liens { list-style: none; margin: 0; padding: 6px 0 0; border-top: 1px solid var(--bord); }
+.menu-compte-liens a, .menu-compte-liens button {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 10px;
+  font: inherit; font-weight: 600; font-size: 0.95rem; text-align: left; color: var(--texte); text-decoration: none;
+  background: transparent; border: 0; cursor: pointer;
+}
+.menu-compte-liens a:hover, .menu-compte-liens button:hover { background: var(--fond); }
+.menu-compte-liens a[aria-current="page"] { color: var(--accent); }
 .nav-compte-icone { flex: none; }
 @media (max-width: 700px) {
   .nav-compte { padding: 6px 8px; min-width: 40px; justify-content: center; }
@@ -1227,12 +1244,10 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .nav { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
   .nav-liens { gap: 0; }
   .nav-liens a { padding: 8px 6px; font-size: 0.86rem; }
-  .nav-liens a.nav-reglages { padding: 6px 5px; }
   .nav-compte { min-width: 38px; min-height: 38px; padding: 4px 7px; }
 }
 @media (max-width: 360px) {
   .nav-liens a { padding: 8px 4px; font-size: 0.78rem; }
-  .nav-liens a.nav-reglages { padding: 6px 3px; }
   .nav-compte { min-width: 34px; min-height: 34px; padding: 3px 5px; }
   .nav-compte-icone { width: 18px; height: 18px; }
 }
