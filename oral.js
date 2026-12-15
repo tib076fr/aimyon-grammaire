@@ -125,10 +125,40 @@ async function basculerEnregistrement(bouton) {
 }
 
 // ---------- Séance ----------
+// ---------- Phrases utiles pendant le cours (registre poli, pour parler au professeur) ----------
+const PHRASES_COURS = [
+  { fr: "Je n'ai pas compris.", ja: "すみません、よく分[わ]かりませんでした。",
+    note: "Au présent, 分[わ]かりません = « je ne comprends pas ». Le passé 分[わ]かりませんでした convient juste après une explication." },
+  { fr: "J'ai oublié.", ja: "忘[わす]れてしまいました。",
+    note: "〜てしまう ajoute le regret (« zut, j'ai oublié »). Plus simple : 忘[わす]れました。 Entre amis : 忘[わす]れちゃった。" },
+  { fr: "Ah, je le savais pourtant !", ja: "あ、知[し]ってたのに！",
+    note: "Quand la réponse vous revient trop tard : のに exprime le regret. Pour « je le savais, j'avais raison » : やっぱり！" },
+  { fr: "Je sais.", ja: "知[し]っています。",
+    note: "Pour un fait ou un mot que vous connaissez. « Je ne sais pas » se dit 知[し]りません (et non 知[し]っていません). Pour « je comprends » : 分[わ]かります。" },
+  { fr: "Plus lentement, s'il vous plaît.", ja: "もう少[すこ]しゆっくり話[はな]してください。",
+    note: "Plus court : ゆっくりお願[ねが]いします。" },
+  { fr: "Comment se lit ce kanji ?", ja: "この漢字[かんじ]は何[なん]と読[よ]みますか。",
+    note: "On dit aussi : この漢字[かんじ]はどう読[よ]みますか。" },
+  { fr: "Attendez, s'il vous plaît, je suis en train d'écrire.", ja: "ちょっと待[ま]ってください。今[いま]、書[か]いているところです。",
+    note: "〜ているところ = « être en train de », au moment même où l'on parle." },
+  { fr: "Vous pouvez répéter, s'il vous plaît ?", ja: "もう一度[いちど]お願[ねが]いします。",
+    note: "Ou : もう一度[いちど]言[い]ってください。" },
+  { fr: "Qu'est-ce que ça veut dire ?", ja: "どういう意味[いみ]ですか。",
+    note: "Pour un mot précis : 「〇〇」はどういう意味[いみ]ですか。 Plus familier : 〇〇って何[なん]ですか。" },
+  { fr: "Comment dit-on « parapluie » en japonais ?", ja: "「parapluie」は日本語[にほんご]で何[なん]と言[い]いますか。",
+    note: "Mettez le mot français à la place de « parapluie ». Ici, la réponse serait 傘[かさ]。" },
+];
+const POINT_COURS = { niveau: "Cours", titre: null };
+const EXEMPLES_COURS = PHRASES_COURS.map((p) => ({ japonais: p.ja, traduction: p.fr, note: p.note }));
+// Note en français contenant du japonais : chaque passage japonais reçoit lang="ja"
+const noteHtml = (note) => enHtml(note).replace(/[ぁ-ゖァ-ヺー一-龯々〇「」。、！？]+/g, (m) => `<span lang="ja">${m}</span>`);
+
 function phrasesPossibles() {
   const liste = [];
+  if (reglagesOral.sources.has("Pour le cours")) for (const ex of EXEMPLES_COURS) liste.push({ point: POINT_COURS, ex });
   for (const point of POINTS) {
     if (reglagesOral.niveaux.size && !reglagesOral.niveaux.has(point.niveau)) continue;
+    if (!reglagesOral.sources.has("Aimyon") && !reglagesOral.sources.has("Phrases modèles")) break;
     for (const ex of point.exemples) {
       if (!reglagesOral.sources.has(ex.chanson ? "Aimyon" : "Phrases modèles")) continue;
       liste.push({ point, ex });
@@ -180,7 +210,9 @@ function phraseSuivante() {
     </div>
     <audio class="oral-audio" controls hidden></audio>
     <p class="oral-message reglage-aide" role="status"></p>`;
-  const lienPoint = `<p class="oral-point">Point de grammaire : <a href="fiches.html?p=${encodeURIComponent(point.titre)}" lang="ja">${echapper(point.titre)}</a></p>`;
+  const lienPoint = point.titre
+    ? `<p class="oral-point">Point de grammaire : <a href="fiches.html?p=${encodeURIComponent(point.titre)}" lang="ja">${echapper(point.titre)}</a></p>`
+    : `<p class="oral-point">${noteHtml(ex.note)}</p>`;
 
   if (reglagesOral.exercice === "repeter") {
     zoneCarte.innerHTML = `
@@ -201,8 +233,8 @@ function phraseSuivante() {
       ${progression}
       <blockquote class="${ex.chanson ? "chanson" : "modele"}">
         <p class="traduction traduction-a-dire">${sansMarques(ex.traduction)}</p>
-        <details class="indice"><summary>Indice : le point de grammaire</summary>
-          <p><span lang="ja">${echapper(point.titre)}</span> : ${echapper(point.resume)}</p></details>
+        ${point.titre ? `<details class="indice"><summary>Indice : le point de grammaire</summary>
+          <p><span lang="ja">${echapper(point.titre)}</span> : ${echapper(point.resume)}</p></details>` : ""}
       </blockquote>
       <div class="fiche-pied"><button type="button" class="bouton-principal" data-action="reponse">Voir la réponse</button></div>
       <div class="oral-reponse" hidden>
@@ -252,8 +284,9 @@ function afficherBilan() {
   zoneCarte.innerHTML = `
     <div class="fiche-tete"><h2>Séance terminée</h2></div>
     ${traduire ? `<p>${b.trouve} trouvée${b.trouve > 1 ? "s" : ""}, ${b.hesite} avec hésitation, ${b.rate} à revoir.</p>
-      ${seance.ratees.length ? `<p>Les points à revoir :</p><ul class="oral-a-revoir">${[...new Set(seance.ratees.map((e) => e.point))].map((p) =>
-        `<li><a href="fiches.html?p=${encodeURIComponent(p.titre)}" lang="ja">${echapper(p.titre)}</a></li>`).join("")}</ul>` : ""}`
+      ${seance.ratees.length ? `<p>À revoir :</p><ul class="oral-a-revoir">${[...new Set(seance.ratees.map((e) => e.point.titre ? e.point : e.ex))].map((p) =>
+        p.titre ? `<li><a href="fiches.html?p=${encodeURIComponent(p.titre)}" lang="ja">${echapper(p.titre)}</a></li>`
+          : `<li>${echapper(p.traduction)} <span lang="ja">${enHtml(p.japonais)}</span></li>`).join("")}</ul>` : ""}`
       : `<p>${seance.total} phrases répétées. Pour la suite, passez au mode « Traduire », puis au sujet du jour.</p>`}
     <div class="fiche-pied"><button type="button" class="bouton-principal" data-action="nouvelle">Nouvelle séance</button></div>`;
   zoneCarte.querySelector("h2").tabIndex = -1;
@@ -301,7 +334,7 @@ rangee(document.getElementById("niveaux-oral"), ["Tous", ...NIVEAUX_ORAL],
     else if (reglagesOral.niveaux.has(v)) reglagesOral.niveaux.delete(v);
     else reglagesOral.niveaux.add(v);
   }, (v) => "puce-" + v.replace(/\s+/g, "-"));
-rangee(document.getElementById("sources-oral"), ["Phrases modèles", "Aimyon"], (v) => reglagesOral.sources.has(v),
+rangee(document.getElementById("sources-oral"), ["Pour le cours", "Phrases modèles", "Aimyon"], (v) => reglagesOral.sources.has(v),
   (v) => {
     if (reglagesOral.sources.has(v)) { if (reglagesOral.sources.size > 1) reglagesOral.sources.delete(v); }
     else reglagesOral.sources.add(v);
@@ -361,5 +394,29 @@ document.getElementById("sujet-oral").addEventListener("click", (e) => {
   if (bouton) parler(bouton.dataset.texte, reglagesOral.lent);
 });
 
+// ---------- Liste des phrases du cours ----------
+function afficherPhrasesCours() {
+  const zonePhrases = document.getElementById("phrases-cours");
+  zonePhrases.innerHTML = `<ol class="liste-phrases-cours">${PHRASES_COURS.map((p) => `<li>
+      <p class="cours-fr">${echapper(p.fr)}</p>
+      <p class="cours-ja"><span class="japonais" lang="ja">${enHtml(p.ja)}</span>
+        ${voixPossible ? `<button type="button" class="bouton-ecoute-sujet" data-texte="${echapper(p.ja)}" aria-label="Écouter : ${echapper(p.fr)}">Écouter</button>` : ""}</p>
+      <p class="cours-note">${noteHtml(p.note)}</p></li>`).join("")}</ol>
+    <p><button type="button" class="bouton-principal" id="entrainer-cours">M'entraîner sur ces phrases</button></p>`;
+  zonePhrases.addEventListener("click", (e) => {
+    const ecoute = e.target.closest(".bouton-ecoute-sujet");
+    if (ecoute) parler(ecoute.dataset.texte, reglagesOral.lent);
+    if (e.target.closest("#entrainer-cours")) {
+      reglagesOral.sources = new Set(["Pour le cours"]);
+      for (const puce of document.querySelectorAll("#sources-oral .puce")) puce.setAttribute("aria-pressed", reglagesOral.sources.has(puce.dataset.valeur));
+      garderReglages();
+      nouvelleSeance();
+      phraseSuivante();
+      zoneCarte.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+}
+
+afficherPhrasesCours();
 afficherSujet();
 nouvelleSeance();

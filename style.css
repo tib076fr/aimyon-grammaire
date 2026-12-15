@@ -1131,3 +1131,12 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 .bouton-ecoute-sujet:hover { border-color: var(--accent); }
 .questions-sujet details { margin-top: 4px; color: var(--discret); font-size: 0.9rem; }
 .questions-sujet summary { cursor: pointer; }
+.liste-phrases-cours { padding-left: 1.6em; margin: 8px 0 12px; }
+.liste-phrases-cours li { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--bord); }
+.liste-phrases-cours p { margin: 2px 0; }
+.cours-fr { font-weight: 700; }
+.cours-ja .japonais { font-size: 1.15rem; margin-right: 8px; }
+.cours-note { color: var(--discret); font-size: 0.88rem; }
+@media (min-width: 900px) {
+  .liste-phrases-cours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+}
