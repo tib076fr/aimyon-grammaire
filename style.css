@@ -1230,8 +1230,6 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   font: inherit; font-weight: 700; cursor: pointer; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 0; background: transparent; color: var(--discret);
 }
 .compte-modes button[aria-pressed="true"] { background: var(--carte); color: var(--texte); box-shadow: var(--ombre); }
-.compte-oubli { margin-top: 10px; color: var(--discret); font-size: 0.92rem; }
-.compte-oubli summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
 .compte-erreur { color: #b3261e; }
 :root[data-sombre] .compte-erreur, :root[data-sombre] .bouton-danger { color: #ff8a80; }
 :root[data-sombre] .compte-confirmation input { accent-color: #ff8a80; }

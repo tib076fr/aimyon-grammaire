@@ -218,7 +218,7 @@
   // temporaire dans l'adresse (#access_token=…&type=recovery), qui permet de choisir un nouveau mot de passe.
   const CLE_NOUVEAU_MDP = "aimyon-compte:nouveau-mdp";
   let modeNouveauMdp = false;
-  let erreurLien = null;
+  let modeOubli = false;
   try { modeNouveauMdp = sessionStorage.getItem(CLE_NOUVEAU_MDP) === "1"; } catch (e) { /* rien */ }
   async function envoyerLienOubli(email) {
     const retour = new URL("compte.html", location.href).href;
@@ -230,7 +230,8 @@
     const nettoyer = () => history.replaceState(null, "", location.pathname + location.search);
     if (p.get("error_code") || (p.get("error") && !p.get("access_token"))) {
       nettoyer();
-      erreurLien = p.get("error_code") === "otp_expired"
+      modeOubli = true;
+      lienRefuse = p.get("error_code") === "otp_expired"
         ? "Ce lien a expiré ou a déjà servi : demandez-en un nouveau."
         : "Lien refusé (" + (p.get("error_description") || p.get("error")) + ").";
       return true;
@@ -248,7 +249,8 @@
       try { sessionStorage.setItem(CLE_NOUVEAU_MDP, "1"); } catch (e) { /* rien */ }
       if (!pageActuelle().startsWith("compte.html")) { location.replace("compte.html"); return "redirection"; }
     } catch (e) {
-      erreurLien = "Lien invalide ou expiré : demandez-en un nouveau.";
+      modeOubli = true;
+      lienRefuse = "Lien invalide ou expiré : demandez-en un nouveau.";
     }
     return true;
   }
@@ -318,6 +320,7 @@
   }
 
   let modeCreation = false;
+  let lienRefuse = null;
   function afficherPage(message, estErreur) {
     const zone = document.getElementById("compte-page");
     if (!zone) return;
@@ -357,6 +360,19 @@
           <p class="compte-boutons"><button type="button" class="bouton-secondaire bouton-danger" data-compte="suppression">Supprimer mon compte</button></p>
           <p class="compte-message" role="status" id="message-suppression"></p>
         </section>`;
+    } else if (modeOubli) {
+      zone.innerHTML = `
+        <section class="compte-bloc compte-connexion" aria-labelledby="titre-oubli">
+          <h2 id="titre-oubli" tabindex="-1">Mot de passe oublié</h2>
+          <form class="compte-formulaire" data-formulaire="oubli" novalidate>
+            <p><label for="oubli-email">E-mail du compte</label>
+              <input type="email" id="oubli-email" autocomplete="username" required spellcheck="false" autocapitalize="off" aria-describedby="aide-oubli"></p>
+            <p class="reglage-aide" id="aide-oubli">Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+            <p class="compte-boutons"><button type="submit" class="bouton-principal">Recevoir le lien</button></p>
+          </form>
+          <p class="compte-message${estErreur ? " compte-erreur" : ""}" role="${estErreur ? "alert" : "status"}" id="message-oubli">${message ? echapperC(message) : ""}</p>
+          <p><button type="button" class="lien-bouton" data-mode="connexion">Retour à la connexion</button></p>
+        </section>`;
     } else {
       const creation = modeCreation;
       zone.innerHTML = `
@@ -377,14 +393,7 @@
             <p class="compte-boutons"><button type="submit" class="bouton-principal">${creation ? "Créer mon compte" : "Se connecter"}</button></p>
           </form>
           ${msg("message-compte")}
-          ${creation ? "" : `<details class="compte-oubli"${erreurLien ? " open" : ""}><summary>Mot de passe oublié ?</summary>
-            <form class="compte-formulaire" data-formulaire="oubli" novalidate>
-              <p><label for="oubli-email">E-mail du compte</label>
-                <input type="email" id="oubli-email" autocomplete="username" required spellcheck="false" autocapitalize="off" aria-describedby="aide-oubli"></p>
-              <p class="reglage-aide" id="aide-oubli">Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
-              <p class="compte-boutons"><button type="submit" class="bouton-secondaire">Recevoir le lien</button></p>
-              <p class="compte-message${erreurLien ? " compte-erreur" : ""}" role="${erreurLien ? "alert" : "status"}" id="message-oubli">${erreurLien ? echapperC(erreurLien) : ""}</p>
-            </form></details>`}
+          ${creation ? "" : `<p><button type="button" class="lien-bouton" data-mode="oubli">Mot de passe oublié ?</button></p>`}
         </section>
         <p class="reglage-aide">Le compte sert à stocker votre avancée.</p>`;
     }
@@ -482,14 +491,6 @@
     }
     bouton.disabled = false;
   }
-  // Ouvrir « Mot de passe oublié ? » reprend l'e-mail déjà tapé
-  document.addEventListener("toggle", (e) => {
-    if (!(e.target.classList && e.target.classList.contains("compte-oubli") && e.target.open)) return;
-    const source = document.getElementById("compte-email");
-    const cible = document.getElementById("oubli-email");
-    if (source && cible && !cible.value) cible.value = source.value.trim();
-  }, true);
-
   document.addEventListener("submit", (e) => {
     const formulaire = e.target.closest && e.target.closest("#compte-page form");
     if (!formulaire) return;
@@ -501,12 +502,17 @@
   document.addEventListener("click", async (e) => {
     const mode = e.target.closest && e.target.closest("#compte-page [data-mode]");
     if (mode) {
-      const email = document.getElementById("compte-email");
-      const garde = email ? email.value : "";
-      modeCreation = mode.dataset.mode === "creation";
+      const email = document.getElementById("compte-email") || document.getElementById("oubli-email");
+      const garde = email ? email.value.trim() : "";
+      const choix = mode.dataset.mode;
+      modeOubli = choix === "oubli";
+      if (!modeOubli) modeCreation = choix === "creation";
       afficherPage("");
-      document.getElementById("compte-email").value = garde;
-      document.querySelector(`#compte-page [data-mode="${mode.dataset.mode}"]`).focus();
+      const champ = document.getElementById(modeOubli ? "oubli-email" : "compte-email");
+      champ.value = garde;
+      if (modeOubli) champ.focus();
+      else if (mode.closest(".compte-modes")) document.querySelector(`#compte-page [data-mode="${choix}"]`).focus();
+      else document.getElementById("titre-connexion").focus();
       return;
     }
     const bouton = e.target.closest && e.target.closest("#compte-page [data-compte]");
@@ -550,7 +556,8 @@
     if ((await lireLienRecu()) === "redirection") return;
     // Session de récupération perdue (onglet fermé avant la fin) : on n'insiste pas
     if (modeNouveauMdp && !session) finNouveauMdp();
-    afficherCompte();
+    if (lienRefuse) afficherCompte(lienRefuse, true);
+    else afficherCompte();
     if (modeNouveauMdp) { const t = document.getElementById("titre-mdp"); if (t) t.focus(); }
     if (session) synchroniser(modeNouveauMdp ? "manuelle" : "chargement");
   }
