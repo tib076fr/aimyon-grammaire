@@ -194,6 +194,8 @@
     email_address_invalid: "Cette adresse e-mail n'est pas acceptée.",
     signup_disabled: "Les nouvelles inscriptions sont fermées.",
     over_request_rate_limit: "Trop d'essais : patientez quelques minutes.",
+    over_email_send_rate_limit: "Trop d'e-mails envoyés : réessayez dans une heure.",
+    email_address_not_authorized: "Supabase n'envoie pas d'e-mail à cette adresse (envoi gratuit réservé aux membres du projet).",
   };
   async function connecter(email, motDePasse, creation) {
     const donnees = creation
@@ -210,6 +212,47 @@
     try { if (await sessionValide()) await appel("/auth/v1/logout", { method: "POST" }, true); } catch (e) { /* on oublie la session quand même */ }
     oublierSession();
   }
+
+  // ---------- Mot de passe oublié ----------
+  // Supabase envoie un lien ; en le suivant, on arrive sur compte.html avec une session
+  // temporaire dans l'adresse (#access_token=…&type=recovery), qui permet de choisir un nouveau mot de passe.
+  const CLE_NOUVEAU_MDP = "aimyon-compte:nouveau-mdp";
+  let modeNouveauMdp = false;
+  let erreurLien = null;
+  try { modeNouveauMdp = sessionStorage.getItem(CLE_NOUVEAU_MDP) === "1"; } catch (e) { /* rien */ }
+  async function envoyerLienOubli(email) {
+    const retour = new URL("compte.html", location.href).href;
+    await appel("/auth/v1/recover?redirect_to=" + encodeURIComponent(retour), { method: "POST", body: JSON.stringify({ email }) });
+  }
+  async function lireLienRecu() {
+    if (!location.hash || location.hash.length < 2) return false;
+    const p = new URLSearchParams(location.hash.slice(1));
+    const nettoyer = () => history.replaceState(null, "", location.pathname + location.search);
+    if (p.get("error_code") || (p.get("error") && !p.get("access_token"))) {
+      nettoyer();
+      erreurLien = p.get("error_code") === "otp_expired"
+        ? "Ce lien a expiré ou a déjà servi : demandez-en un nouveau."
+        : "Lien refusé (" + (p.get("error_description") || p.get("error")) + ").";
+      return true;
+    }
+    if (p.get("type") !== "recovery" || !p.get("access_token")) return false;
+    nettoyer();
+    try {
+      const jeton = p.get("access_token");
+      const user = await appel("/auth/v1/user", { headers: { Authorization: "Bearer " + jeton } });
+      garderSession({
+        access_token: jeton, refresh_token: p.get("refresh_token"),
+        expires_at: Number(p.get("expires_at")) || 0, expires_in: Number(p.get("expires_in")) || 3600, user,
+      });
+      modeNouveauMdp = true;
+      try { sessionStorage.setItem(CLE_NOUVEAU_MDP, "1"); } catch (e) { /* rien */ }
+      if (!pageActuelle().startsWith("compte.html")) { location.replace("compte.html"); return "redirection"; }
+    } catch (e) {
+      erreurLien = "Lien invalide ou expiré : demandez-en un nouveau.";
+    }
+    return true;
+  }
+  const finNouveauMdp = () => { modeNouveauMdp = false; try { sessionStorage.removeItem(CLE_NOUVEAU_MDP); } catch (e) { /* rien */ } };
 
   async function changerMotDePasse(nouveau) {
     if (!(await sessionValide())) throw Object.assign(new Error("session"), { code: "session" });
@@ -281,7 +324,21 @@
     const msg = (cls) => `<p class="compte-message${estErreur ? " compte-erreur" : ""}" role="${estErreur ? "alert" : "status"}" id="${cls}">${message ? echapperC(message) : ""}</p>`;
     if (session) {
       const synchro = dateSynchro();
-      zone.innerHTML = `
+      const blocMdp = `
+        <section class="compte-bloc" aria-labelledby="titre-mdp">
+          <h2 id="titre-mdp" tabindex="-1">${modeNouveauMdp ? "Choisir un nouveau mot de passe" : "Changer le mot de passe"}</h2>
+          <form class="compte-formulaire" data-formulaire="mdp" novalidate>
+            <input type="email" autocomplete="username" value="${echapperC(session.user.email)}" hidden>
+            <p><label for="nouveau-mdp">Nouveau mot de passe</label>
+              <input type="password" id="nouveau-mdp" autocomplete="new-password" minlength="6" required aria-describedby="aide-mdp"></p>
+            <p class="reglage-aide" id="aide-mdp">6 caractères au moins.</p>
+            <p><label for="nouveau-mdp-2">Confirmer le mot de passe</label>
+              <input type="password" id="nouveau-mdp-2" autocomplete="new-password" required></p>
+            <p class="compte-boutons"><button type="submit" class="${modeNouveauMdp ? "bouton-principal" : "bouton-secondaire"}">${modeNouveauMdp ? "Enregistrer" : "Changer le mot de passe"}</button></p>
+            <p class="compte-message" role="status" id="message-mdp"></p>
+          </form>
+        </section>`;
+      zone.innerHTML = `${modeNouveauMdp ? blocMdp : ""}
         <section class="compte-bloc" aria-labelledby="titre-synchro">
           <h2 id="titre-synchro" tabindex="-1">Connecté</h2>
           <p>Compte : <strong>${echapperC(session.user.email)}</strong></p>
@@ -292,19 +349,7 @@
           </p>
           ${msg("message-compte")}
         </section>
-        <section class="compte-bloc" aria-labelledby="titre-mdp">
-          <h2 id="titre-mdp">Changer le mot de passe</h2>
-          <form class="compte-formulaire" data-formulaire="mdp" novalidate>
-            <input type="email" autocomplete="username" value="${echapperC(session.user.email)}" hidden>
-            <p><label for="nouveau-mdp">Nouveau mot de passe</label>
-              <input type="password" id="nouveau-mdp" autocomplete="new-password" minlength="6" required aria-describedby="aide-mdp"></p>
-            <p class="reglage-aide" id="aide-mdp">6 caractères au moins.</p>
-            <p><label for="nouveau-mdp-2">Confirmer le mot de passe</label>
-              <input type="password" id="nouveau-mdp-2" autocomplete="new-password" required></p>
-            <p class="compte-boutons"><button type="submit" class="bouton-secondaire">Changer le mot de passe</button></p>
-            <p class="compte-message" role="status" id="message-mdp"></p>
-          </form>
-        </section>
+        ${modeNouveauMdp ? "" : blocMdp}
         <section class="compte-bloc compte-danger" aria-labelledby="titre-suppression">
           <h2 id="titre-suppression">Supprimer mon compte</h2>
           <p>Efface définitivement le compte et les données synchronisées.</p>
@@ -332,8 +377,14 @@
             <p class="compte-boutons"><button type="submit" class="bouton-principal">${creation ? "Créer mon compte" : "Se connecter"}</button></p>
           </form>
           ${msg("message-compte")}
-          ${creation ? "" : `<details class="compte-oubli"><summary>Mot de passe oublié ?</summary>
-            <p>À réinitialiser dans Supabase : Authentication › Users.</p></details>`}
+          ${creation ? "" : `<details class="compte-oubli"${erreurLien ? " open" : ""}><summary>Mot de passe oublié ?</summary>
+            <form class="compte-formulaire" data-formulaire="oubli" novalidate>
+              <p><label for="oubli-email">E-mail du compte</label>
+                <input type="email" id="oubli-email" autocomplete="username" required spellcheck="false" autocapitalize="off" aria-describedby="aide-oubli"></p>
+              <p class="reglage-aide" id="aide-oubli">Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+              <p class="compte-boutons"><button type="submit" class="bouton-secondaire">Recevoir le lien</button></p>
+              <p class="compte-message${erreurLien ? " compte-erreur" : ""}" role="${erreurLien ? "alert" : "status"}" id="message-oubli">${erreurLien ? echapperC(erreurLien) : ""}</p>
+            </form></details>`}
         </section>
         <p class="reglage-aide">Le compte sert à stocker votre avancée.</p>`;
     }
@@ -402,6 +453,12 @@
     try {
       await changerMotDePasse(champ.value);
       champ.value = champ2.value = "";
+      if (modeNouveauMdp) {
+        finNouveauMdp();
+        afficherPage("Mot de passe changé. Vous êtes connecté.");
+        document.getElementById("titre-synchro").focus();
+        return;
+      }
       ecrireMessage("message-mdp", "Mot de passe changé.");
     } catch (e) {
       ecrireMessage("message-mdp", e.code === "same_password" ? "C'est déjà votre mot de passe actuel." : texteErreur(e), true);
@@ -409,11 +466,36 @@
     bouton.disabled = false;
   }
 
+  async function soumettreOubli(formulaire) {
+    const champ = formulaire.querySelector("#oubli-email");
+    const email = champ.value.trim();
+    champ.removeAttribute("aria-invalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ecrireMessage("message-oubli", "Indiquez une adresse e-mail valide.", true); champ.setAttribute("aria-invalid", "true"); champ.focus(); return; }
+    const bouton = formulaire.querySelector("button");
+    bouton.disabled = true;
+    ecrireMessage("message-oubli", "Envoi…");
+    try {
+      await envoyerLienOubli(email);
+      ecrireMessage("message-oubli", "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Pensez à regarder dans les indésirables.");
+    } catch (e) {
+      ecrireMessage("message-oubli", texteErreur(e), true);
+    }
+    bouton.disabled = false;
+  }
+  // Ouvrir « Mot de passe oublié ? » reprend l'e-mail déjà tapé
+  document.addEventListener("toggle", (e) => {
+    if (!(e.target.classList && e.target.classList.contains("compte-oubli") && e.target.open)) return;
+    const source = document.getElementById("compte-email");
+    const cible = document.getElementById("oubli-email");
+    if (source && cible && !cible.value) cible.value = source.value.trim();
+  }, true);
+
   document.addEventListener("submit", (e) => {
     const formulaire = e.target.closest && e.target.closest("#compte-page form");
     if (!formulaire) return;
     e.preventDefault();
     if (formulaire.dataset.formulaire === "mdp") soumettreMotDePasse(formulaire);
+    else if (formulaire.dataset.formulaire === "oubli") soumettreOubli(formulaire);
     else soumettreConnexion(formulaire);
   });
   document.addEventListener("click", async (e) => {
@@ -463,10 +545,14 @@
   window.compteAimyon = { connecte: () => !!session, email: () => (session ? session.user.email : null), synchroniser };
 
   // ---------- Démarrage ----------
-  function demarrer() {
+  async function demarrer() {
     if (new URLSearchParams(location.search).get("mode") === "creation") modeCreation = true;
+    if ((await lireLienRecu()) === "redirection") return;
+    // Session de récupération perdue (onglet fermé avant la fin) : on n'insiste pas
+    if (modeNouveauMdp && !session) finNouveauMdp();
     afficherCompte();
-    if (session) synchroniser("chargement");
+    if (modeNouveauMdp) { const t = document.getElementById("titre-mdp"); if (t) t.focus(); }
+    if (session) synchroniser(modeNouveauMdp ? "manuelle" : "chargement");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
   else demarrer();
