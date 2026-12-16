@@ -1243,6 +1243,10 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   border: 1px solid var(--discret); background: var(--fond); color: var(--texte);
 }
 .compte-formulaire input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.compte-methode { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.compte-methode legend { font-weight: 700; padding: 0; margin-bottom: 4px; width: 100%; }
+.compte-methode label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; min-height: 44px; margin: 0; cursor: pointer; }
+.compte-methode input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); }
 .compte-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
 .compte-boutons button { min-height: 44px; }
 .compte-boutons button:disabled { opacity: 0.6; cursor: progress; }

@@ -213,16 +213,25 @@
     oublierSession();
   }
 
-  // ---------- Mot de passe oublié ----------
+  // ---------- Liens par e-mail (mot de passe oublié, connexion sans mot de passe) ----------
   // Supabase envoie un lien ; en le suivant, on arrive sur compte.html avec une session
-  // temporaire dans l'adresse (#access_token=…&type=recovery), qui permet de choisir un nouveau mot de passe.
+  // dans l'adresse (#access_token=…&type=recovery ou magiclink).
+  // Le lien peut s'ouvrir dans un autre onglet : ce qu'on a demandé est noté dans localStorage.
   const CLE_NOUVEAU_MDP = "aimyon-compte:nouveau-mdp";
+  const CLE_LIEN = "aimyon-compte:lien-demande";
+  const CLE_METHODE = "aimyon-compte:methode";
+  const adresseRetourLien = () => new URL("compte.html", location.href).href;
   let modeNouveauMdp = false;
   let modeOubli = false;
   try { modeNouveauMdp = sessionStorage.getItem(CLE_NOUVEAU_MDP) === "1"; } catch (e) { /* rien */ }
   async function envoyerLienOubli(email) {
-    const retour = new URL("compte.html", location.href).href;
-    await appel("/auth/v1/recover?redirect_to=" + encodeURIComponent(retour), { method: "POST", body: JSON.stringify({ email }) });
+    await appel("/auth/v1/recover?redirect_to=" + encodeURIComponent(adresseRetourLien()), { method: "POST", body: JSON.stringify({ email }) });
+    ecrireBrut(CLE_LIEN, JSON.stringify({ type: "oubli" }));
+  }
+  async function envoyerLienConnexion(email) {
+    // create_user : false — le lien ne crée jamais de compte
+    await appel("/auth/v1/otp?redirect_to=" + encodeURIComponent(adresseRetourLien()), { method: "POST", body: JSON.stringify({ email, create_user: false }) });
+    ecrireBrut(CLE_LIEN, JSON.stringify({ type: "connexion", retour: pageRetour() }));
   }
   async function lireLienRecu() {
     if (!location.hash || location.hash.length < 2) return false;
@@ -230,14 +239,19 @@
     const nettoyer = () => history.replaceState(null, "", location.pathname + location.search);
     if (p.get("error_code") || (p.get("error") && !p.get("access_token"))) {
       nettoyer();
-      modeOubli = true;
+      const demande = lireJson(CLE_LIEN, {});
+      modeOubli = demande.type !== "connexion";
+      if (!modeOubli) methodeLien = true;
       lienRefuse = p.get("error_code") === "otp_expired"
         ? "Ce lien a expiré ou a déjà servi : demandez-en un nouveau."
         : "Lien refusé (" + (p.get("error_description") || p.get("error")) + ").";
       return true;
     }
-    if (p.get("type") !== "recovery" || !p.get("access_token")) return false;
+    const type = p.get("type");
+    if (!p.get("access_token") || !["recovery", "magiclink", "signup", "email"].includes(type)) return false;
     nettoyer();
+    const demande = lireJson(CLE_LIEN, {});
+    ecrireBrut(CLE_LIEN, null);
     try {
       const jeton = p.get("access_token");
       const user = await appel("/auth/v1/user", { headers: { Authorization: "Bearer " + jeton } });
@@ -245,11 +259,22 @@
         access_token: jeton, refresh_token: p.get("refresh_token"),
         expires_at: Number(p.get("expires_at")) || 0, expires_in: Number(p.get("expires_in")) || 3600, user,
       });
+      if (type !== "recovery") {
+        // Connexion par lien : première synchronisation, puis retour à la page de départ
+        try { sessionStorage.removeItem("aimyon-compte:recharge"); } catch (e) { /* rien */ }
+        const r = await synchroniser("lien");
+        const retour = demande.retour && /^[a-z-]+\.html(\?[^#]*)?$/.test(demande.retour) ? demande.retour : null;
+        if (retour || (r && r.modifieIci)) { location.replace(retour || location.href); return "redirection"; }
+        lienRefuse = null;
+        messageArrivee = "Connecté.";
+        return true;
+      }
       modeNouveauMdp = true;
       try { sessionStorage.setItem(CLE_NOUVEAU_MDP, "1"); } catch (e) { /* rien */ }
       if (!pageActuelle().startsWith("compte.html")) { location.replace("compte.html"); return "redirection"; }
     } catch (e) {
-      modeOubli = true;
+      modeOubli = type === "recovery";
+      if (!modeOubli) methodeLien = true;
       lienRefuse = "Lien invalide ou expiré : demandez-en un nouveau.";
     }
     return true;
@@ -321,6 +346,8 @@
 
   let modeCreation = false;
   let lienRefuse = null;
+  let messageArrivee = null;
+  let methodeLien = lire(CLE_METHODE) === "lien";
   function afficherPage(message, estErreur) {
     const zone = document.getElementById("compte-page");
     if (!zone) return;
@@ -375,6 +402,7 @@
         </section>`;
     } else {
       const creation = modeCreation;
+      const lienAffiche = !creation && methodeLien;
       zone.innerHTML = `
         <section class="compte-bloc compte-connexion" aria-labelledby="titre-connexion">
           <div class="compte-modes" role="group" aria-label="J'ai déjà un compte ou non">
@@ -383,17 +411,22 @@
           </div>
           <h2 id="titre-connexion" tabindex="-1">${creation ? "Créer un compte" : "Se connecter"}</h2>
           <form class="compte-formulaire" data-formulaire="connexion" novalidate>
+            ${creation ? "" : `<fieldset class="compte-methode">
+              <legend>Méthode</legend>
+              <label><input type="radio" name="methode" value="mdp"${lienAffiche ? "" : " checked"}> Mot de passe</label>
+              <label><input type="radio" name="methode" value="lien"${lienAffiche ? " checked" : ""}> Lien par e-mail</label>
+            </fieldset>`}
             <p><label for="compte-email">E-mail</label>
               <input type="email" id="compte-email" autocomplete="username" required spellcheck="false" autocapitalize="off"></p>
-            <p><label for="compte-mdp">Mot de passe</label>
-              <input type="password" id="compte-mdp" autocomplete="${creation ? "new-password" : "current-password"}" required minlength="6"${creation ? ' aria-describedby="aide-mdp-creation"' : ""}></p>
+            ${lienAffiche ? `<p class="reglage-aide">Vous recevrez un lien qui vous connecte directement.</p>` : `<p><label for="compte-mdp">Mot de passe</label>`}
+              ${lienAffiche ? "" : `<input type="password" id="compte-mdp" autocomplete="${creation ? "new-password" : "current-password"}" required minlength="6"${creation ? ' aria-describedby="aide-mdp-creation"' : ""}></p>`}
             ${creation ? `<p class="reglage-aide" id="aide-mdp-creation">6 caractères au moins.</p>
             <p><label for="compte-mdp-2">Confirmer le mot de passe</label>
               <input type="password" id="compte-mdp-2" autocomplete="new-password" required></p>` : ""}
-            <p class="compte-boutons"><button type="submit" class="bouton-principal">${creation ? "Créer mon compte" : "Se connecter"}</button></p>
+            <p class="compte-boutons"><button type="submit" class="bouton-principal">${creation ? "Créer mon compte" : lienAffiche ? "Recevoir le lien" : "Se connecter"}</button></p>
           </form>
           ${msg("message-compte")}
-          ${creation ? "" : `<p><button type="button" class="lien-bouton" data-mode="oubli">Mot de passe oublié ?</button></p>`}
+          ${creation || lienAffiche ? "" : `<p><button type="button" class="lien-bouton" data-mode="oubli">Mot de passe oublié ?</button></p>`}
         </section>
         <p class="reglage-aide">Le compte sert à stocker votre avancée.</p>`;
     }
@@ -427,6 +460,7 @@
 
   async function soumettreConnexion(formulaire) {
     const email = formulaire.querySelector("#compte-email").value.trim();
+    if (formulaire.querySelector("[name=methode][value=lien]:checked")) return soumettreLien(formulaire, email);
     const mdp = formulaire.querySelector("#compte-mdp").value;
     const confirmation = formulaire.querySelector("#compte-mdp-2");
     const erreur = (texte, champ) => { ecrireMessage("message-compte", texte, true); champ.setAttribute("aria-invalid", "true"); champ.focus(); };
@@ -450,6 +484,32 @@
       ecrireMessage("message-compte", texteErreur(e), true);
     }
   }
+  async function soumettreLien(formulaire, email) {
+    const champ = formulaire.querySelector("#compte-email");
+    champ.removeAttribute("aria-invalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ecrireMessage("message-compte", "Indiquez une adresse e-mail valide.", true); champ.setAttribute("aria-invalid", "true"); champ.focus(); return; }
+    const bouton = formulaire.querySelector("button[type=submit]");
+    bouton.disabled = true;
+    ecrireMessage("message-compte", "Envoi…");
+    try {
+      await envoyerLienConnexion(email);
+      ecrireMessage("message-compte", "E-mail envoyé : ouvrez le lien qu'il contient. Pensez à regarder dans les indésirables.");
+    } catch (e) {
+      ecrireMessage("message-compte", e.code === "otp_disabled" ? "Aucun compte avec cet e-mail." : texteErreur(e), true);
+    }
+    bouton.disabled = false;
+  }
+  // Choix mot de passe / lien : on garde l'e-mail tapé et le choix pour la prochaine fois
+  document.addEventListener("change", (e) => {
+    if (!(e.target.name === "methode" && e.target.closest("#compte-page"))) return;
+    const garde = document.getElementById("compte-email").value;
+    methodeLien = e.target.value === "lien";
+    ecrireBrut(CLE_METHODE, methodeLien ? "lien" : "mdp");
+    afficherPage("");
+    document.getElementById("compte-email").value = garde;
+    document.querySelector(`#compte-page [name=methode][value=${e.target.value}]`).focus();
+  });
+
   async function soumettreMotDePasse(formulaire) {
     const champ = formulaire.querySelector("#nouveau-mdp");
     const champ2 = formulaire.querySelector("#nouveau-mdp-2");
@@ -557,9 +617,10 @@
     // Session de récupération perdue (onglet fermé avant la fin) : on n'insiste pas
     if (modeNouveauMdp && !session) finNouveauMdp();
     if (lienRefuse) afficherCompte(lienRefuse, true);
+    else if (messageArrivee) afficherCompte(messageArrivee);
     else afficherCompte();
     if (modeNouveauMdp) { const t = document.getElementById("titre-mdp"); if (t) t.focus(); }
-    if (session) synchroniser(modeNouveauMdp ? "manuelle" : "chargement");
+    if (session && !messageArrivee) synchroniser(modeNouveauMdp ? "manuelle" : "chargement");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
   else demarrer();
