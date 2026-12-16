@@ -98,7 +98,7 @@
       }));
       return true;
     } catch (e) {
-      if (e.statut >= 400 && e.statut < 500) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi.", true); }
+      if (e.statut >= 400 && e.statut < 500) { oublierSession(); afficherCompte("Session expirée : reconnectez-vous.", true); }
       return false;
     }
   }
@@ -176,7 +176,7 @@
         afficherCompte();
         return { ok: true, modifieIci };
       } catch (e) {
-        if (e.statut === 401) { oublierSession(); afficherCompte("Ta session a expiré : reconnecte-toi.", true); }
+        if (e.statut === 401) { oublierSession(); afficherCompte("Session expirée : reconnectez-vous.", true); }
         else afficherCompte(navigator.onLine === false ? "Hors ligne : la synchronisation reprendra au retour du réseau." : "La synchronisation a échoué (" + e.message + ").", true);
         return { ok: false };
       }
@@ -187,13 +187,13 @@
   // ---------- Connexion ----------
   const MESSAGES = {
     invalid_credentials: "E-mail ou mot de passe incorrect.",
-    user_already_exists: "Un compte existe déjà avec cet e-mail : utilise « Se connecter ».",
-    email_exists: "Un compte existe déjà avec cet e-mail : utilise « Se connecter ».",
+    user_already_exists: "Un compte existe déjà avec cet e-mail : utilisez « Se connecter ».",
+    email_exists: "Un compte existe déjà avec cet e-mail : utilisez « Se connecter ».",
     weak_password: "Mot de passe trop court (6 caractères minimum).",
-    validation_failed: "Vérifie l'adresse e-mail.",
+    validation_failed: "Vérifiez l'adresse e-mail.",
     email_address_invalid: "Cette adresse e-mail n'est pas acceptée.",
     signup_disabled: "Les nouvelles inscriptions sont fermées.",
-    over_request_rate_limit: "Trop d'essais : patiente quelques minutes.",
+    over_request_rate_limit: "Trop d'essais : patientez quelques minutes.",
   };
   async function connecter(email, motDePasse, creation) {
     const donnees = creation
@@ -337,7 +337,7 @@
           ${creation ? "" : `<details class="compte-oubli"><summary>Mot de passe oublié ?</summary>
             <p>À réinitialiser dans Supabase : Authentication › Users.</p></details>`}
         </section>
-        <p class="reglage-aide">Le compte est facultatif. Il stocke chez Supabase ton e-mail, tes réglages et ton avancée.</p>`;
+        <p class="reglage-aide">Le compte sert à stocker votre avancée.</p>`;
     }
   }
 
@@ -365,7 +365,7 @@
     p.textContent = texte;
   };
   const texteErreur = (e) => MESSAGES[e.code] || (e.code === "confirmation" ? e.message
-    : e.code === "session" ? "Ta session a expiré : reconnecte-toi." : "Échec : " + e.message);
+    : e.code === "session" ? "Session expirée : reconnectez-vous." : "Échec : " + e.message);
 
   async function soumettreConnexion(formulaire) {
     const email = formulaire.querySelector("#compte-email").value.trim();
@@ -373,7 +373,7 @@
     const confirmation = formulaire.querySelector("#compte-mdp-2");
     const erreur = (texte, champ) => { ecrireMessage("message-compte", texte, true); champ.setAttribute("aria-invalid", "true"); champ.focus(); };
     for (const champ of formulaire.querySelectorAll("input")) champ.removeAttribute("aria-invalid");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erreur("Indique une adresse e-mail valide.", formulaire.querySelector("#compte-email"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erreur("Indiquez une adresse e-mail valide.", formulaire.querySelector("#compte-email"));
     if (mdp.length < 6) return erreur("Le mot de passe doit faire 6 caractères au moins.", formulaire.querySelector("#compte-mdp"));
     if (confirmation && confirmation.value !== mdp) return erreur("Les deux mots de passe ne sont pas identiques.", confirmation);
     for (const b of formulaire.querySelectorAll("button")) b.disabled = true;
@@ -406,7 +406,7 @@
       champ.value = champ2.value = "";
       ecrireMessage("message-mdp", "Mot de passe changé.");
     } catch (e) {
-      ecrireMessage("message-mdp", e.code === "same_password" ? "C'est déjà ton mot de passe actuel." : texteErreur(e), true);
+      ecrireMessage("message-mdp", e.code === "same_password" ? "C'est déjà votre mot de passe actuel." : texteErreur(e), true);
     }
     bouton.disabled = false;
   }
@@ -445,7 +445,7 @@
       document.getElementById("titre-connexion").focus();
     } else if (action === "suppression") {
       const caseConfirmation = document.getElementById("confirmer-suppression");
-      if (!caseConfirmation.checked) { ecrireMessage("message-suppression", "Coche d'abord la case de confirmation.", true); caseConfirmation.focus(); return; }
+      if (!caseConfirmation.checked) { ecrireMessage("message-suppression", "Cochez d'abord la case de confirmation.", true); caseConfirmation.focus(); return; }
       bouton.disabled = true;
       ecrireMessage("message-suppression", "Suppression…");
       try {
