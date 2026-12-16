@@ -418,16 +418,32 @@ document.getElementById("sujet-oral").addEventListener("click", (e) => {
 // ---------- Liste des phrases du cours ----------
 function afficherPhrasesCours() {
   const zonePhrases = document.getElementById("phrases-cours");
-  const liste = (phrases) => `<ol class="liste-phrases-cours">${phrases.map((p) => `<li>
-      <p class="cours-fr">${echapper(p.fr)}</p>
-      <p class="cours-ja"><span class="japonais" lang="ja">${enHtml(p.ja)}</span>
-        ${voixPossible ? `<button type="button" class="bouton-ecoute-sujet" data-texte="${echapper(p.ja)}" aria-label="Écouter : ${echapper(p.fr)}">Écouter</button>` : ""}</p>
-      ${p.note ? `<p class="cours-note">${noteHtml(p.note)}</p>` : ""}</li>`).join("")}</ol>`;
-  zonePhrases.innerHTML = `<h2>Les phrases</h2>${liste(PHRASES_COURS)}
-    <h2>Pour meubler</h2>${liste(FILLERS_COURS)}
+  // Note → forme polie (toujours en fin de note) et reste de la note
+  const decouper = (note) => {
+    const i = (note || "").indexOf("Forme polie : ");
+    return i < 0 ? { poli: "", reste: note || "" } : { poli: note.slice(i + 14), reste: note.slice(0, i).trim() };
+  };
+  const ICONE_LECTURE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const tableau = (titre, phrases) => `<table class="tableau-cours">
+      <caption>${titre}</caption>
+      <thead><tr><th scope="col">Français</th><th scope="col">Japonais</th>${voixPossible ? '<th scope="col"><span class="lecteur-ecran">Écouter</span></th>' : ""}</tr></thead>
+      <tbody>${phrases.map((p) => `<tr>
+        <th scope="row">${echapper(p.fr)}</th>
+        <td class="japonais" lang="ja">${enHtml(p.ja)}</td>
+        ${voixPossible ? `<td><button type="button" class="bouton-ecoute-cours" data-texte="${echapper(p.ja)}" aria-label="Écouter : ${echapper(p.fr)}">${ICONE_LECTURE}</button></td>` : ""}
+      </tr>`).join("")}</tbody></table>`;
+  const notes = [...PHRASES_COURS, ...FILLERS_COURS].filter((p) => p.note).map((p) => {
+    const { poli, reste } = decouper(p.note);
+    return `<li><span class="note-cours-titre">${echapper(p.fr)}</span>
+      ${poli ? `<span class="note-cours-poli">Poli : <span lang="ja">${enHtml(poli)}</span></span>` : ""}
+      ${reste ? `<span class="note-cours-reste">${noteHtml(reste)}</span>` : ""}</li>`;
+  }).join("");
+  zonePhrases.innerHTML = `${tableau("Les phrases", PHRASES_COURS)}
+    ${tableau("Pour meubler", FILLERS_COURS)}
+    <details class="notes-cours"><summary>Formes polies et notes</summary><ul>${notes}</ul></details>
     <p><button type="button" class="bouton-principal" id="entrainer-cours">M'entraîner sur ces phrases</button></p>`;
   zonePhrases.addEventListener("click", (e) => {
-    const ecoute = e.target.closest(".bouton-ecoute-sujet");
+    const ecoute = e.target.closest(".bouton-ecoute-cours");
     if (ecoute) parler(ecoute.dataset.texte, reglagesOral.lent);
     if (e.target.closest("#entrainer-cours")) {
       reglagesOral.sources = new Set(["Pour le cours"]);
