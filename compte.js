@@ -239,8 +239,6 @@
     const surCompte = pageActuelle().startsWith("compte.html");
     const lienCompte = surCompte ? "compte.html" : "compte.html?retour=" + encodeURIComponent(pageActuelle());
     for (const bouton of document.querySelectorAll(".nav-compte")) {
-      const texte = bouton.querySelector(".nav-compte-texte");
-      if (texte) texte.textContent = session ? "Mon compte" : "Se connecter";
       bouton.classList.toggle("est-connecte", !!session);
     }
     const menu = document.getElementById("menu-compte");
@@ -255,7 +253,7 @@
          </ul>`
       : `<p class="menu-compte-etat">Non connecté</p>
          <ul class="menu-compte-liens">
-           <li><a href="${lienCompte}"${courant("compte.html")}>Se connecter ou créer un compte</a></li>
+           <li><a href="${lienCompte}"${courant("compte.html")}>Se connecter</a></li>
            <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
          </ul>`;
   }

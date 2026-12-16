@@ -1192,13 +1192,14 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 /* ---------- Compte ---------- */
 .nav-liens { margin-left: auto; }
 .nav-compte {
-  font: inherit; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px;
-  border: 1px solid var(--bord); background: var(--carte); color: var(--texte); text-decoration: none; font-size: 0.92rem; font-weight: 700; white-space: nowrap;
+  font: inherit; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte);
 }
 .nav-compte:hover { border-color: var(--accent); }
-.nav-compte.est-connecte { background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
-.nav-compte.est-actif, .nav-compte[aria-expanded="true"] { border-color: var(--accent); }
+.nav-compte.est-connecte { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.nav-compte.est-actif, .nav-compte[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-doux); }
+.nav-compte-icone { flex: none; }
 .nav-menu { position: relative; flex: none; }
 .menu-compte {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
@@ -1217,11 +1218,6 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 }
 .menu-compte-liens a:hover, .menu-compte-liens button:hover { background: var(--fond); }
 .menu-compte-liens a[aria-current="page"] { color: var(--accent); }
-.nav-compte-icone { flex: none; }
-@media (max-width: 700px) {
-  .nav-compte { padding: 6px 8px; min-width: 40px; justify-content: center; }
-  .nav-compte-texte { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-}
 @media (max-width: 480px) { .nav { gap: 6px; } .nav-liens { margin-left: 0; } }
 .compte-resume p { margin: 4px 0 8px; }
 #compte-page { max-width: 640px; }
@@ -1259,10 +1255,10 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .nav { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
   .nav-liens { gap: 0; }
   .nav-liens a { padding: 8px 6px; font-size: 0.86rem; }
-  .nav-compte { min-width: 38px; min-height: 38px; padding: 4px 7px; }
+  .nav-compte { width: 38px; height: 38px; }
 }
 @media (max-width: 360px) {
   .nav-liens a { padding: 8px 4px; font-size: 0.78rem; }
-  .nav-compte { min-width: 34px; min-height: 34px; padding: 3px 5px; }
+  .nav-compte { width: 34px; height: 34px; }
   .nav-compte-icone { width: 18px; height: 18px; }
 }
