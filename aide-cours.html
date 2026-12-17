@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src https://frbqermnwxpobgpfnkds.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="icon" href="icone.png">
+  <title>Phrases utiles — Aimyon 文法</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="compte.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Aimyon <span lang="ja">文法</span></a>
+    <div class="nav-liens">
+      <a href="index.html">Sommaire</a>
+      <a href="chansons.html">Chansons</a>
+      <a href="kanji.html">Kanji</a>
+      <a href="revision.html" aria-current="page">Révision</a>
+    </div>
+    <div class="nav-menu">
+      <button type="button" class="nav-compte" title="Compte et réglages" aria-expanded="false" aria-controls="menu-compte"><svg class="nav-compte-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lecteur-ecran">Compte et réglages</span></button>
+      <div class="menu-compte" id="menu-compte" hidden>
+        <p class="menu-compte-etat">Non connecté</p>
+        <ul class="menu-compte-liens">
+          <li><a href="compte.html" data-menu="compte">Se connecter</a></li>
+          <li><a href="reglages.html">Réglages</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenu" class="page-aide-cours">
+    <div class="aide-cours-tete">
+      <h1>Phrases utiles en cours</h1>
+      <label class="aide-cours-option"><input type="checkbox" class="case-furigana" checked> Furigana</label>
+      <a href="oral.html#bloc-phrases-cours">S'entraîner</a>
+    </div>
+    <div id="aide-cours" class="aide-cours"></div>
+  </main>
+
+  <script src="commun.js"></script>
+  <script src="data-cours.js"></script>
+  <script src="aide-cours.js"></script>
+</body>
+</html>

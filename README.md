@@ -36,6 +36,7 @@ Le site compte deux pages, qui fonctionnent en ouvrant simplement le fichier dan
 | `data-titres.js` | Le titre anglais officiel des chansons (catalogue Apple Music international), pour l'option « Titres : internationaux » |
 | `revision.html`, `revision.js` | La page de révision |
 | `oral.html`, `oral.js`, `programme.js` | L'entraînement à l'oral (répéter, traduire à voix haute, phrases de cours, sujet du jour) et le suivi du programme de 12 semaines (cases gardées dans le navigateur) |
+| `aide-cours.html`, `aide-cours.js`, `data-cours.js` | L'aide-mémoire des phrases de cours, conçu pour tenir sur un demi-écran ; `data-cours.js` contient les phrases (partagées avec la page Oral) |
 | `compte.html`, `compte.js` | Compte facultatif (bouton en haut à droite, page Compte : connexion, création, mot de passe, suppression ; via Supabase) : synchronise entre appareils toutes les clés `aimyon-grammaire:…` du navigateur (réglages, programme d'oral), la plus récente gagnant clé par clé |
 | `chansons.html`, `chansons.js`, `data-albums.js` | La liste des chansons par album, avec les points de grammaire de chacune |
 | `loupe-kanji.js`, `deinflexion.js`, `data-mots.js`, `data-kanji.js` | La loupe : au survol d'un texte japonais (ou en le touchant), le mot qui commence là, même conjugué (onglet « Mots », JMdict), et la fiche du kanji (onglet « Kanji » : lectures, sens, traits, clé, éléments), avec des liens vers Jisho et le Wiktionnaire |
