@@ -46,4 +46,6 @@ const FILLERS_COURS = [
     note: "À petite dose." },
   { fr: "Ah, je vois.", ja: "なるほど。",
     note: "Aussi : うん (oui), へえ (ah bon ?), そうなんだ (ah, d'accord)." },
+  { fr: "Ah, dommage !", ja: "あー、残念[ざんねん]！",
+    note: "Raté de peu : 惜[お]しい！ Forme polie : それは残念[ざんねん]ですね。" },
 ];

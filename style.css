@@ -1294,6 +1294,10 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .aide-phrases .aide-grille { grid-template-columns: repeat(2, 1fr); }
   .aide-fillers .aide-grille { grid-template-columns: repeat(3, 1fr); }
 }
+@media (min-width: 900px) {
+  .aide-fillers .aide-grille { grid-template-columns: repeat(5, 1fr); }
+  .aide-fillers .aide-ja { font-size: 1.3em; white-space: nowrap; }
+}
 
 /* Impression et PDF (A4, une page), en clair quel que soit le thème */
 @page { size: A4; margin: 9mm 10mm; }
