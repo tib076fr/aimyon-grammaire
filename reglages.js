@@ -131,7 +131,7 @@ function version(reponse) {
 
 // Liste des fichiers : les pages, tout ce qu'elles chargent et les pages qu'elles citent.
 async function listerFichiers() {
-  const fichiers = new Set([...PAGES, "style.css", "icone.png", "sw.js", ...FICHIERS_LOUPE]);
+  const fichiers = new Set([...PAGES, "style.css", "icone.png", "sw.js", "aide-cours.pdf", ...FICHIERS_LOUPE]);
   for (const page of PAGES.slice(1)) {
     const texte = await (await fetch(page, { cache: "no-store" })).text();
     for (const m of texte.matchAll(/<(?:script|link|img|a)\b[^>]*?\b(?:src|href)="([^"#?:]+)"/g)) {

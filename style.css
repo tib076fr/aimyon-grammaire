@@ -31,7 +31,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
   line-height: 1.6;
 }
 
@@ -1293,4 +1293,22 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 @media (min-width: 820px) {
   .aide-phrases .aide-grille { grid-template-columns: repeat(2, 1fr); }
   .aide-fillers .aide-grille { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Impression et PDF (A4, une page), en clair quel que soit le thème */
+@page { size: A4; margin: 9mm 10mm; }
+@media print {
+  .page-aide-cours ~ *, .lien-evitement, .nav, .aide-cours-option, .aide-cours-lien { display: none !important; }
+  body:has(.page-aide-cours) { background: #fff; }
+  .page-aide-cours {
+    --u: 10.4pt; --fond: #fff; --carte: #fff; --texte: #1a1a1a; --discret: #4d4d4d; --accent: #a15513; --bord: #c9c2b8;
+    padding: 0; color: var(--texte); print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .page-aide-cours .aide-phrases .aide-grille { grid-template-columns: repeat(2, 1fr); }
+  .page-aide-cours .aide-fillers .aide-grille { grid-template-columns: repeat(3, 1fr); }
+  .page-aide-cours .aide-grille { gap: 0.75em; }
+  .page-aide-cours .aide-carte { break-inside: avoid; padding: 0.6em 0.75em 0.75em; }
+  .page-aide-cours .aide-ja { font-size: 1.24em; line-height: 1.9; white-space: nowrap; }
+  .page-aide-cours .aide-fillers .aide-ja { font-size: 1.45em; line-height: 1.5; }
+  .page-aide-cours .aide-bloc h2 { margin: 1.1em 0 0.6em; }
 }
