@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com; connect-src https://frbqermnwxpobgpfnkds.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-title" content="Aimyon 文法">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="icon" href="icone.png">
+  <title>Mes mots — Aimyon 文法</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="compte.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Aimyon <span lang="ja">文法</span></a>
+    <div class="nav-liens">
+      <a href="index.html">Sommaire</a>
+      <a href="chansons.html">Chansons</a>
+      <a href="kanji.html">Kanji</a>
+      <a href="revision.html" aria-current="page">Révision</a>
+    </div>
+    <div class="nav-menu">
+      <button type="button" class="nav-compte" title="Compte et réglages" aria-expanded="false" aria-controls="menu-compte"><svg class="nav-compte-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lecteur-ecran">Compte et réglages</span></button>
+      <div class="menu-compte" id="menu-compte" hidden>
+        <p class="menu-compte-etat">Non connecté</p>
+        <ul class="menu-compte-liens">
+          <li><a href="compte.html" data-menu="compte">Se connecter</a></li>
+          <li><a href="reglages.html">Réglages</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Mes mots</h1>
+    <nav class="onglets-revision" aria-label="Type de révision">
+      <a href="revision.html">Quiz de grammaire</a>
+      <a href="oral.html">Oral</a>
+      <a href="mes-mots.html" aria-current="page">Mes mots</a>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1" class="page-mes-mots">
+    <section class="fiche mes-mots-ajout" aria-labelledby="titre-ajout">
+      <h2 id="titre-ajout">Noter un mot</h2>
+      <form id="form-mot" class="compte-formulaire" novalidate>
+        <p><label for="mot-nouveau">Mot ou expression</label>
+          <input type="text" id="mot-nouveau" lang="ja" required autocomplete="off" spellcheck="false" autocapitalize="off"></p>
+        <p><label for="mot-note">Note <span class="facultatif">(facultatif)</span></label>
+          <input type="text" id="mot-note" autocomplete="off" aria-describedby="aide-note"></p>
+        <p class="reglage-aide" id="aide-note">Où vous l'avez entendu, ce qui vous gêne…</p>
+        <p class="compte-boutons"><button type="submit" class="bouton-principal">Ajouter</button></p>
+        <p class="compte-message" role="status" id="message-mot"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="titre-liste">
+      <div class="mes-mots-tete">
+        <h2 id="titre-liste">Ma liste</h2>
+        <button type="button" class="bouton-secondaire" id="copier-a-definir" hidden>Copier les mots à définir</button>
+      </div>
+      <p class="reglage-aide" id="aide-liste">Les définitions sont rédigées par Claude : copiez les mots à définir et collez-les dans la conversation.</p>
+      <p class="compte-message" role="status" id="message-liste"></p>
+      <ul class="mes-mots-liste" id="liste-mots"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="pied-liens"><a href="accessibilite.html">Accessibilité : non conforme</a></p>
+  </footer>
+
+  <script src="commun.js"></script>
+  <script src="data-mes-mots.js"></script>
+  <script src="mes-mots.js"></script>
+</body>
+</html>
