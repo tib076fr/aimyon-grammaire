@@ -18,4 +18,14 @@ const DEFINITIONS_MOTS = [
     ],
     astuce: "結構[けっこう]です seul peut vouloir dire « oui, ça va » ou « non merci » : seul le contexte tranche. Pour refuser sans ambiguïté : 大丈夫[だいじょうぶ]です。",
   },
+  {
+    cles: ["ちゃんと", "チャンと"],
+    mot: "ちゃんと",
+    sens: [
+      { fr: "Correctement, comme il faut.", ex: "宿題[しゅくだい]、ちゃんとやった？", exFr: "Tu as bien fait tes devoirs ?" },
+      { fr: "Bien, suffisamment.", ex: "昨日[きのう]はちゃんと寝[ね]た？", exFr: "Tu as bien dormi, hier ?" },
+      { fr: "ちゃんとした + nom : sérieux, convenable, digne de ce nom.", ex: "ちゃんとした人[ひと]", exFr: "quelqu'un de sérieux" },
+    ],
+    astuce: "ちゃんとして！ = « Sois sérieux ! / Fais ça bien ! ». Équivalent plus soutenu : きちんと。",
+  },
 ];

@@ -34,7 +34,7 @@
   function carte(entree) {
     const d = definition(entree.mot);
     const corps = d ? `
-      <p class="mm-lecture" lang="ja">${enHtml(d.mot)}${d.ecrit ? ` <span class="mm-ecrit" lang="fr">${echapper(d.ecrit)}</span>` : ""}</p>
+      ${cle(d.mot) === cle(entree.mot) && !d.ecrit ? "" : `<p class="mm-lecture" lang="ja">${enHtml(d.mot)}${d.ecrit ? ` <span class="mm-ecrit" lang="fr">${echapper(d.ecrit)}</span>` : ""}</p>`}
       <ol class="mm-sens">${d.sens.map((s) => `<li>${mixte(s.fr)}${s.ex ? `<br><span class="mm-exemple" lang="ja">${enHtml(s.ex)}</span> <span class="mm-exemple-fr">${echapper(s.exFr || "")}</span>` : ""}</li>`).join("")}</ol>
       ${d.astuce ? `<p class="mm-astuce"><span class="aide-etiquette">Astuce</span> ${mixte(d.astuce)}</p>` : ""}`
       : `<p class="mm-attente">Définition à venir.</p>`;
