@@ -23,7 +23,6 @@
   const formulaire = document.getElementById("form-mot");
   const champMot = document.getElementById("mot-nouveau");
   const champNote = document.getElementById("mot-note");
-  const boutonCopier = document.getElementById("copier-a-definir");
   const message = (id, texte, erreur, html) => {
     const p = document.getElementById(id);
     p.classList.toggle("compte-erreur", !!erreur);
@@ -53,9 +52,6 @@
     zone.innerHTML = liste.length
       ? liste.slice().reverse().map(carte).join("")
       : `<li class="vide">Aucun mot pour l'instant.</li>`;
-    const aDefinir = liste.filter((e) => !definition(e.mot));
-    boutonCopier.hidden = !aDefinir.length;
-    boutonCopier.textContent = `Copier les mots à définir (${aDefinir.length})`;
   }
 
   formulaire.addEventListener("submit", (e) => {
@@ -98,18 +94,6 @@
     message("message-liste", `« ${mot} » remis dans la liste.`);
     const remis = [...zone.querySelectorAll("[data-supprimer]")].find((b) => b.dataset.supprimer === id);
     if (remis) remis.focus();
-  });
-
-  boutonCopier.addEventListener("click", async () => {
-    const aDefinir = lire().filter((e) => !definition(e.mot));
-    const texte = "Mots à définir pour « Mes mots » :\n" + aDefinir.map((e) => "- " + e.mot + (e.note ? " (" + e.note + ")" : "")).join("\n");
-    try {
-      await navigator.clipboard.writeText(texte);
-      message("message-liste", "Copié : collez-le dans la conversation avec Claude.");
-    } catch (err) {
-      message("message-liste", "", false, `Copie impossible ici. Sélectionnez le texte : <textarea class="mots-a-copier" readonly aria-label="Mots à définir" rows="${aDefinir.length + 1}">${echapper(texte)}</textarea>`);
-      document.querySelector(".mots-a-copier").select();
-    }
   });
 
   // Liste modifiée sur un autre appareil (compte) ou un autre onglet
