@@ -28,4 +28,13 @@ const DEFINITIONS_MOTS = [
     ],
     astuce: "ちゃんとして！ = « Sois sérieux ! / Fais ça bien ! ». Équivalent plus soutenu : きちんと。",
   },
+  {
+    cles: ["もしかして", "若しかして"],
+    mot: "もしかして",
+    sens: [
+      { fr: "Par hasard… ? Pour vérifier ce qu'on soupçonne.", ex: "もしかして、田中[たなか]さんですか？", exFr: "Vous êtes M. Tanaka, par hasard ?" },
+      { fr: "Ne me dis pas que… ? Quand on se rend compte de quelque chose.", ex: "もしかして、忘[わす]れた？", exFr: "Attends… tu as oublié ?" },
+    ],
+    astuce: "Proche : もしかしたら (« peut-être »), souvent avec 〜かもしれない : もしかしたら雨[あめ]が降[ふ]るかもしれない。",
+  },
 ];
