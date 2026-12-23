@@ -145,20 +145,31 @@
     const deux = vueChoisie() === "deux" && !!trad;
     const jp = strophes(texteJaponais), fr = deux ? strophes(trad) : [];
     const nbJp = lignesDe(texteJaponais).length, frL = deux ? lignesDe(trad) : [];
-    let html = "";
-    if (deux && frL.length === nbJp) {
+    const ligne = (j, f) => `<div class="ligne"><p class="japonais" lang="ja">${j}</p><p lang="fr">${f}</p></div>`;
+    let html = "", note = "";
+    if (deux && fr.length === jp.length) {
+      // Même nombre de strophes : ligne en face de ligne dans chaque strophe
+      // qui a autant de lignes, la strophe entière en face sinon.
+      const ecarts = [];
+      html = jp.map((st, i) => {
+        const lj = lignesDe(st), lf = lignesDe(fr[i]);
+        if (lj.length === lf.length) return `<div class="paire">${lj.map((l, k) => ligne(echapper(l), echapper(lf[k]))).join("")}</div>`;
+        ecarts.push(`strophe ${i + 1} : ${lj.length} lignes en japonais, ${lf.length} dans votre traduction`);
+        return `<div class="paire">${ligne(enLignes(st), enLignes(fr[i]))}</div>`;
+      }).join("");
+      if (ecarts.length) note = `Pour aligner chaque ligne : ${ecarts.join(" ; ")}.`;
+    } else if (deux && frL.length === nbJp) {
+      // Même nombre de lignes : les strophes suivent le japonais
       let k = 0;
-      html = jp.map((st) => `<div class="paire">${lignesDe(st).map((l) =>
-        `<div class="ligne"><p class="japonais" lang="ja">${echapper(l)}</p><p lang="fr">${echapper(frL[k++])}</p></div>`).join("")}</div>`).join("");
-    } else if (deux && fr.length === jp.length) {
-      html = jp.map((st, i) => `<div class="paire"><div class="ligne"><p class="japonais" lang="ja">${enLignes(st)}</p><p lang="fr">${enLignes(fr[i])}</p></div></div>`).join("");
+      html = jp.map((st) => `<div class="paire">${lignesDe(st).map((l) => ligne(echapper(l), echapper(frL[k++]))).join("")}</div>`).join("");
+    } else if (deux) {
+      note = `Votre traduction a ${fr.length} strophes et ${frL.length} lignes, le japonais ${jp.length} strophes et ${nbJp} lignes. Avec le même nombre de strophes (séparées par une ligne vide), chaque strophe s'affiche en face de la sienne.`;
     }
     colonnes.toggleAttribute("data-paires", !!html);
     zoneP.innerHTML = html ? `<h3 class="lecteur-ecran">Paroles et traduction, en face l'une de l'autre</h3>
       <div class="paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>${html}` : "";
-    const note = document.getElementById("note-strophes");
-    if (note) note.textContent = deux && !html
-      ? `Votre traduction a ${frL.length} lignes, le japonais ${nbJp} : avec le même nombre, chaque ligne s'affiche en face de la sienne.` : "";
+    const zoneNote = document.getElementById("note-strophes");
+    if (zoneNote) zoneNote.textContent = note;
   }
 
   // Affichage : japonais seul, traduction seule, ou les deux (côte à côte

@@ -1398,12 +1398,15 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-colonnes h3 { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 .paroles-colonnes[data-vue="japonais"] .ma-traduction, .paroles-colonnes[data-vue="traduction"] .paroles-original { display: none; }
 .paroles-colonnes[data-vue="deux"] .ma-traduction { padding-top: 18px; border-top: 1px solid var(--bord); }
-/* Deux colonnes simples (textes non alignés) : seulement si la place suffit */
+/* Deux colonnes simples (textes non alignés) dès que la place suffit */
 #paroles-texte { container-type: inline-size; }
-@container (min-width: 900px) {
+@container (min-width: 600px) {
   .paroles-colonnes[data-vue="deux"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .paroles-colonnes[data-vue="deux"] .paroles-original { padding-right: 24px; }
   .paroles-colonnes[data-vue="deux"] .ma-traduction { padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--bord); }
+  /* Même hauteur de ligne des deux côtés : les strophes de même longueur restent alignées */
+  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) { line-height: 2.1rem; }
+  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) p { margin: 0 0 2.1rem; }
 }
 .ma-traduction { margin: 0; }
 .note-strophes:empty, .paroles-paires:empty { display: none; }
@@ -1424,6 +1427,7 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 @container (min-width: 600px) {
   .ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; }
   .ligne [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
+  .ligne :is(.japonais, [lang="fr"]) { line-height: 2rem; }
   .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 }
 .ma-traduction h3:focus { outline: none; }
