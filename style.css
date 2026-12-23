@@ -1353,8 +1353,16 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-nav input { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--discret); background: var(--fond); color: var(--texte); }
 .paroles-liste { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); }
 @media (max-width: 859px) { .paroles-liste { max-height: 40vh; } }
+.paroles-filtres { margin-top: 0; }
+.paroles-filtres .filtres-repliables > summary { margin-top: 0; }
+.paroles-filtres .filtres-repliables:not([open]) > summary { margin-bottom: 0; }
+.paroles-liste ul { list-style: none; margin: 0; padding: 0; }
+.paroles-album { display: block; position: sticky; top: 0; z-index: 1; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; color: var(--discret); background: var(--fond); border-bottom: 1px solid var(--bord); }
+.paroles-intl { display: block; font-size: 0.82rem; font-weight: 400; color: var(--discret); }
+.paroles-texte h2 .paroles-intl { font-size: 1rem; margin: 4px 0 12px; }
+.paroles-liste a[aria-current="page"] .paroles-intl { color: inherit; }
 .paroles-liste a { display: block; padding: 10px 14px; color: var(--texte); text-decoration: none; border-bottom: 1px solid var(--bord); }
-.paroles-liste li:last-child a { border-bottom: 0; }
+.paroles-groupe:last-child li:last-child a { border-bottom: 0; }
 .paroles-liste a:hover { background: var(--accent-doux); }
 .paroles-liste a[aria-current="page"] { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
 .paroles-liste .vide { padding: 10px 14px; color: var(--discret); }
