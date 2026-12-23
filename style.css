@@ -1340,3 +1340,27 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 .mm-exemple-fr { color: var(--discret); }
 .mm-astuce { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-doux); }
 .mm-attente { margin: 6px 0 0; color: var(--discret); }
+
+/* ---------- Paroles complètes (paroles.html, avec le compte) ---------- */
+header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 1100px; }
+.paroles-liens a { color: var(--accent); font-weight: 600; }
+.paroles-verrou p:last-child { margin-bottom: 0; }
+.paroles-verrou .bouton-principal { display: inline-block; text-decoration: none; }
+.paroles-aide { color: var(--discret); }
+.paroles-mise { display: grid; gap: 20px; }
+@media (min-width: 860px) { .paroles-mise { grid-template-columns: 260px 1fr; align-items: start; } .paroles-nav { position: sticky; top: 76px; } }
+.paroles-nav label { display: block; font-weight: 700; margin-bottom: 4px; }
+.paroles-nav input { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--discret); background: var(--fond); color: var(--texte); }
+.paroles-liste { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); }
+@media (max-width: 859px) { .paroles-liste { max-height: 40vh; } }
+.paroles-liste a { display: block; padding: 10px 14px; color: var(--texte); text-decoration: none; border-bottom: 1px solid var(--bord); }
+.paroles-liste li:last-child a { border-bottom: 0; }
+.paroles-liste a:hover { background: var(--accent-doux); }
+.paroles-liste a[aria-current="page"] { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+.paroles-liste .vide { padding: 10px 14px; color: var(--discret); }
+.paroles-texte { margin: 0; }
+.paroles-texte h2 { margin-top: 0; }
+.paroles-texte h2:focus { outline: none; }
+.paroles-liens { margin: -4px 0 16px; }
+.paroles-corps { font-size: 1.15rem; line-height: 1.9; }
+.paroles-corps p { margin: 0 0 1.2em; }

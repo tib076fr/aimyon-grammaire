@@ -317,6 +317,7 @@
     menu.innerHTML = session
       ? `<p class="menu-compte-etat">Connecté avec<br><strong>${echapperC(session.user.email)}</strong></p>
          <ul class="menu-compte-liens">
+           <li><a href="paroles.html"${courant("paroles.html")}>Paroles</a></li>
            <li><a href="compte.html"${courant("compte.html")}>Mon compte</a></li>
            <li><a href="reglages.html"${courant("reglages.html")}>Réglages</a></li>
            <li><button type="button" data-menu="deconnexion">Se déconnecter</button></li>
@@ -608,7 +609,12 @@
   });
 
   // ---------- Pour les autres scripts ----------
-  window.compteAimyon = { connecte: () => !!session, email: () => (session ? session.user.email : null), synchroniser };
+  // Lecture d'une table protégée par compte (ex. paroles) : renvoie le JSON, ou lève une erreur
+  async function lireAvecCompte(chemin) {
+    if (!(await sessionValide())) throw Object.assign(new Error("session"), { code: "session" });
+    return appel(chemin, {}, true);
+  }
+  window.compteAimyon = { connecte: () => !!session, email: () => (session ? session.user.email : null), synchroniser, lireAvecCompte };
 
   // ---------- Démarrage ----------
   async function demarrer() {
