@@ -630,5 +630,57 @@ Object.assign(ANECDOTES, {
   "怪物さん": {
     textes: ["Ken Hirai l'a écrite en pensant entièrement à elle. Aimyon écoutait en boucle son album « SENTIMENTALovers », sur la radiocassette noire que lui avait donnée son père : elle parle de cette collaboration comme d'un trésor pour la vie."],
     sources: [{ nom: "BARKS, mars 2020", url: "https://barks.jp/news/?id=1000180135" }]
+  },
+  "君がいない夜を越えられやしない": {
+    textes: ["Face B de son premier single en major. En juillet 2020, pour son premier concert sans public (diffusé en ligne depuis l'amphithéâtre en plein air de Hibiya), elle l'a chantée seule à la guitare."],
+    sources: [{ nom: "BARKS, juillet 2020", url: "https://barks.jp/news/?id=1000185280" }]
+  },
+  "ハッピー": {
+    textes: ["Face B de « 愛を伝えたいだとか » (2017). Rarement jouée, elle est revenue en 2026 au concert des dix ans de carrière, au stade de Kōshien, dans sa ville natale de Nishinomiya."],
+    sources: [{ nom: "BARKS, juillet 2026", url: "https://barks.jp/news/1079615/" }]
+  },
+  "鯉": {
+    textes: ["Face B de « ハルノヒ » (2019). Pour le critique de Skream!, le titre joue sur こい : 鯉 (la carpe) se lit comme 恋 (l'amour), et rappelle l'expression 逃がした魚は大きい (« le poisson qu'on laisse filer est toujours le plus gros ») : la personne qui vous a quitté."],
+    sources: [{ nom: "Skream!, critique d'avril 2019", url: "https://skream.jp/diskreview/2019/04/aimyong.php" }]
+  },
+  "テレパしい": {
+    textes: ["Face B de « 真夏の夜の匂いがする » (2019). Le guitariste Shingo Sekiguchi a réalisé le son et joué tous les instruments. Pour le critique de Skream!, le narrateur voudrait se comprendre avec l'autre par télépathie (テレパシー), mais découvre que les mots aussi peuvent passer."],
+    sources: [{ nom: "Skream!, juillet 2019", url: "https://skream.jp/feature/2019/07/aimyong.php" }]
+  },
+  "葵": {
+    textes: ["Écrite pour le générique de fin du film d'animation « 空の青さを知る人よ » (2019) : Aimyon signe les deux chansons du film. 葵 (la rose trémière) se lit あおい, comme 青い (bleu) du titre du film."],
+    sources: [{ nom: "Skream!, août 2019", url: "https://skream.jp/news/2019/08/aimyon_soraao_ed_song.php" }, { nom: "Skream!, septembre 2019", url: "https://skream.jp/feature/2019/09/aimyong.php" }]
+  },
+  "ユラユラ": {
+    textes: ["Face B de « 裸の心 » (2020). Elle l'a chantée pour la première fois en concert en juillet 2020, pendant le Covid : un concert sans public, diffusé en ligne depuis Hibiya."],
+    sources: [{ nom: "BARKS, juillet 2020", url: "https://barks.jp/news/?id=1000185280" }]
+  },
+  "ミニスカートとハイライト": {
+    textes: ["Produite par Motoi Kawabe, chanteur du groupe ミツメ : c'était la première fois qu'il produisait la chanson d'un autre artiste. Tous les membres du groupe ont joué à l'enregistrement."],
+    sources: [{ nom: "Billboard Japan, mai 2021", url: "https://www.billboard-japan.com/d_news/detail/100278/2" }, { nom: "BARKS, mai 2021", url: "https://barks.jp/news/?id=1000202009" }]
+  },
+  "森のくまさん": {
+    textes: ["Face B de « ハート » (2021). Sur la tournée « Dolphin Apart » (2024-2025), elle était jouée avec une marimba, le public frappant dans ses mains."],
+    sources: [{ nom: "BARKS, mai 2025", url: "https://barks.jp/news/991670/" }, { nom: "Billboard Japan, mai 2025", url: "https://www.billboard-japan.com/d_news/detail/150040/2" }]
+  },
+  "皐月": {
+    textes: ["Face B de « 初恋が泣いている » (2022), de nouveau avec le groupe ミツメ. On y entend la voix de Motoi Kawabe en chœur : la première voix d'homme dans les chœurs d'une chanson d'Aimyon."],
+    sources: [{ nom: "SPICE, juin 2022", url: "https://spice.eplus.jp/articles/303846" }]
+  },
+  "ねむい": {
+    textes: ["Face B de « 会いに行くのに » (2024), enregistrée d'une seule prise avec Shigekazu Aida (guitare-banjo), Kei Takakuwa (contrebasse) et Shinji Asakura (batterie, percussions)."],
+    sources: [{ nom: "Real Sound, mai 2024", url: "https://realsound.jp/2024/05/post-1670429_2.html" }]
+  },
+  "おばけがでるぞ": {
+    textes: ["Face B de « スケッチ » (2025), la chanson du film Doraemon. Sur la tournée « Dolphin Apart », le claviériste Kenta Yamamoto y jouait du thérémine, l'instrument électronique « à sons de fantôme »."],
+    sources: [{ nom: "Skream!, janvier 2025", url: "https://skream.jp/news/2025/01/aimyong_17th_single.php" }, { nom: "BARKS, mai 2025", url: "https://barks.jp/news/991670/" }]
+  },
+  "駅前喫茶ポプラ": {
+    textes: ["Le café du titre a pour modèle un café qu'elle fréquente dans sa région natale, Hyōgo."],
+    sources: [{ nom: "Billboard Japan, mai 2025", url: "https://www.billboard-japan.com/d_news/detail/150040/2" }]
+  },
+  "サラバ": {
+    textes: ["Inédite, elle est d'abord parue en 2020 sur le CD guitare-voix offert avec l'album « おいしいパスタがあると聞いて », enregistré dans la salle à manger de POTATOSTUDIO, son lieu de travail."],
+    sources: [{ nom: "Skream!, juillet 2020", url: "https://skream.jp/news/2020/07/aimyong_3rd_album_release.php" }]
   }
 });
