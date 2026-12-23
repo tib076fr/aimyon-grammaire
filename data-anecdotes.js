@@ -360,7 +360,7 @@ const ANECDOTES = {
   "貴方解剖純愛歌 ～死ね～": {
     textes: [
       "Son premier disque (2015). Aimyon raconte l'avoir écrite en une dizaine de minutes : le mot « ねえ », qu'on adresse à quelqu'un qu'on aime, a appelé de lui-même la rime « 死ね ». Elle n'avait pas cherché à placer ce mot.",
-      "Elle n'y parle pas d'elle : elle voulait donner voix à quelque chose de profond chez les femmes, une chanson d'amour « pure » et désespérée. Les radios ont refusé de la diffuser."
+      "Elle n'y parle pas d'elle : elle voulait donner voix à quelque chose de profond chez les femmes, une chanson d'amour « pure » et désespérée. Télés et radios ont refusé de la diffuser."
     ],
     sources: [
       { nom: "BARKS, interview de mars 2015", url: "https://barks.jp/news/739856/" },
@@ -429,10 +429,10 @@ const ANECDOTES = {
   },
   "おじゃまします": {
     textes: [
-      "Face B du single « ビーナスベルト » (2025), coproduite par le guitariste Shigekazu Aida et Ryōsuke Nagaoka (Petrolz). Avec eux, Aimyon a ensuite formé le groupe OJAMASHIMA's."
+      "Face B du single « ビーナスベルト » (2025), coproduite par le guitariste Shigekazu Aida et Ryōsuke Nagaoka (Petrolz)."
     ],
     sources: [
-      { nom: "Billboard Japan, octobre 2025", url: "https://www.billboard-japan.com/d_news/detail/155181" }
+      { nom: "Billboard Japan, octobre 2025", url: "https://www.billboard-japan.com/d_news/detail/155181/2" }
     ]
   },
   "1995": {
@@ -448,7 +448,7 @@ const ANECDOTES = {
       "Générique du drama « コントが始まる » (2021), mais composée bien plus tôt : dès sa première année en major, comme elle le raconte dans une interview vidéo."
     ],
     sources: [
-      { nom: "Billboard Japan, août 2021", url: "https://www.billboard-japan.com/d_news/detail/102936" }
+      { nom: "Billboard Japan, août 2021", url: "https://www.billboard-japan.com/d_news/detail/102936/2" }
     ]
   }
 };
@@ -458,7 +458,7 @@ ANECDOTES["マリーゴールド"].textes.push(
   "Elle raconte que l'image du refrain lui est « tombée dans la tête » d'un coup, et qu'il faut savoir saisir ce genre d'instant : c'est ce qui a donné son titre à l'album « 瞬間的シックスセンス » (« sixième sens du moment »).",
   "Sûre d'elle dès le premier jet, elle avait annoncé à son équipe qu'elle en ferait un single, et que si le monde n'écoutait pas cette chanson-là, elle ne pourrait plus faire de musique.");
 ANECDOTES["マリーゴールド"].sources.push(
-  { nom: "CINRA, interview de 2018 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" },
+  { nom: "CINRA, interview de février 2019 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" },
   { nom: "SKREAM!, interview de février 2019", url: "https://skream.jp/interview/2019/02/aimyong.php" },
   { nom: "Numéro TOKYO, interview de novembre 2020", url: "https://numero.jp/interview218/" });
 ANECDOTES["満月の夜なら"].textes.push(
@@ -474,11 +474,11 @@ ANECDOTES["わかってない"].sources.push(
 ANECDOTES["ひかりもの"].textes.push(
   "Le titre ne parle pas de poisson : pour elle, « ひかりもの » était un mot négatif. En 2018, elle se voyait comme l'étoile la plus brillante du moment, celle qu'on regarde avant de se tourner vers une autre.");
 ANECDOTES["ひかりもの"].sources.push(
-  { nom: "CINRA, interview de 2018 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" });
+  { nom: "CINRA, interview de février 2019 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" });
 ANECDOTES["君はロックを聴かない"].textes.push(
   "Avec « マリーゴールド », c'est la chanson dont elle a senti tout de suite qu'elle « marcherait ». Elle dit que ces deux titres lui ont appris à faire confiance à son intuition.");
 ANECDOTES["君はロックを聴かない"].sources.push(
-  { nom: "CINRA, interview de 2018 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" });
+  { nom: "CINRA, interview de février 2019 (sortie de « 瞬間的シックスセンス »)", url: "https://www.cinra.net/article/interview-201902-aimyong" });
 ANECDOTES["生きていたんだよな"].textes.push(
   "Elle avait écrit une autre chanson ouverte par un passage parlé, plus proche d'une chanson d'amour ordinaire ; c'est son label qui a choisi celle-ci pour ses débuts en major.",
   "Aucun des personnages (celle qui saute, les badauds, les téléspectateurs) n'y parle à la première personne. Elle ne la voit pas comme une chanson négative.");
@@ -489,7 +489,7 @@ ANECDOTES["19歳になりたくない"].textes.push(
 ANECDOTES["19歳になりたくない"].sources.push(
   { nom: "BARKS, interview de novembre 2016", url: "https://barks.jp/news/777907/" });
 ANECDOTES["愛を伝えたいだとか"].textes.push(
-  "Après « 生きていたんだよな », elle voulait éviter qu'on la range dans la case des chansons sombres. On lui a dit que le morceau sonnait « city pop » : elle refuse ce rapprochement et regrette qu'on juge la musique à travers les modes.");
+  "Après « 生きていたんだよな », elle ne voulait surtout pas passer pour « celle qui chante la mort ». On lui a dit que le morceau sonnait « city pop » : elle refuse ce rapprochement et regrette qu'on juge la musique à travers les modes.");
 ANECDOTES["愛を伝えたいだとか"].sources.push(
   { nom: "CINRA, entretien avec Tonda Hayashi Ran, 2017", url: "https://www.cinra.net/article/interview-201705-aimyongran" });
 ANECDOTES["ざらめ"].textes.push(
@@ -540,6 +540,6 @@ ANECDOTES["ハルノヒ"].textes.push(
 ANECDOTES["ハルノヒ"].sources.push(
   { nom: "Modelpress, compte rendu du concert au Budokan, février 2019", url: "https://mdpr.jp/music/detail/1822627" });
 ANECDOTES["マリーゴールド"].textes.push(
-  "Elle estime que c'est cette chanson qui a amené la plupart des spectateurs de ses concerts, un « trésor » qu'elle doit au morceau.");
+  "Elle estime que c'est cette chanson qui lui a amené le plus de spectateurs en concert : une « richesse » qu'elle doit au morceau.");
 ANECDOTES["マリーゴールド"].sources.push(
   { nom: "Billboard Japan, interview de 2019", url: "https://www.billboard-japan.com/special/detail/2692" });
