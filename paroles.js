@@ -131,45 +131,77 @@
   const enParagraphes = (texte) => strophes(texte).map((s) => `<p>${enLignes(s)}</p>`).join("");
   let texteJaponais = "";
 
-  // Vue « Les deux » : chaque ligne japonaise en face de sa ligne traduite
-  // quand les deux textes ont autant de lignes (les lignes vides ne comptent
-  // pas, les strophes suivent le japonais). Sinon, strophe en face de
-  // strophe si leur nombre est le même ; sinon, deux colonnes simples.
+  // Vue « Les deux » : la traduction est alignée automatiquement sur le
+  // japonais, sans changer un mot. Chaque ligne japonaise (ou groupe de 2-3
+  // lignes) reçoit 0 à 4 lignes traduites consécutives ; on choisit le
+  // découpage le plus probable d'après la longueur des lignes et les fins de
+  // strophe (programmation dynamique, comme pour aligner deux traductions).
+  // Les strophes affichées sont celles du japonais.
   const lignesDe = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+  const longueur = (l) => l.replace(/[\s　、。,.!?！？「」『』…・〜~\-—()（）]/g, "").length || 1;
+  function aligner(texteJp, texteFr) {
+    const jp = [], debJp = [];
+    strophes(texteJp).forEach((st, n) => lignesDe(st).forEach((l, k) => { jp.push({ l, n }); debJp.push(k === 0); }));
+    const fr = [], debFr = [];
+    strophes(texteFr).forEach((st) => lignesDe(st).forEach((l, k) => { fr.push(l); debFr.push(k === 0); }));
+    const N = jp.length, M = fr.length;
+    if (!N || !M) return [];
+    let groupes = [];
+    if (N === M) groupes = jp.map((_, i) => [i, 1, i, 1]); // même découpage : ligne pour ligne
+    else {
+      const lj = jp.map((x) => longueur(x.l)), lf = fr.map(longueur);
+      const ratio = lf.reduce((x, y) => x + y, 0) / lj.reduce((x, y) => x + y, 0);
+      const PEINE = { "1,0": 3, "1,1": 0, "1,2": 0.6, "1,3": 1.4, "1,4": 2.2, "2,1": 0.6, "2,2": 0.9, "2,3": 1.6, "3,1": 1.4, "3,2": 1.6 };
+      const cout = Array.from({ length: N + 1 }, () => new Array(M + 1).fill(Infinity));
+      const prec = Array.from({ length: N + 1 }, () => new Array(M + 1).fill(null));
+      cout[0][0] = 0;
+      for (let i = 0; i < N; i++) for (let j = 0; j <= M; j++) {
+        if (cout[i][j] === Infinity) continue;
+        for (const cle in PEINE) {
+          const [na, nb] = cle.split(",").map(Number);
+          if (i + na > N || j + nb > M) continue;
+          if (jp[i + na - 1].n !== jp[i].n) continue; // un groupe ne traverse pas une strophe
+          let c = PEINE[cle];
+          if (nb) {
+            let a = 0, f = 0;
+            for (let k = i; k < i + na; k++) a += lj[k];
+            for (let k = j; k < j + nb; k++) f += lf[k];
+            c += 2 * Math.abs(Math.log((f + 6) / (a * ratio + 6)));
+            if (debFr[j] && debJp[i]) c -= 0.8;          // les deux strophes commencent ici
+            else if (debFr[j] && j > 0) c += 0.8;        // strophe traduite coupée en plein milieu
+            for (let k = j + 1; k < j + nb; k++) if (debFr[k]) c += 1.5; // ne pas fusionner deux strophes
+          }
+          const t = cout[i][j] + c;
+          if (t < cout[i + na][j + nb]) { cout[i + na][j + nb] = t; prec[i + na][j + nb] = [i, j, na, nb]; }
+        }
+      }
+      if (cout[N][M] === Infinity) return [];
+      for (let i = N, j = M; i > 0;) { const [pi, pj, na, nb] = prec[i][j]; groupes.unshift([pi, na, pj, nb]); i = pi; j = pj; }
+    }
+    // Regroupe les lignes par strophe japonaise
+    const res = [];
+    for (const [i, na, j, nb] of groupes) {
+      const n = jp[i].n;
+      if (!res[n]) res[n] = [];
+      res[n].push({ jp: jp.slice(i, i + na).map((x) => x.l), fr: fr.slice(j, j + nb) });
+    }
+    return res.filter(Boolean);
+  }
   function afficherPaires() {
     const colonnes = document.getElementById("paroles-colonnes");
     const zoneP = document.getElementById("paroles-paires");
     const zoneT = document.getElementById("ma-traduction");
     if (!colonnes || !zoneP || !zoneT) return;
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
-    const deux = vueChoisie() === "deux" && !!trad;
-    const jp = strophes(texteJaponais), fr = deux ? strophes(trad) : [];
-    const nbJp = lignesDe(texteJaponais).length, frL = deux ? lignesDe(trad) : [];
-    const ligne = (j, f) => `<div class="ligne"><p class="japonais" lang="ja">${j}</p><p lang="fr">${f}</p></div>`;
-    let html = "", note = "";
-    if (deux && fr.length === jp.length) {
-      // Même nombre de strophes : ligne en face de ligne dans chaque strophe
-      // qui a autant de lignes, la strophe entière en face sinon.
-      const ecarts = [];
-      html = jp.map((st, i) => {
-        const lj = lignesDe(st), lf = lignesDe(fr[i]);
-        if (lj.length === lf.length) return `<div class="paire">${lj.map((l, k) => ligne(echapper(l), echapper(lf[k]))).join("")}</div>`;
-        ecarts.push(`strophe ${i + 1} : ${lj.length} lignes en japonais, ${lf.length} dans votre traduction`);
-        return `<div class="paire">${ligne(enLignes(st), enLignes(fr[i]))}</div>`;
-      }).join("");
-      if (ecarts.length) note = `Pour aligner chaque ligne : ${ecarts.join(" ; ")}.`;
-    } else if (deux && frL.length === nbJp) {
-      // Même nombre de lignes : les strophes suivent le japonais
-      let k = 0;
-      html = jp.map((st) => `<div class="paire">${lignesDe(st).map((l) => ligne(echapper(l), echapper(frL[k++]))).join("")}</div>`).join("");
-    } else if (deux) {
-      note = `Votre traduction a ${fr.length} strophes et ${frL.length} lignes, le japonais ${jp.length} strophes et ${nbJp} lignes. Avec le même nombre de strophes (séparées par une ligne vide), chaque strophe s'affiche en face de la sienne.`;
-    }
+    const st = vueChoisie() === "deux" && trad ? aligner(texteJaponais, trad) : [];
+    const lignes = (t) => t.map(echapper).join("<br>");
+    const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
+      `<div class="ligne"><p class="japonais" lang="ja">${lignes(r.jp)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);
     zoneP.innerHTML = html ? `<h3 class="lecteur-ecran">Paroles et traduction, en face l'une de l'autre</h3>
       <div class="paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>${html}` : "";
-    const zoneNote = document.getElementById("note-strophes");
-    if (zoneNote) zoneNote.textContent = note;
+    const note = document.getElementById("note-strophes");
+    if (note) note.textContent = "";
   }
 
   // Affichage : japonais seul, traduction seule, ou les deux (côte à côte
