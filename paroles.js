@@ -131,23 +131,34 @@
   const enParagraphes = (texte) => strophes(texte).map((s) => `<p>${enLignes(s)}</p>`).join("");
   let texteJaponais = "";
 
-  // Vue « Les deux » : si la traduction a autant de strophes que le japonais,
-  // chaque strophe est placée en face de la sienne (alternées sur téléphone).
+  // Vue « Les deux » : chaque ligne japonaise en face de sa ligne traduite
+  // quand les deux textes ont autant de lignes (les lignes vides ne comptent
+  // pas, les strophes suivent le japonais). Sinon, strophe en face de
+  // strophe si leur nombre est le même ; sinon, deux colonnes simples.
+  const lignesDe = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean);
   function afficherPaires() {
     const colonnes = document.getElementById("paroles-colonnes");
     const zoneP = document.getElementById("paroles-paires");
     const zoneT = document.getElementById("ma-traduction");
     if (!colonnes || !zoneP || !zoneT) return;
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
-    const jp = strophes(texteJaponais), fr = trad ? strophes(trad) : [];
-    const paires = vueChoisie() === "deux" && fr.length > 0 && fr.length === jp.length;
-    colonnes.toggleAttribute("data-paires", paires);
-    zoneP.innerHTML = paires ? `<h3 class="lecteur-ecran">Paroles et traduction, strophe par strophe</h3>
-      <div class="paire paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>
-      ${jp.map((s, i) => `<div class="paire"><p class="japonais" lang="ja">${enLignes(s)}</p><p lang="fr">${enLignes(fr[i])}</p></div>`).join("")}` : "";
+    const deux = vueChoisie() === "deux" && !!trad;
+    const jp = strophes(texteJaponais), fr = deux ? strophes(trad) : [];
+    const nbJp = lignesDe(texteJaponais).length, frL = deux ? lignesDe(trad) : [];
+    let html = "";
+    if (deux && frL.length === nbJp) {
+      let k = 0;
+      html = jp.map((st) => `<div class="paire">${lignesDe(st).map((l) =>
+        `<div class="ligne"><p class="japonais" lang="ja">${echapper(l)}</p><p lang="fr">${echapper(frL[k++])}</p></div>`).join("")}</div>`).join("");
+    } else if (deux && fr.length === jp.length) {
+      html = jp.map((st, i) => `<div class="paire"><div class="ligne"><p class="japonais" lang="ja">${enLignes(st)}</p><p lang="fr">${enLignes(fr[i])}</p></div></div>`).join("");
+    }
+    colonnes.toggleAttribute("data-paires", !!html);
+    zoneP.innerHTML = html ? `<h3 class="lecteur-ecran">Paroles et traduction, en face l'une de l'autre</h3>
+      <div class="paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>${html}` : "";
     const note = document.getElementById("note-strophes");
-    if (note) note.textContent = vueChoisie() === "deux" && fr.length && !paires
-      ? `Votre traduction a ${fr.length} strophes, le japonais ${jp.length} : avec le même nombre, chaque strophe s'affiche en face de la sienne.` : "";
+    if (note) note.textContent = deux && !html
+      ? `Votre traduction a ${frL.length} lignes, le japonais ${nbJp} : avec le même nombre, chaque ligne s'affiche en face de la sienne.` : "";
   }
 
   // Affichage : japonais seul, traduction seule, ou les deux (côte à côte

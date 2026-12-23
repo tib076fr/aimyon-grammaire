@@ -1398,13 +1398,12 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-colonnes h3 { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 .paroles-colonnes[data-vue="japonais"] .ma-traduction, .paroles-colonnes[data-vue="traduction"] .paroles-original { display: none; }
 .paroles-colonnes[data-vue="deux"] .ma-traduction { padding-top: 18px; border-top: 1px solid var(--bord); }
-@media (min-width: 760px) {
+/* Deux colonnes simples (textes non alignés) : seulement si la place suffit */
+#paroles-texte { container-type: inline-size; }
+@container (min-width: 900px) {
   .paroles-colonnes[data-vue="deux"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .paroles-colonnes[data-vue="deux"] .paroles-original { padding-right: 24px; }
   .paroles-colonnes[data-vue="deux"] .ma-traduction { padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--bord); }
-  /* Même hauteur de ligne des deux côtés : les strophes de même longueur restent alignées */
-  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) { line-height: 2.1rem; }
-  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) p { margin: 0 0 2.1rem; }
 }
 .ma-traduction { margin: 0; }
 .note-strophes:empty, .paroles-paires:empty { display: none; }
@@ -1414,17 +1413,18 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-colonnes[data-paires] .ma-traduction #titre-traduction,
 .paroles-colonnes[data-paires] .ma-traduction-corps { display: none; }
 .paroles-colonnes[data-paires] .ma-traduction { padding: 0; border: 0; }
-.paire { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--bord); }
+/* Ligne en face de ligne : l'une sous l'autre si c'est étroit, côte à côte sinon */
+.paire { padding: 10px 0 14px; border-bottom: 1px solid var(--bord); }
 .paire:last-child { border-bottom: 0; }
-.paire p { margin: 0; }
-.paire .japonais { font-size: 1.15rem; line-height: 1.9; }
-.paire [lang="fr"] { font-size: 1.02rem; line-height: 1.8; color: var(--discret); }
+.ligne { display: grid; grid-template-columns: minmax(0, 1fr); padding: 5px 0; }
+.ligne p { margin: 0; }
+.ligne .japonais { font-size: 1.1rem; line-height: 1.7; }
+.ligne [lang="fr"] { font-size: 0.98rem; line-height: 1.55; color: var(--discret); }
 .paire-tete { display: none; }
-@media (min-width: 760px) {
-  .paire { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
-  .paire [lang="fr"] { color: var(--texte); padding-left: 24px; border-left: 1px solid var(--bord); }
-  .paire-tete { display: grid; padding: 0 0 10px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
-  .paire-tete span + span { padding-left: 24px; }
+@container (min-width: 600px) {
+  .ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; }
+  .ligne [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
+  .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 }
 .ma-traduction h3:focus { outline: none; }
 .ma-traduction-corps { font-size: 1.05rem; line-height: 1.85; }
