@@ -1,8 +1,10 @@
 // ============================================================
 //  LIENS VERS LES PAROLES COMPLÈTES (site externe J-Lyric.net ;
-//  UtaTen pour « 1995 », chanson de concert absente de J-Lyric).
-//  « サラバ » : texte absent des sites de paroles ; le lien mène à la fiche
-//  du disque sur UtaTen (piste 15 du CD bonus).
+//  UtaTen pour « 1995 », chanson de concert absente de J-Lyric ;
+//  UtaTime pour « サラバ »).
+//  « サラバ » (piste 15 du CD bonus) : absente de J-Lyric et d'UtaTen ;
+//  lien vers UtaTime, trouvé par l'utilisateur (page protégée contre les
+//  accès automatiques, donc non relue par Claude).
 //  « 怪物さん », « 泣き出しそうだよ », « 栞 » : collaborations où Aimyon chante
 //  un texte écrit par quelqu'un d'autre (précisé sur chaque exemple).
 //  « キスだけで » : chanson écrite par Aimyon pour Masaki Suda (feat. あいみょん).
@@ -13,7 +15,7 @@ const PAROLES = {
   "怪物さん": "https://j-lyric.net/artist/a00060f/l04ff24.html",
   "泣き出しそうだよ": "https://j-lyric.net/artist/a04ac97/l04a0e7.html",
   "栞": "https://utaten.com/lyric/sa18082201/",
-  "サラバ": "https://utaten.com/album/index/13007",
+  "サラバ": "https://www.utatime.com/global/lyrics/aimyon/saraba/",
   "キスだけで": "https://j-lyric.net/artist/a05c7bf/l04c8bc.html",
   "1995": "https://utaten.com/lyric/mi19090426/",
   "19歳になりたくない": "https://j-lyric.net/artist/a05996f/l038972.html",
