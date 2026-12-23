@@ -43,10 +43,14 @@ def telecharger(adresse):
     requete = urllib.request.Request(adresse, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(requete, timeout=30) as reponse:
         page = reponse.read().decode("utf8", errors="ignore")
-    bloc = re.search(r'<p id="Lyric"[^>]*>(.*?)</p>', page, flags=re.S)
+    bloc = re.search(r'<p id="Lyric"[^>]*>(.*?)</p>', page, flags=re.S)  # J-Lyric
+    if not bloc:
+        bloc = re.search(r'<div class="hiragana"[^>]*>(.*?)</div>', page, flags=re.S)  # UtaTen
     if not bloc:
         return None
-    lignes = re.split(r"<br\s*/?>", bloc.group(1))
+    # UtaTen : on garde le texte (rb) et on retire les lectures (rt)
+    texte = re.sub(r'<span class="rt"[^>]*>.*?</span>', "", bloc.group(1), flags=re.S)
+    lignes = re.split(r"<br\s*/?>", texte)
     lignes = [html.unescape(re.sub(r"<[^>]+>", "", l)).strip() for l in lignes]
     # Les lignes vides séparent les couplets : on les garde
     return "\n".join(lignes).strip()
