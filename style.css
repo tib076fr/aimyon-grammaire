@@ -1200,6 +1200,14 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 .nav-compte.est-connecte { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
 .nav-compte.est-actif, .nav-compte[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-doux); }
 .nav-compte-icone { flex: none; }
+.nav-loupe {
+  font: inherit; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--discret);
+}
+.nav-loupe:hover { border-color: var(--accent); }
+.nav-loupe[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.nav-loupe[aria-pressed="true"] .nav-loupe-barre { display: none; }
 .nav-menu { position: relative; flex: none; }
 .menu-compte {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
@@ -1257,12 +1265,16 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
   .nav { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
   .nav-liens { gap: 0; }
   .nav-liens a { padding: 8px 6px; font-size: 0.86rem; }
-  .nav-compte { width: 38px; height: 38px; }
+  .nav-compte, .nav-loupe { width: 38px; height: 38px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .nav-liens a { padding: 8px 4px; font-size: 0.78rem; }
-  .nav-compte { width: 34px; height: 34px; }
-  .nav-compte-icone { width: 18px; height: 18px; }
+  .nav-compte, .nav-loupe { width: 34px; height: 34px; }
+  .nav-compte-icone, .nav-loupe svg { width: 18px; height: 18px; }
+}
+@media (max-width: 340px) {
+  .nav { gap: 3px; }
+  .nav-liens a { padding: 8px 3px; font-size: 0.74rem; }
 }
 
 /* ---------- Aide-mémoire des phrases de cours (aide-cours.html) ----------

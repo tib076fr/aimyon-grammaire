@@ -424,8 +424,25 @@
   window.addEventListener("scroll", () => { if (dernierPointeur !== "touch") fermer(); }, { passive: true });
   window.addEventListener("resize", fermer);
 
+  // Interrupteur de la loupe dans la barre du haut, sur chaque page qui a la
+  // loupe (même réglage que la page Réglages, qui le garde aussi).
+  function ajouterBoutonNav() {
+    const menu = document.querySelector(".nav .nav-menu");
+    if (!menu || document.querySelector(".nav-loupe")) return;
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "nav-loupe";
+    bouton.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><text x="10.5" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="sans-serif">字</text><path d="M16 16 21.5 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="nav-loupe-barre" d="M4 4 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lecteur-ecran">Loupe</span>`;
+    menu.parentNode.insertBefore(bouton, menu);
+  }
+
   // Bouton « Loupe : oui / non » (sur les fiches) et « Désactiver la loupe ».
   function majBoutons() {
+    ajouterBoutonNav();
+    for (const bouton of document.querySelectorAll(".nav-loupe")) {
+      bouton.setAttribute("aria-pressed", actif);
+      bouton.title = actif ? "Loupe activée (cliquer pour la couper)" : "Loupe coupée (cliquer pour l'activer)";
+    }
     for (const bouton of document.querySelectorAll(".bouton-loupe")) {
       bouton.setAttribute("aria-pressed", actif);
       bouton.textContent = actif ? "Loupe : oui" : "Loupe : non";
@@ -450,7 +467,7 @@
   }
   document.addEventListener("click", (e) => {
     if (!(e.target instanceof Element)) return;
-    if (e.target.closest(".bouton-loupe")) basculer(!actif);
+    if (e.target.closest(".bouton-loupe, .nav-loupe")) basculer(!actif);
     else if (e.target.closest(".bouton-surlignage")) basculerSurlignage(!avecSurlignage);
   });
   // Un réglage changé dans un autre onglet (page Réglages) s'applique ici aussi.
