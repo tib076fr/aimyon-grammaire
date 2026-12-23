@@ -161,7 +161,7 @@ const ANECDOTES = {
       "Face B du single 満月の夜なら. On y voit souvent une réponse à 分かってくれよ : l'une est écrite du point de vue d'un homme, l'autre d'une femme. Aimyon dit ne pas l'avoir cherché, mais trouve l'idée amusante."
     ],
     sources: [
-      { nom: "Real Sound, interview d'avril 2018", url: "https://realsound.jp/2018/04/post-178733.html" }
+      { nom: "Real Sound, interview d'avril 2018 (page 2)", url: "https://realsound.jp/2018/04/post-178733_2.html" }
     ]
   },
   "分かってくれよ": {
@@ -169,15 +169,17 @@ const ANECDOTES = {
       "Parue en 2015 sur le mini-album tamago. On voit souvent dans わかってない (2018) sa réponse : celle-ci est écrite du point de vue d'un homme, l'autre d'une femme."
     ],
     sources: [
-      { nom: "Real Sound, interview d'avril 2018", url: "https://realsound.jp/2018/04/post-178733.html" }
+      { nom: "Real Sound, interview d'avril 2018 (page 2)", url: "https://realsound.jp/2018/04/post-178733_2.html" }
     ]
   },
   "猫": {
     textes: [
-      "Aimyon l'a écrite en 2017 pour le groupe DISH//, à sa demande. Elle disait alors en riant qu'elle aimerait bien la chanter elle-même."
+      "Écrite pour DISH//, sortie à l'été 2017 en face B du single 『僕たちがやりました』. Les membres du groupe écoutaient déjà ses chansons et lui ont proposé d'écrire pour eux. Aimyon en riait : « C'est une super chanson, j'aimerais bien la chanter aussi ! »",
+      "Selon le chanteur Takumi Kitamura, son ami depuis l'adolescence, il l'avait invitée à l'avant-première du film 『君の膵臓をたべたい』 au moment où elle devait leur écrire un titre ; 猫 est né de ce que le film lui a inspiré."
     ],
     sources: [
-      { nom: "Real Sound, interview d'avril 2018", url: "https://realsound.jp/2018/04/post-178733.html" }
+      { nom: "Real Sound, interview d'avril 2018 (page 2)", url: "https://realsound.jp/2018/04/post-178733_2.html" },
+      { nom: "Modelpress, 21 novembre 2020 (Takumi Kitamura dans « A-Studio+ », TBS)", url: "https://mdpr.jp/news/2315429" }
     ]
   },
   "RING DING": {
