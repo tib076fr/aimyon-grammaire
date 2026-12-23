@@ -126,7 +126,29 @@
     }
   }
 
-  const enParagraphes = (texte) => texte.split(/\n{2,}/).map((c) => `<p>${echapper(c).replace(/\n/g, "<br>")}</p>`).join("");
+  const strophes = (texte) => texte.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const enLignes = (s) => echapper(s).replace(/\n/g, "<br>");
+  const enParagraphes = (texte) => strophes(texte).map((s) => `<p>${enLignes(s)}</p>`).join("");
+  let texteJaponais = "";
+
+  // Vue « Les deux » : si la traduction a autant de strophes que le japonais,
+  // chaque strophe est placée en face de la sienne (alternées sur téléphone).
+  function afficherPaires() {
+    const colonnes = document.getElementById("paroles-colonnes");
+    const zoneP = document.getElementById("paroles-paires");
+    const zoneT = document.getElementById("ma-traduction");
+    if (!colonnes || !zoneP || !zoneT) return;
+    const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
+    const jp = strophes(texteJaponais), fr = trad ? strophes(trad) : [];
+    const paires = vueChoisie() === "deux" && fr.length > 0 && fr.length === jp.length;
+    colonnes.toggleAttribute("data-paires", paires);
+    zoneP.innerHTML = paires ? `<h3 class="lecteur-ecran">Paroles et traduction, strophe par strophe</h3>
+      <div class="paire paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>
+      ${jp.map((s, i) => `<div class="paire"><p class="japonais" lang="ja">${enLignes(s)}</p><p lang="fr">${enLignes(fr[i])}</p></div>`).join("")}` : "";
+    const note = document.getElementById("note-strophes");
+    if (note) note.textContent = vueChoisie() === "deux" && fr.length && !paires
+      ? `Votre traduction a ${fr.length} strophes, le japonais ${jp.length} : avec le même nombre, chaque strophe s'affiche en face de la sienne.` : "";
+  }
 
   // Affichage : japonais seul, traduction seule, ou les deux (côte à côte
   // sur grand écran, l'un sous l'autre sur téléphone). Choix mémorisé.
@@ -143,6 +165,7 @@
     const v = vueChoisie();
     colonnes.dataset.vue = v;
     for (const b of document.querySelectorAll("[data-vue]")) if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.dataset.vue === v);
+    afficherPaires();
   }
   document.addEventListener("click", (e) => {
     const b = e.target instanceof Element && e.target.closest("button[data-vue]");
@@ -180,9 +203,11 @@
     } else {
       zoneT.innerHTML = `<h3 id="titre-traduction" tabindex="-1">Ma traduction</h3>
         ${texte ? `<div class="ma-traduction-corps" lang="fr">${enParagraphes(texte)}</div>` : `<p class="paroles-aide">Pas encore de traduction pour cette chanson.</p>`}
+        <p class="paroles-aide note-strophes" id="note-strophes"></p>
         <p class="ma-traduction-boutons"><button type="button" class="bouton-secondaire" data-traduction="modifier">${texte ? "Modifier ma traduction" : "Ajouter ma traduction"}</button></p>${statut}`;
     }
     zoneT.dataset.titre = titre;
+    afficherPaires();
   }
   document.addEventListener("click", (e) => {
     const bouton = e.target instanceof Element && e.target.closest("[data-traduction]");
@@ -230,12 +255,14 @@
           ${VUES.map(([v, nom]) => `<button type="button" data-vue="${v}">${nom}</button>`).join("")}
         </div>
         <div class="paroles-colonnes" id="paroles-colonnes">
+          <section class="paroles-paires" id="paroles-paires"></section>
           <section class="paroles-original" aria-labelledby="titre-original">
             <h3 id="titre-original">Paroles</h3>
             <div class="paroles-corps japonais" lang="ja">${enParagraphes(lignes[0].texte)}</div>
           </section>
           <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>
         </div>`;
+      texteJaponais = lignes[0].texte;
       appliquerVue();
       afficherTraduction(lignes[0].titre, false);
       document.title = lignes[0].titre + " — Paroles — Aimyon 文法";
