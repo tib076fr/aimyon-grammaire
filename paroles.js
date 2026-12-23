@@ -1,8 +1,9 @@
 // ============================================================
 //  PAROLES COMPLÈTES (paroles.html), visibles seulement une fois
 //  connecté : les textes sont dans la table Supabase « paroles »,
-//  lisible uniquement par le compte propriétaire. Rien n'est gardé
-//  dans le navigateur (ni le site public, ni localStorage).
+//  lisible uniquement par le compte propriétaire. Les paroles ne sont
+//  pas gardées dans le navigateur ; seule « Ma traduction », écrite par
+//  l'utilisateur, l'est (synchronisée avec le compte).
 // ============================================================
 (function () {
   const zone = document.getElementById("paroles-zone");
@@ -125,6 +126,61 @@
     }
   }
 
+  const enParagraphes = (texte) => texte.split(/\n{2,}/).map((c) => `<p>${echapper(c).replace(/\n/g, "<br>")}</p>`).join("");
+
+  // « Ma traduction » : écrite par l'utilisateur, gardée dans ce navigateur
+  // (clé aimyon-grammaire:traductions) et synchronisée avec son compte.
+  const CLE_TRADUCTIONS = "aimyon-grammaire:traductions";
+  function lireTraductions() {
+    try { return JSON.parse(localStorage.getItem(CLE_TRADUCTIONS)) || {}; } catch (e) { return {}; }
+  }
+  function ecrireTraduction(titre, texte) {
+    const toutes = lireTraductions();
+    if (texte) toutes[titre] = texte; else delete toutes[titre];
+    try { localStorage.setItem(CLE_TRADUCTIONS, JSON.stringify(toutes)); return true; } catch (e) { return false; }
+  }
+  function afficherTraduction(titre, edition, message) {
+    const zoneT = document.getElementById("ma-traduction");
+    if (!zoneT) return;
+    const texte = lireTraductions()[titre] || "";
+    const statut = `<p class="paroles-aide" role="status" id="statut-traduction">${message ? echapper(message) : ""}</p>`;
+    if (edition) {
+      zoneT.innerHTML = `<h3 id="titre-traduction">Ma traduction</h3>
+        <p><label for="champ-traduction">Votre traduction (une ligne vide entre deux strophes)</label></p>
+        <textarea id="champ-traduction" rows="18" spellcheck="true" lang="fr">${echapper(texte)}</textarea>
+        <p class="ma-traduction-boutons">
+          <button type="button" class="bouton-principal" data-traduction="enregistrer">Enregistrer</button>
+          <button type="button" class="bouton-secondaire" data-traduction="annuler">Annuler</button>
+          ${texte ? `<button type="button" class="bouton-secondaire bouton-danger" data-traduction="supprimer">Supprimer</button>` : ""}
+        </p>${statut}`;
+      document.getElementById("champ-traduction").focus();
+    } else {
+      zoneT.innerHTML = `<h3 id="titre-traduction" tabindex="-1">Ma traduction</h3>
+        ${texte ? `<div class="ma-traduction-corps" lang="fr">${enParagraphes(texte)}</div>` : `<p class="paroles-aide">Pas encore de traduction pour cette chanson.</p>`}
+        <p class="ma-traduction-boutons"><button type="button" class="bouton-secondaire" data-traduction="modifier">${texte ? "Modifier ma traduction" : "Ajouter ma traduction"}</button></p>${statut}`;
+    }
+    zoneT.dataset.titre = titre;
+  }
+  document.addEventListener("click", (e) => {
+    const bouton = e.target instanceof Element && e.target.closest("[data-traduction]");
+    if (!bouton) return;
+    const zoneT = document.getElementById("ma-traduction");
+    const titre = zoneT.dataset.titre;
+    const action = bouton.dataset.traduction;
+    if (action === "modifier") return afficherTraduction(titre, true);
+    if (action === "annuler") { afficherTraduction(titre, false); return document.querySelector("[data-traduction=modifier]").focus(); }
+    if (action === "supprimer" && !confirm("Supprimer votre traduction de cette chanson ?")) return;
+    const texte = action === "supprimer" ? "" : document.getElementById("champ-traduction").value.replace(/\r/g, "").trim();
+    const ok = ecrireTraduction(titre, texte);
+    afficherTraduction(titre, false, !ok ? "Non enregistré (navigation privée ?)." : texte ? "✓ Enregistré" : "✓ Supprimé");
+    document.querySelector("[data-traduction=modifier]").focus();
+  });
+  // Une traduction arrivée d'un autre appareil
+  window.addEventListener("aimyon:synchro", () => {
+    const zoneT = document.getElementById("ma-traduction");
+    if (zoneT && zoneT.dataset.titre && !document.getElementById("champ-traduction")) afficherTraduction(zoneT.dataset.titre, false);
+  });
+
   async function afficherChanson(titre, focus) {
     const cible = document.getElementById("paroles-texte");
     if (!titre) { cible.innerHTML = `<p class="paroles-aide">Choisissez une chanson.</p>`; return; }
@@ -143,7 +199,9 @@
         ${disque ? `<p class="paroles-disque">${disque}</p>` : ""}</div>
         </div>
         <p class="paroles-liens"><a href="chansons.html?c=${encodeURIComponent(lignes[0].titre)}">Grammaire de cette chanson</a></p>
-        <div class="paroles-corps japonais" lang="ja">${lignes[0].texte.split(/\n{2,}/).map((c) => `<p>${echapper(c).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
+        <div class="paroles-corps japonais" lang="ja">${enParagraphes(lignes[0].texte)}</div>
+        <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>`;
+      afficherTraduction(lignes[0].titre, false);
       document.title = lignes[0].titre + " — Paroles — Aimyon 文法";
       if (focus) document.getElementById("titre-chanson").focus();
     } catch (e) {

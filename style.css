@@ -1390,3 +1390,13 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-liens { margin: -4px 0 16px; }
 .paroles-corps { font-size: 1.15rem; line-height: 1.9; }
 .paroles-corps p { margin: 0 0 1.2em; }
+.ma-traduction { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--bord); }
+.ma-traduction h3 { margin: 0 0 10px; }
+.ma-traduction h3:focus { outline: none; }
+.ma-traduction-corps { font-size: 1.05rem; line-height: 1.8; }
+.ma-traduction-corps p { margin: 0 0 1.1em; }
+.ma-traduction label { font-weight: 700; }
+.ma-traduction textarea { font: inherit; width: 100%; min-height: 300px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--discret); background: var(--fond); color: var(--texte); line-height: 1.6; }
+.ma-traduction-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.ma-traduction-boutons button { min-height: 44px; }
+.ma-traduction [role="status"]:empty { display: none; }
