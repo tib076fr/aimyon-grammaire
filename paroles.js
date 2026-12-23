@@ -128,6 +128,29 @@
 
   const enParagraphes = (texte) => texte.split(/\n{2,}/).map((c) => `<p>${echapper(c).replace(/\n/g, "<br>")}</p>`).join("");
 
+  // Affichage : japonais seul, traduction seule, ou les deux (côte à côte
+  // sur grand écran, l'un sous l'autre sur téléphone). Choix mémorisé.
+  const CLE_VUE = "aimyon-grammaire:paroles-vue";
+  const VUES = [["japonais", "Japonais"], ["deux", "Les deux"], ["traduction", "Traduction"]];
+  function vueChoisie() {
+    let v = null;
+    try { v = localStorage.getItem(CLE_VUE); } catch (e) { /* par défaut */ }
+    return VUES.some(([x]) => x === v) ? v : "deux";
+  }
+  function appliquerVue() {
+    const colonnes = document.getElementById("paroles-colonnes");
+    if (!colonnes) return;
+    const v = vueChoisie();
+    colonnes.dataset.vue = v;
+    for (const b of document.querySelectorAll("[data-vue]")) if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.dataset.vue === v);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target instanceof Element && e.target.closest("button[data-vue]");
+    if (!b) return;
+    try { localStorage.setItem(CLE_VUE, b.dataset.vue); } catch (err) { /* pour cette visite */ }
+    appliquerVue();
+  });
+
   // « Ma traduction » : écrite par l'utilisateur, gardée dans ce navigateur
   // (clé aimyon-grammaire:traductions) et synchronisée avec son compte.
   const CLE_TRADUCTIONS = "aimyon-grammaire:traductions";
@@ -167,7 +190,10 @@
     const zoneT = document.getElementById("ma-traduction");
     const titre = zoneT.dataset.titre;
     const action = bouton.dataset.traduction;
-    if (action === "modifier") return afficherTraduction(titre, true);
+    if (action === "modifier") {
+      if (vueChoisie() === "japonais") { try { localStorage.setItem(CLE_VUE, "deux"); } catch (err) { /* */ } appliquerVue(); }
+      return afficherTraduction(titre, true);
+    }
     if (action === "annuler") { afficherTraduction(titre, false); return document.querySelector("[data-traduction=modifier]").focus(); }
     if (action === "supprimer" && !confirm("Supprimer votre traduction de cette chanson ?")) return;
     const texte = action === "supprimer" ? "" : document.getElementById("champ-traduction").value.replace(/\r/g, "").trim();
@@ -178,6 +204,7 @@
   // Une traduction arrivée d'un autre appareil
   window.addEventListener("aimyon:synchro", () => {
     const zoneT = document.getElementById("ma-traduction");
+    appliquerVue();
     if (zoneT && zoneT.dataset.titre && !document.getElementById("champ-traduction")) afficherTraduction(zoneT.dataset.titre, false);
   });
 
@@ -199,8 +226,17 @@
         ${disque ? `<p class="paroles-disque">${disque}</p>` : ""}</div>
         </div>
         <p class="paroles-liens"><a href="chansons.html?c=${encodeURIComponent(lignes[0].titre)}">Grammaire de cette chanson</a></p>
-        <div class="paroles-corps japonais" lang="ja">${enParagraphes(lignes[0].texte)}</div>
-        <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>`;
+        <div class="paroles-vues" role="group" aria-label="Affichage">
+          ${VUES.map(([v, nom]) => `<button type="button" data-vue="${v}">${nom}</button>`).join("")}
+        </div>
+        <div class="paroles-colonnes" id="paroles-colonnes">
+          <section class="paroles-original" aria-labelledby="titre-original">
+            <h3 id="titre-original">Paroles</h3>
+            <div class="paroles-corps japonais" lang="ja">${enParagraphes(lignes[0].texte)}</div>
+          </section>
+          <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>
+        </div>`;
+      appliquerVue();
       afficherTraduction(lignes[0].titre, false);
       document.title = lignes[0].titre + " — Paroles — Aimyon 文法";
       if (focus) document.getElementById("titre-chanson").focus();

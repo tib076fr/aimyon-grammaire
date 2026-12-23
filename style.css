@@ -1354,7 +1354,7 @@ button.bouton-principal { font: inherit; cursor: pointer; border: 0; }
 .mm-attente { margin: 6px 0 0; color: var(--discret); }
 
 /* ---------- Paroles complètes (paroles.html, avec le compte) ---------- */
-header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 1100px; }
+header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 1240px; }
 .paroles-liens a { color: var(--accent); font-weight: 600; }
 .paroles-verrou p:last-child { margin-bottom: 0; }
 .paroles-verrou .bouton-principal { display: inline-block; text-decoration: none; }
@@ -1390,10 +1390,25 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-liens { margin: -4px 0 16px; }
 .paroles-corps { font-size: 1.15rem; line-height: 1.9; }
 .paroles-corps p { margin: 0 0 1.2em; }
-.ma-traduction { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--bord); }
-.ma-traduction h3 { margin: 0 0 10px; }
+.paroles-vues { display: flex; gap: 4px; padding: 4px; margin: 14px 0 18px; border-radius: 999px; background: var(--fond); border: 1px solid var(--bord); width: fit-content; max-width: 100%; }
+.paroles-vues button { font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 0; background: transparent; color: var(--discret); }
+.paroles-vues button[aria-pressed="true"] { background: var(--carte); color: var(--texte); box-shadow: var(--ombre); }
+@media (max-width: 480px) { .paroles-vues button { padding: 6px 12px; font-size: 0.92rem; } }
+.paroles-colonnes { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.paroles-colonnes h3 { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
+.paroles-colonnes[data-vue="japonais"] .ma-traduction, .paroles-colonnes[data-vue="traduction"] .paroles-original { display: none; }
+.paroles-colonnes[data-vue="deux"] .ma-traduction { padding-top: 18px; border-top: 1px solid var(--bord); }
+@media (min-width: 760px) {
+  .paroles-colonnes[data-vue="deux"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .paroles-colonnes[data-vue="deux"] .paroles-original { padding-right: 24px; }
+  .paroles-colonnes[data-vue="deux"] .ma-traduction { padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--bord); }
+  /* Même hauteur de ligne des deux côtés : les strophes de même longueur restent alignées */
+  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) { line-height: 2.1rem; }
+  .paroles-colonnes[data-vue="deux"] :is(.paroles-corps, .ma-traduction-corps) p { margin: 0 0 2.1rem; }
+}
+.ma-traduction { margin: 0; }
 .ma-traduction h3:focus { outline: none; }
-.ma-traduction-corps { font-size: 1.05rem; line-height: 1.8; }
+.ma-traduction-corps { font-size: 1.05rem; line-height: 1.85; }
 .ma-traduction-corps p { margin: 0 0 1.1em; }
 .ma-traduction label { font-weight: 700; }
 .ma-traduction textarea { font: inherit; width: 100%; min-height: 300px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--discret); background: var(--fond); color: var(--texte); line-height: 1.6; }
