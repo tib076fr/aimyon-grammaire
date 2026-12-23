@@ -133,7 +133,7 @@
 
   // Vue « Les deux » : la traduction est alignée automatiquement sur le
   // japonais, sans changer un mot. Chaque ligne japonaise (ou groupe de 2-3
-  // lignes) reçoit 0 à 4 lignes traduites consécutives ; on choisit le
+  // lignes) reçoit 0 à 4 lignes traduites consécutives (2-3 lignes japonaises : une seule) ; on choisit le
   // découpage le plus probable d'après la longueur des lignes et les fins de
   // strophe (programmation dynamique, comme pour aligner deux traductions).
   // Les strophes affichées sont celles du japonais.
@@ -151,7 +151,7 @@
     else {
       const lj = jp.map((x) => longueur(x.l)), lf = fr.map(longueur);
       const ratio = lf.reduce((x, y) => x + y, 0) / lj.reduce((x, y) => x + y, 0);
-      const PEINE = { "1,0": 3, "1,1": 0, "1,2": 0.6, "1,3": 1.4, "1,4": 2.2, "2,1": 0.6, "2,2": 0.9, "2,3": 1.6, "3,1": 1.4, "3,2": 1.6 };
+      const PEINE = { "1,0": 3, "1,1": 0, "1,2": 0.6, "1,3": 1.4, "1,4": 2.2, "2,1": 0.6, "3,1": 1.4 };
       const cout = Array.from({ length: N + 1 }, () => new Array(M + 1).fill(Infinity));
       const prec = Array.from({ length: N + 1 }, () => new Array(M + 1).fill(null));
       cout[0][0] = 0;
@@ -194,9 +194,9 @@
     if (!colonnes || !zoneP || !zoneT) return;
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
     const st = vueChoisie() === "deux" && trad ? aligner(texteJaponais, trad) : [];
-    const lignes = (t) => t.map(echapper).join("<br>");
+    const lignes = (t) => t.map((x) => `<span class="vers">${echapper(x)}</span>`).join("");
     const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
-      `<div class="ligne"><p class="japonais" lang="ja">${lignes(r.jp)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
+      `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);
     zoneP.innerHTML = html ? `<h3 class="lecteur-ecran">Paroles et traduction, en face l'une de l'autre</h3>
       <div class="paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>${html}` : "";

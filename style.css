@@ -1419,15 +1419,17 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 /* Ligne en face de ligne : l'une sous l'autre si c'est étroit, côte à côte sinon */
 .paire { padding: 10px 0 14px; border-bottom: 1px solid var(--bord); }
 .paire:last-child { border-bottom: 0; }
-.ligne { display: grid; grid-template-columns: minmax(0, 1fr); padding: 5px 0; }
-.ligne p { margin: 0; }
-.ligne .japonais { font-size: 1.1rem; line-height: 1.7; }
-.ligne [lang="fr"] { font-size: 0.98rem; line-height: 1.55; color: var(--discret); }
+.rang { display: grid; grid-template-columns: minmax(0, 1fr); padding: 7px 0; }
+.rang p { margin: 0; }
+.rang .japonais { font-size: 1.1rem; line-height: 1.5; }
+.rang [lang="fr"] { font-size: 0.98rem; line-height: 1.45; color: var(--discret); }
+/* Une ligne trop longue qui passe à la ligne : la suite est en retrait */
+.vers { display: block; padding-left: 1em; text-indent: -1em; }
+.vers + .vers { margin-top: 2px; }
 .paire-tete { display: none; }
 @container (min-width: 600px) {
-  .ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; }
-  .ligne [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
-  .ligne :is(.japonais, [lang="fr"]) { line-height: 2rem; }
+  .rang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding: 8px 0; }
+  .rang [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
   .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 }
 .ma-traduction h3:focus { outline: none; }
