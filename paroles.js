@@ -198,6 +198,8 @@
     const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
       `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);
+    const choix = document.querySelector(".choix-dessous");
+    if (choix) choix.hidden = !html;
     zoneP.innerHTML = html ? `<h3 class="lecteur-ecran">Paroles et traduction, en face l'une de l'autre</h3>
       <div class="paire-tete" aria-hidden="true"><span>Paroles</span><span>Ma traduction</span></div>${html}` : "";
     const note = document.getElementById("note-strophes");
@@ -218,9 +220,23 @@
     if (!colonnes) return;
     const v = vueChoisie();
     colonnes.dataset.vue = v;
+    colonnes.toggleAttribute("data-dessous", dessousChoisi());
+    const inter = document.getElementById("choix-dessous");
+    if (inter) inter.checked = dessousChoisi();
     for (const b of document.querySelectorAll("[data-vue]")) if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.dataset.vue === v);
     afficherPaires();
   }
+  // Dans « Les deux » sur grand écran : traduction sous chaque ligne (par
+  // défaut, comme sur téléphone) ou en face, en deux colonnes.
+  const CLE_DESSOUS = "aimyon-grammaire:paroles-dessous";
+  function dessousChoisi() {
+    try { return localStorage.getItem(CLE_DESSOUS) !== "non"; } catch (e) { return true; }
+  }
+  document.addEventListener("change", (e) => {
+    if (!(e.target instanceof HTMLInputElement) || e.target.id !== "choix-dessous") return;
+    try { localStorage.setItem(CLE_DESSOUS, e.target.checked ? "oui" : "non"); } catch (err) { /* pour cette visite */ }
+    appliquerVue();
+  });
   document.addEventListener("click", (e) => {
     const b = e.target instanceof Element && e.target.closest("button[data-vue]");
     if (!b) return;
@@ -308,6 +324,11 @@
         <div class="paroles-vues" role="group" aria-label="Affichage">
           ${VUES.map(([v, nom]) => `<button type="button" data-vue="${v}">${nom}</button>`).join("")}
         </div>
+        <label class="interrupteur choix-dessous" hidden>
+          <input type="checkbox" id="choix-dessous" role="switch">
+          <span class="interrupteur-piste" aria-hidden="true"></span>
+          Traduction sous chaque ligne
+        </label>
         <div class="paroles-colonnes" id="paroles-colonnes">
           <section class="paroles-paires" id="paroles-paires"></section>
           <section class="paroles-original" aria-labelledby="titre-original">

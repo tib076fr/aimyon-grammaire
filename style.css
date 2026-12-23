@@ -1427,10 +1427,15 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .vers { display: block; padding-left: 1em; text-indent: -1em; }
 .vers + .vers { margin-top: 2px; }
 .paire-tete { display: none; }
+.choix-dessous { margin: -6px 0 14px; }
+.choix-dessous[hidden] { display: none; }
+/* Sur téléphone, la traduction est toujours sous la ligne : pas de choix */
+@container (max-width: 599.98px) { .choix-dessous { display: none; } }
 @container (min-width: 600px) {
-  .rang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding: 8px 0; }
-  .rang [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
-  .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
+  .paroles-colonnes[data-dessous] .paroles-paires { max-width: 46rem; }
+  .paroles-colonnes:not([data-dessous]) .rang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding: 8px 0; }
+  .paroles-colonnes:not([data-dessous]) .rang [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
+  .paroles-colonnes:not([data-dessous]) .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
 }
 .ma-traduction h3:focus { outline: none; }
 .ma-traduction-corps { font-size: 1.05rem; line-height: 1.85; }
