@@ -543,3 +543,92 @@ ANECDOTES["マリーゴールド"].textes.push(
   "Elle estime que c'est cette chanson qui lui a amené le plus de spectateurs en concert : une « richesse » qu'elle doit au morceau.");
 ANECDOTES["マリーゴールド"].sources.push(
   { nom: "Billboard Japan, interview de 2019", url: "https://www.billboard-japan.com/special/detail/2692" });
+
+// ---- Nouvelles anecdotes (décembre 2026) : interviews et commentaires officiels ----
+Object.assign(ANECDOTES, {
+  "今日の芸術": {
+    textes: ["Née de la lecture d'un livre de l'artiste Tarō Okamoto. Aimyon l'adore depuis le choc du « Tour du Soleil » (太陽の塔) : elle aime son œuvre, mais surtout sa façon de vivre hors des normes et ses formules."],
+    sources: [{ nom: "CINRA, interview de novembre 2016", url: "https://www.cinra.net/article/interview-201611-aimyong" }]
+  },
+  "いいことしましょ": {
+    textes: ["Après « 貴方解剖純愛歌 », on lui a suggéré d'écrire une chanson sexy. Elle ne voulait pas faire « osé » mais une jolie chanson de jeunesse : elle a acheté des romans érotiques d'occasion, dont les métaphores l'ont séduite. Le texte dit des choses fortes, mais sonne joli à la première écoute."],
+    sources: [{ nom: "BARKS, interview de mars 2015", url: "https://barks.jp/news/739856/" }]
+  },
+  "ナウなヤングにバカウケするのは当たり前だのクラッ歌": {
+    textes: ["En studio, elle a lâché « バッチグー ! » et on lui a répondu que c'était un mot démodé (死語). L'arrangeur lui a alors proposé d'écrire une chanson faite de mots démodés. Elle y a mis un message : ne pas oublier les bonnes vieilles choses, elle qui aime les chansons de l'ère Shōwa."],
+    sources: [{ nom: "BARKS, interview de mai 2015 (page 2)", url: "https://barks.jp/news/?id=1000115756&page=2" }]
+  },
+  "夜行バス": {
+    textes: ["Écrite vers 18 ans, à l'époque où elle chantait dans la rue devant la gare d'Umeda, à Osaka. En 2021, elle l'a chantée au Budokan en avouant avoir hésité à la mettre au programme, de peur que personne ne la connaisse."],
+    sources: [
+      { nom: "SPICE, compte rendu du Budokan, décembre 2021", url: "https://spice.eplus.jp/articles/296102" },
+      { nom: "Billboard Japan, compte rendu du Budokan, décembre 2021", url: "https://www.billboard-japan.com/d_news/detail/106871/2" }]
+  },
+  "泥だんごの天才いたよね": {
+    textes: ["Née d'une scène vue dans le train : une fillette d'école primaire, une sucette à la bouche, les jambes croisées avec beaucoup d'allure. Aimyon a laissé son imagination partir de là."],
+    sources: [{ nom: "Real Sound, interview de décembre 2015", url: "https://realsound.jp/2015/12/post-5663.html" }]
+  },
+  "おっぱい": {
+    textes: ["Il existait des chansons sur la poitrine du point de vue des hommes, aucune du point de vue des femmes : c'est ce qui l'a décidée. Elle s'est mise à la place d'une adolescente, et a longuement pesé ses mots."],
+    sources: [{ nom: "Real Sound, interview de décembre 2015", url: "https://realsound.jp/2015/12/post-5663.html" }]
+  },
+  "黄昏にバカ話をしたあの日を思い出す時を": {
+    textes: ["Écrite trois ans avant l'album. En l'écrivant, elle prenait un ton un peu plus adulte qu'elle ; en la réécoutant, elle a trouvé que la chanson disait exactement ce qu'elle voulait dire à présent. Elle l'a mise en ouverture, comme une déclaration d'intention."],
+    sources: [{ nom: "Numéro TOKYO, interview de novembre 2020", url: "https://numero.jp/interview218/" }]
+  },
+  "今夜このまま": {
+    textes: [
+      "Sa première chanson écrite pour un drama : 獣になれない私たち (2018). Elle s'est inspirée du scénario de Akiko Nogi : la relation frustrante entre les deux héros, leurs sentiments qui évoluent. Le réalisateur lui avait simplement dit : « Fais d'abord comme tu veux. »"],
+    sources: [{ nom: "SKREAM!, septembre 2018", url: "https://skream.jp/news/2018/09/aimyong_konyakonomama_release.php" }]
+  },
+  "真夏の夜の匂いがする": {
+    textes: [
+      "Générique du drama Heaven? (2019), avec Satomi Ishihara, qu'elle avait rencontrée peu avant dans une émission. L'héroïne est fantasque mais attachante : Aimyon voulait une chanson qui « colle » de la même façon, dont on ne puisse plus sortir.",
+      "Dès la chanson terminée, elle a écrit au réalisateur Tomokazu Yamada pour lui proposer le clip, tourné dans une maison de style occidental vieille d'un siècle."],
+    sources: [
+      { nom: "SKREAM!, juin 2019", url: "https://skream.jp/news/2019/06/aimyong_tbs_heaven.php" },
+      { nom: "SPICE, juillet 2019", url: "https://spice.eplus.jp/articles/246638" }]
+  },
+  "空の青さを知る人よ": {
+    textes: [
+      "Le producteur Genki Kawamura dit avoir « entendu la voix d'Aimyon » en lisant les dialogues du film. Elle s'est reconnue dans les personnages, musiciens comme elle, et voulait dès le départ une chanson qui reprenne le titre entier du film.",
+      "Dans le clip, elle revient à ses débuts : chanter à la guitare dans la rue."],
+    sources: [
+      { nom: "Billboard Japan, juillet 2019", url: "https://www.billboard-japan.com/d_news/detail/77743/2" },
+      { nom: "Real Sound, septembre 2019", url: "https://realsound.jp/2019/09/post-418154.html" }]
+  },
+  "朝陽": {
+    textes: ["Premier clip réalisé par quelqu'un de plus jeune qu'elle, Pennacky. Elle a trouvé son « 朝陽 » beau mais psychédélique, et n'oubliera pas le tournage avec neuf shiba inu."],
+    sources: [{ nom: "Billboard Japan, août 2020", url: "https://www.billboard-japan.com/d_news/detail/91363/2" }]
+  },
+  "桜が降る夜は": {
+    textes: ["En l'enregistrant, elle s'est étonnée de porter encore de tels sentiments, au point d'en être un peu gênée. « Les sentiments amoureux vieillissent peut-être lentement », dit-elle."],
+    sources: [{ nom: "Billboard Japan, février 2021", url: "https://www.billboard-japan.com/d_news/detail/96665/2" }]
+  },
+  "強くなっちゃったんだ、ブルー": {
+    textes: ["Premier clip avec le réalisateur Eiji Hotta, tourné dans un studio sombre. Une scène lui demandait un effort de mémoire inédit ; elle dit s'être sentie comme un petit parasite dans le corps du héros."],
+    sources: [{ nom: "SKREAM!, septembre 2022", url: "https://skream.jp/news/2022/09/aimyon_tsuyokunacchaattanda_blue_mv.php" }]
+  },
+  "姿": {
+    textes: ["Chanson de l'album 瞳へ落ちるよレコード (2022), reprise dans une publicité télévisée de Zexy, un service d'information sur le mariage."],
+    sources: [{ nom: "BARKS, janvier 2023", url: "https://barks.jp/news/?id=1000228508" }]
+  },
+  "ラッキーカラー": {
+    textes: ["Écrite pour la publicité de la boisson Calpis, dont elle est devenue la nouvelle chanson officielle en 2024."],
+    sources: [{ nom: "SKREAM!, juillet 2024", url: "https://skream.jp/news/2024/07/aimyon_luckycolor_release.php" }]
+  },
+  "猫にジェラシー": {
+    textes: ["C'est la première fois qu'une de ses chansons donne son titre à un album. Son clip est son premier filmé en direct : elle y rejoue le morceau avec les musiciens de l'enregistrement."],
+    sources: [
+      { nom: "SKREAM!, septembre 2024", url: "https://skream.jp/news/2024/09/aimyong_jealousofcats_mv.php" },
+      { nom: "Billboard Japan, septembre 2024", url: "https://www.billboard-japan.com/d_news/detail/141545/2" }]
+  },
+  "キスだけで": {
+    textes: ["Selon l'acteur Masaki Suda, c'est après une nuit à parler d'amour jusqu'au matin qu'Aimyon a noté des mots sur son téléphone et s'est mise à chanter : la chanson était déjà là, terminée sur place. Pour elle, c'était un registre vocal inconnu, un vrai défi."],
+    sources: [{ nom: "Billboard Japan, juin 2019", url: "https://www.billboard-japan.com/d_news/detail/77180/2" }]
+  },
+  "怪物さん": {
+    textes: ["Ken Hirai l'a écrite en pensant entièrement à elle. Aimyon écoutait en boucle son album « SENTIMENTALovers », sur la radiocassette noire que lui avait donnée son père : elle parle de cette collaboration comme d'un trésor pour la vie."],
+    sources: [{ nom: "BARKS, mars 2020", url: "https://barks.jp/news/?id=1000180135" }]
+  }
+});
