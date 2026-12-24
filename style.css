@@ -1445,3 +1445,13 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .ma-traduction-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .ma-traduction-boutons button { min-height: 44px; }
 .ma-traduction [role="status"]:empty { display: none; }
+/* Notes de lecture des paroles : appel numéroté dans la ligne japonaise, liste sous les paroles */
+.appel-note { font-size: 0.68em; line-height: 1; vertical-align: 0.6em; margin-left: 3px; }
+.appel-note a { display: inline-block; min-width: 1.7em; padding: 3px 4px; text-align: center; text-indent: 0; font-weight: 700; color: var(--accent); text-decoration: none; border-radius: 6px; background: var(--accent-doux); }
+.appel-note a:hover, .appel-note a:focus-visible { background: var(--accent); color: var(--sur-accent); }
+.paroles-notes { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--bord); }
+.paroles-notes h3 { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
+.paroles-notes ol { margin: 0; padding-left: 1.6em; }
+.paroles-notes li { margin: 0 0 10px; line-height: 1.55; scroll-margin-top: 80px; }
+.paroles-notes li:target { background: var(--accent-doux); border-radius: 6px; outline: none; }
+.paroles-notes li:focus { outline: none; }

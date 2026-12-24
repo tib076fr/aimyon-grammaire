@@ -131,6 +131,30 @@
   const enParagraphes = (texte) => strophes(texte).map((s) => `<p>${enLignes(s)}</p>`).join("");
   let texteJaponais = "";
 
+  // Notes de lecture (data-notes-chansons.js) : appel numéroté à la fin de la
+  // première ligne japonaise qui contient l'extrait, liste sous les paroles.
+  let notesCourantes = [];
+  let appelsParLigne = {};
+  function preparerNotes(titre, texte) {
+    const toutes = lignesDe(texte);
+    // Notes générales d'abord, puis dans l'ordre des lignes
+    notesCourantes = ((typeof NOTES_CHANSONS !== "undefined" && NOTES_CHANSONS[titre]) || [])
+      .map((n) => ({ ...n, k: n.e ? toutes.findIndex((l) => l.includes(n.e)) : -1 }))
+      .sort((a, b) => a.k - b.k);
+    appelsParLigne = {};
+    notesCourantes.forEach((n, i) => { if (n.k >= 0) (appelsParLigne[n.k] = appelsParLigne[n.k] || []).push(i + 1); });
+  }
+  const appels = (k) => (appelsParLigne[k] || []).map((n) =>
+    `<sup class="appel-note"><a href="#note-${n}" aria-label="Note ${n}">${n}</a></sup>`).join("");
+  const japonaisAvecAppels = (texte) => {
+    let k = 0;
+    return strophes(texte).map((s) => `<p>${lignesDe(s).map((l) => echapper(l) + appels(k++)).join("<br>")}</p>`).join("");
+  };
+  const listeNotes = () => notesCourantes.length ? `<section class="paroles-notes" aria-labelledby="titre-notes">
+      <h3 id="titre-notes">Notes</h3>
+      <ol>${notesCourantes.map((n, i) => `<li id="note-${i + 1}" tabindex="-1">${n.e ? `<span lang="ja">「${echapper(n.e)}」</span> ` : ""}${echapper(n.t)}</li>`).join("")}</ol>
+    </section>` : "";
+
   // Vue « Les deux » : la traduction est alignée automatiquement sur le
   // japonais, sans changer un mot. Chaque ligne japonaise (ou groupe de 2-3
   // lignes) reçoit 0 à 4 lignes traduites consécutives (2-3 lignes japonaises : une seule) ; on choisit le
@@ -194,9 +218,10 @@
     if (!colonnes || !zoneP || !zoneT) return;
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
     const st = vueChoisie() === "deux" && trad ? aligner(texteJaponais, trad) : [];
-    const lignes = (t) => t.map((x) => `<span class="vers">${echapper(x)}</span>`).join("");
+    let k = 0;
+    const lignes = (t, jp) => t.map((x) => `<span class="vers">${echapper(x)}${jp ? appels(k++) : ""}</span>`).join("");
     const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
-      `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
+      `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp, true)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);
     const choix = document.querySelector(".choix-dessous");
     if (choix) choix.hidden = !html;
@@ -315,6 +340,7 @@
       const groupe = groupes.find((g) => g.titres.includes(lignes[0].titre));
       const image = (pochette && pochette.image) || (groupe && groupe.image);
       const disque = pochette ? `${pochette.type === "single" ? "Single" : "Album"} <span lang="ja">${echapper(pochette.disque)}</span>${pochette.annee ? " · " + echapper(pochette.annee) : ""}` : "";
+      preparerNotes(lignes[0].titre, lignes[0].texte);
       cible.innerHTML = `<div class="paroles-tete">
         ${image ? `<img class="paroles-pochette" src="${echapper(urlSure(image))}" alt="" width="96" height="96" data-retirer="soi">` : ""}
         <div><h2 id="titre-chanson" tabindex="-1"><span lang="ja">${echapper(lignes[0].titre)}</span>${intl ? `<span class="paroles-intl" lang="en">${echapper(intl)}</span>` : ""}</h2>
@@ -333,10 +359,10 @@
           <section class="paroles-paires" id="paroles-paires"></section>
           <section class="paroles-original" aria-labelledby="titre-original">
             <h3 id="titre-original">Paroles</h3>
-            <div class="paroles-corps japonais" lang="ja">${enParagraphes(lignes[0].texte)}</div>
+            <div class="paroles-corps japonais" lang="ja">${japonaisAvecAppels(lignes[0].texte)}</div>
           </section>
           <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>
-        </div>`;
+        </div>${listeNotes()}`;
       texteJaponais = lignes[0].texte;
       appliquerVue();
       afficherTraduction(lignes[0].titre, false);
