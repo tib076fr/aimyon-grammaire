@@ -347,11 +347,37 @@
     }
   }
 
+  // Traductions déposées par Claude dans le compte (titre « traduction:<chanson> ») :
+  // copiées une fois dans « Ma traduction », puis de nouveau seulement si un dépôt
+  // plus récent arrive (date gardée dans aimyon-grammaire:traductions-importees).
+  const PREFIXE_TRAD = "traduction:";
+  const CLE_IMPORTEES = "aimyon-grammaire:traductions-importees";
+  async function importerTraductions(depots) {
+    let faites = {};
+    try { faites = JSON.parse(localStorage.getItem(CLE_IMPORTEES)) || {}; } catch (e) { /* aucune */ }
+    const nouvelles = depots.filter((d) => faites[d.titre.slice(PREFIXE_TRAD.length)] !== d.maj);
+    if (!nouvelles.length) return;
+    const textes = await compte.lireAvecCompte("/rest/v1/paroles?select=titre,texte,maj&titre=like." + encodeURIComponent(PREFIXE_TRAD + "*"));
+    const toutes = lireTraductions();
+    for (const d of textes) {
+      const titre = d.titre.slice(PREFIXE_TRAD.length);
+      if (faites[titre] === d.maj) continue;
+      toutes[titre] = d.texte;
+      faites[titre] = d.maj;
+    }
+    try {
+      localStorage.setItem(CLE_TRADUCTIONS, JSON.stringify(toutes));
+      localStorage.setItem(CLE_IMPORTEES, JSON.stringify(faites));
+    } catch (e) { /* stockage plein ou bloqué : nouvel essai à la prochaine visite */ }
+  }
+
   async function demarrer() {
     if (!compte || !compte.connecte()) return horsConnexion();
     zone.innerHTML = `<p class="paroles-aide" role="status">Chargement…</p>`;
     try {
-      titres = (await compte.lireAvecCompte("/rest/v1/paroles?select=titre&order=titre")).map((l) => l.titre);
+      const tout = await compte.lireAvecCompte("/rest/v1/paroles?select=titre,maj&order=titre");
+      titres = tout.map((l) => l.titre).filter((t) => !t.startsWith(PREFIXE_TRAD));
+      await importerTraductions(tout.filter((l) => l.titre.startsWith(PREFIXE_TRAD)));
     } catch (e) {
       if (!compte.connecte()) return horsConnexion();
       zone.innerHTML = `<p class="compte-message compte-erreur" role="alert">${echapper(erreur(e))}</p>`;

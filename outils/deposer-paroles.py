@@ -6,7 +6,10 @@ paroles/ du dépôt privé aimyon-paroles) et les envoie un par un à la fonctio
 deposer_paroles (voir outils/sql/paroles.sql). Le jeton n'est pas ici : le
 proxy de l'environnement Claude l'ajoute dans l'en-tête x-claude-token.
 
-Usage : python3 outils/deposer-paroles.py [dossier]
+Avec --traductions, dépose des traductions (fichiers <titre>-FR.txt) sous le
+titre « traduction:<titre> » : la page paroles les copie dans « Ma traduction ».
+
+Usage : python3 outils/deposer-paroles.py [--traductions] [dossier]
 """
 import json
 import os
@@ -27,12 +30,18 @@ def deposer(titre, texte):
 
 
 def main():
-    dossier = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RACINE, "paroles-locales")
+    args = sys.argv[1:]
+    traductions = "--traductions" in args
+    args = [a for a in args if a != "--traductions"]
+    dossier = args[0] if args else os.path.join(RACINE, "paroles-locales")
     fichiers = sorted(f for f in os.listdir(dossier) if f.endswith(".txt"))
     total = None
     for nom in fichiers:
-        texte = open(os.path.join(dossier, nom), encoding="utf8").read().strip()
-        total = deposer(nom[:-4], texte)
+        texte = open(os.path.join(dossier, nom), encoding="utf8").read().replace("\r", "").strip()
+        titre = nom[:-4]
+        if traductions:
+            titre = "traduction:" + (titre[:-3] if titre.endswith("-FR") else titre)
+        total = deposer(titre, texte)
     print(f"{len(fichiers)} chanson(s) envoyée(s) ; {total} au total dans le compte")
 
 
