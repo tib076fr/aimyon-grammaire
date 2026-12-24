@@ -34,7 +34,7 @@
     for (const album of albums) {
       const liste = album.chansons.filter((t) => restants.has(t));
       liste.forEach((t) => restants.delete(t));
-      if (liste.length) groupes.push({ nom: album.nom, titres: liste, image: album.image });
+      if (liste.length) groupes.push({ nom: album.nom, intl: album.intl, titres: liste, image: album.image });
     }
     if (restants.size) groupes.push({ nom: AUTRES, titres: [...restants] });
   }
@@ -105,9 +105,12 @@
     for (const valeur of ["", ...groupes.map((g) => g.nom)]) {
       const puce = document.createElement("button");
       puce.type = "button";
-      puce.className = "puce";
+      const g = groupes.find((x) => x.nom === valeur);
+      puce.className = valeur === "" || valeur === AUTRES ? "puce" : "puce puce-album";
       puce.dataset.valeur = valeur;
-      puce.innerHTML = valeur === "" ? "Tous les albums" : valeur === AUTRES ? AUTRES : `<span lang="ja">${echapper(valeur)}</span>`;
+      puce.innerHTML = valeur === "" ? "Tous les albums" : valeur === AUTRES ? AUTRES
+        : `${g.image ? `<img src="${echapper(urlSure(g.image))}" alt="" width="36" height="36" loading="lazy" data-retirer="soi">` : `<span class="puce-album-vide" aria-hidden="true">♪</span>`}
+          <span class="puce-album-noms"><span lang="ja">${echapper(valeur)}</span>${g.intl ? `<span class="puce-album-intl" lang="en">${echapper(g.intl)}</span>` : ""}</span>`;
       puce.addEventListener("click", () => {
         if (valeur === "") albumsChoisis.clear();
         else if (albumsChoisis.has(valeur)) albumsChoisis.delete(valeur);
@@ -131,6 +134,30 @@
   const enParagraphes = (texte) => strophes(texte).map((s) => `<p>${enLignes(s)}</p>`).join("");
   let texteJaponais = "";
 
+  // Retours à la ligne du japonais : entre deux groupes de mots (文節), jamais
+  // au milieu d'un mot ni avant une particule. Chrome et Edge le font en CSS
+  // (word-break: auto-phrase) ; ailleurs (Safari, Firefox), on découpe ici avec
+  // Intl.Segmenter : les terminaisons et particules en hiragana restent collées
+  // au mot précédent.
+  const phraseNative = typeof CSS !== "undefined" && CSS.supports && CSS.supports("word-break", "auto-phrase");
+  const segmenteur = !phraseNative && typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+  function japonaisCoupable(l) {
+    if (!segmenteur) return echapper(l);
+    const morceaux = [];
+    for (const { segment } of segmenteur.segment(l)) {
+      const debut = /^[\p{sc=Han}\p{sc=Katakana}A-Za-z0-9「『（(]/u.test(segment);
+      const avant = morceaux[morceaux.length - 1] || "";
+      // Coupure possible après une ponctuation, toujours ; avant un kanji, un katakana
+      // ou une lettre, si le mot d'avant finit par un kanji, un katakana ou une
+      // particule (pas au milieu d'un verbe composé comme 繋ぎ止める)
+      const apresBlanc = /[\s、。！？!?」』）)]$/u.test(avant);
+      const finOk = /[\p{sc=Han}\p{sc=Katakana}ーとはがをにでのもへやねよ]$/u.test(avant);
+      if (!morceaux.length || apresBlanc || (debut && finOk) || avant.length > 10) morceaux.push(segment);
+      else morceaux[morceaux.length - 1] += segment;
+    }
+    return `<span class="ja-coupable">${morceaux.map(echapper).join("<wbr>")}</span>`;
+  }
+
   // Notes de lecture (data-notes-chansons.js) : appel numéroté à la fin de la
   // première ligne japonaise qui contient l'extrait, liste sous les paroles.
   let notesCourantes = [];
@@ -148,7 +175,7 @@
     `<sup class="appel-note"><a href="#note-${n}" aria-label="Note ${n}">${n}</a></sup>`).join("");
   const japonaisAvecAppels = (texte) => {
     let k = 0;
-    return strophes(texte).map((s) => `<p>${lignesDe(s).map((l) => echapper(l) + appels(k++)).join("<br>")}</p>`).join("");
+    return strophes(texte).map((s) => `<p>${lignesDe(s).map((l) => japonaisCoupable(l) + appels(k++)).join("<br>")}</p>`).join("");
   };
   const listeNotes = () => notesCourantes.length ? `<section class="paroles-notes" aria-labelledby="titre-notes">
       <h3 id="titre-notes">Notes</h3>
@@ -219,7 +246,7 @@
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
     const st = vueChoisie() === "deux" && trad ? aligner(texteJaponais, trad) : [];
     let k = 0;
-    const lignes = (t, jp) => t.map((x) => `<span class="vers">${echapper(x)}${jp ? appels(k++) : ""}</span>`).join("");
+    const lignes = (t, jp) => t.map((x) => `<span class="vers">${jp ? japonaisCoupable(x) + appels(k++) : echapper(x)}</span>`).join("");
     const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
       `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp, true)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);

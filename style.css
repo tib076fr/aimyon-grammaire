@@ -1424,15 +1424,20 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .rang .japonais { font-size: 1.1rem; line-height: 1.5; }
 .rang [lang="fr"] { font-size: 0.98rem; line-height: 1.45; color: var(--discret); }
 /* Une ligne trop longue qui passe à la ligne : la suite est en retrait */
-.vers { display: block; padding-left: 1em; text-indent: -1em; }
+.vers { display: block; padding-left: 1em; text-indent: -1em; text-wrap: pretty; }
+/* Japonais : couper entre deux groupes de mots (文節) plutôt qu'au milieu, pas de caractère seul en fin de ligne */
+[lang="ja"] .vers, .paroles-corps[lang="ja"] { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+/* Sans auto-phrase (Safari, Firefox) : coupures seulement aux <wbr> posés par paroles.js */
+.ja-coupable { word-break: keep-all; overflow-wrap: anywhere; }
 .vers + .vers { margin-top: 2px; }
 .paire-tete { display: none; }
 .choix-dessous { margin: -6px 0 14px; }
 .choix-dessous[hidden] { display: none; }
 /* Sur téléphone, la traduction est toujours sous la ligne : pas de choix */
-@container (max-width: 599.98px) { .choix-dessous { display: none; } }
-@container (min-width: 600px) {
-  .paroles-colonnes[data-dessous] .paroles-paires { max-width: 46rem; }
+@container (max-width: 759.98px) { .choix-dessous { display: none; } }
+.paroles-paires { max-width: 46rem; }
+@container (min-width: 760px) {
+  .paroles-colonnes:not([data-dessous]) .paroles-paires { max-width: none; }
   .paroles-colonnes:not([data-dessous]) .rang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding: 8px 0; }
   .paroles-colonnes:not([data-dessous]) .rang [lang="fr"] { color: var(--texte); font-size: 1.02rem; }
   .paroles-colonnes:not([data-dessous]) .paire-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--discret); }
@@ -1455,3 +1460,10 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .paroles-notes li { margin: 0 0 10px; line-height: 1.55; scroll-margin-top: 80px; }
 .paroles-notes li:target { background: var(--accent-doux); border-radius: 6px; outline: none; }
 .paroles-notes li:focus { outline: none; }
+/* Boutons d'album de la page paroles : pochette, titre japonais et titre anglais officiel */
+.puce-album { padding: 4px 14px 4px 4px; text-align: left; line-height: 1.25; }
+.puce-album img, .puce-album-vide { flex: none; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+.puce-album-vide { display: grid; place-items: center; background: var(--accent-doux); color: var(--accent); font-size: 1rem; }
+.puce-album-noms { display: flex; flex-direction: column; }
+.puce-album-intl { font-size: 0.76rem; color: var(--discret); }
+.puce-album[aria-pressed="true"] .puce-album-intl { color: inherit; opacity: 0.8; }

@@ -1,6 +1,8 @@
 // ============================================================
 //  ALBUMS : chaque chanson rangée dans son album d'origine (listes
 //  d'Apple Music), dans l'ordre des pistes. Sert à la page Chansons.
+//  « intl » : titre anglais officiel de l'album (Apple Music, boutiques
+//  américaine, britannique et française, relevé le 24 décembre 2026).
 // ============================================================
 
 const ALBUMS = [
@@ -40,6 +42,7 @@ const ALBUMS = [
  },
  {
   "nom": "青春のエキサイトメント",
+  "intl": "Excitement of Youth",
   "type": "1er album",
   "annee": "2017",
   "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d8/7b/7c/d87b7cfd-c88c-1003-bc5d-883882043e33/190295747138.jpg/200x200bb.jpg",
@@ -60,6 +63,7 @@ const ALBUMS = [
  },
  {
   "nom": "瞬間的シックスセンス",
+  "intl": "Momentary Sixth Sense",
   "type": "2e album",
   "annee": "2019",
   "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/3b/f6/3c3bf6e8-1947-347e-f6f0-c857ca4c026f/190295490089.jpg/200x200bb.jpg",
@@ -81,6 +85,7 @@ const ALBUMS = [
  },
  {
   "nom": "おいしいパスタがあると聞いて",
+  "intl": "Heard That There's Good Pasta",
   "type": "3e album",
   "annee": "2020",
   "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/94/65/50/94655099-7651-8772-6cf7-46a5b9eaf6cb/190295171094.jpg/200x200bb.jpg",
@@ -102,6 +107,7 @@ const ALBUMS = [
  },
  {
   "nom": "瞳へ落ちるよレコード",
+  "intl": "Falling into your eyes Record",
   "type": "4e album",
   "annee": "2022",
   "image": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/21/ed/60/21ed6035-13b7-1347-0341-da967f77f04c/5054197247347.jpg/200x200bb.jpg",
@@ -124,6 +130,7 @@ const ALBUMS = [
  },
  {
   "nom": "猫にジェラシー",
+  "intl": "Jealous of Cats",
   "type": "5e album",
   "annee": "2024",
   "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/6e/09/a36e0990-66d0-6509-2fb7-e9e9082379f1/5021732417251.jpg/200x200bb.jpg",
