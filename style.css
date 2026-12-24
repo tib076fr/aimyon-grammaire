@@ -923,12 +923,12 @@ blockquote.chanson cite { border-top: 1px dashed var(--bord); padding-top: 14px;
   .onglets [role="tab"]:not(:has(img)) { padding-left: 16px; }
 
   /* Deux colonnes : l'explication à gauche, les exemples à droite */
-  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) {
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji):not(.paroles-texte) {
     display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 40px;
     grid-template-rows: repeat(5, auto) 1fr; align-items: start;
   }
-  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) > * { grid-column: 1; }
-  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji) > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji):not(.paroles-texte) > * { grid-column: 1; }
+  [data-presentation="deuxcol"] .fiche:not(.fiche-kanji):not(.paroles-texte) > .exemples { grid-column: 2; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); }
   [data-presentation="deuxcol"] .fiche-tete { flex-wrap: wrap; }
 }
 
