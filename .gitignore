@@ -2,3 +2,4 @@ apercu*.png
 paroles-locales/
 outils/kanjivg/
 outils/wiktionnaire-cache/
+__pycache__/
