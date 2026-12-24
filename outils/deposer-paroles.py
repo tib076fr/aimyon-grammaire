@@ -8,8 +8,10 @@ proxy de l'environnement Claude l'ajoute dans l'en-tête x-claude-token.
 
 Avec --traductions, dépose des traductions (fichiers <titre>-FR.txt) sous le
 titre « traduction:<titre> » : la page paroles les copie dans « Ma traduction ».
+Avec --furigana, dépose les paroles annotées ｜漢字《かんじ》 (outils/furigana-paroles.py)
+sous le titre « furigana:<titre> ».
 
-Usage : python3 outils/deposer-paroles.py [--traductions] [dossier]
+Usage : python3 outils/deposer-paroles.py [--traductions | --furigana] [dossier]
 """
 import json
 import os
@@ -32,7 +34,8 @@ def deposer(titre, texte):
 def main():
     args = sys.argv[1:]
     traductions = "--traductions" in args
-    args = [a for a in args if a != "--traductions"]
+    furigana = "--furigana" in args
+    args = [a for a in args if a not in ("--traductions", "--furigana")]
     dossier = args[0] if args else os.path.join(RACINE, "paroles-locales")
     fichiers = sorted(f for f in os.listdir(dossier) if f.endswith(".txt"))
     total = None
@@ -41,6 +44,8 @@ def main():
         titre = nom[:-4]
         if traductions:
             titre = "traduction:" + (titre[:-3] if titre.endswith("-FR") else titre)
+        elif furigana:
+            titre = "furigana:" + titre
         total = deposer(titre, texte)
     print(f"{len(fichiers)} chanson(s) envoyée(s) ; {total} au total dans le compte")
 

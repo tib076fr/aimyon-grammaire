@@ -1467,3 +1467,9 @@ header:has(+ .page-paroles), .page-paroles, .page-paroles ~ footer { max-width: 
 .puce-album-noms { display: flex; flex-direction: column; }
 .puce-album-intl { font-size: 0.76rem; color: var(--discret); }
 .puce-album[aria-pressed="true"] .puce-album-intl { color: inherit; opacity: 0.8; }
+/* Furigana des paroles (interrupteur « Furigana ») */
+.choix-furigana { margin: -6px 20px 14px 0; }
+.choix-furigana[hidden] { display: none; }
+.paroles-colonnes[data-furigana] .paroles-corps { line-height: 2.5; }
+.paroles-colonnes[data-furigana] .rang .japonais { line-height: 2.1; }
+.paroles-colonnes ruby rt { font-size: 0.5em; color: var(--discret); font-weight: 400; user-select: none; }

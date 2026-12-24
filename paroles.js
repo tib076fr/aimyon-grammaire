@@ -158,6 +158,19 @@
     return `<span class="ja-coupable">${morceaux.map(echapper).join("<wbr>")}</span>`;
   }
 
+  // Furigana : texte des paroles annoté ｜漢字《かんじ》 (lectures d'UtaTen), rangé
+  // dans le compte sous le titre « furigana:<chanson> », une ligne par ligne des
+  // paroles. Affichés à la demande (interrupteur, clé aimyon-grammaire:paroles-furigana).
+  const PREFIXE_FURI = "furigana:";
+  const CLE_FURI = "aimyon-grammaire:paroles-furigana";
+  let lignesFuri = null;
+  function furiganaChoisis() {
+    try { return localStorage.getItem(CLE_FURI) === "oui"; } catch (e) { return false; }
+  }
+  const enRuby = (l) => l.split(/｜([^《｜]+)《([^》]+)》/).map((x, i) =>
+    i % 3 === 0 ? echapper(x) : i % 3 === 1 ? `<ruby>${echapper(x)}<rt>` : `${echapper(x)}</rt></ruby>`).join("");
+  const ligneJaponaise = (l, k) => (lignesFuri && furiganaChoisis() && lignesFuri[k] ? enRuby(lignesFuri[k]) : japonaisCoupable(l));
+
   // Notes de lecture (data-notes-chansons.js) : appel numéroté à la fin de la
   // première ligne japonaise qui contient l'extrait, liste sous les paroles.
   let notesCourantes = [];
@@ -175,7 +188,7 @@
     `<sup class="appel-note"><a href="#note-${n}" aria-label="Note ${n}">${n}</a></sup>`).join("");
   const japonaisAvecAppels = (texte) => {
     let k = 0;
-    return strophes(texte).map((s) => `<p>${lignesDe(s).map((l) => japonaisCoupable(l) + appels(k++)).join("<br>")}</p>`).join("");
+    return strophes(texte).map((s) => `<p>${lignesDe(s).map((l) => ligneJaponaise(l, k) + appels(k++)).join("<br>")}</p>`).join("");
   };
   const listeNotes = () => notesCourantes.length ? `<section class="paroles-notes" aria-labelledby="titre-notes">
       <h3 id="titre-notes">Notes</h3>
@@ -246,7 +259,7 @@
     const trad = !document.getElementById("champ-traduction") && (lireTraductions()[zoneT.dataset.titre] || "");
     const st = vueChoisie() === "deux" && trad ? aligner(texteJaponais, trad) : [];
     let k = 0;
-    const lignes = (t, jp) => t.map((x) => `<span class="vers">${jp ? japonaisCoupable(x) + appels(k++) : echapper(x)}</span>`).join("");
+    const lignes = (t, jp) => t.map((x) => `<span class="vers">${jp ? ligneJaponaise(x, k) + appels(k++) : echapper(x)}</span>`).join("");
     const html = st.map((rangs) => `<div class="paire">${rangs.map((r) =>
       `<div class="rang"><p class="japonais" lang="ja">${lignes(r.jp, true)}</p><p lang="fr">${lignes(r.fr)}</p></div>`).join("")}</div>`).join("");
     colonnes.toggleAttribute("data-paires", !!html);
@@ -284,6 +297,20 @@
   function dessousChoisi() {
     try { return localStorage.getItem(CLE_DESSOUS) !== "non"; } catch (e) { return true; }
   }
+  function afficherOriginal() {
+    const corps = document.querySelector(".paroles-original .paroles-corps");
+    if (corps) corps.innerHTML = japonaisAvecAppels(texteJaponais);
+    const inter = document.getElementById("choix-furigana");
+    if (inter) inter.checked = furiganaChoisis();
+    const colonnes = document.getElementById("paroles-colonnes");
+    if (colonnes) colonnes.toggleAttribute("data-furigana", !!lignesFuri && furiganaChoisis());
+  }
+  document.addEventListener("change", (e) => {
+    if (!(e.target instanceof HTMLInputElement) || e.target.id !== "choix-furigana") return;
+    try { localStorage.setItem(CLE_FURI, e.target.checked ? "oui" : "non"); } catch (err) { /* pour cette visite */ }
+    afficherOriginal();
+    afficherPaires();
+  });
   document.addEventListener("change", (e) => {
     if (!(e.target instanceof HTMLInputElement) || e.target.id !== "choix-dessous") return;
     try { localStorage.setItem(CLE_DESSOUS, e.target.checked ? "oui" : "non"); } catch (err) { /* pour cette visite */ }
@@ -377,6 +404,11 @@
         <div class="paroles-vues" role="group" aria-label="Affichage">
           ${VUES.map(([v, nom]) => `<button type="button" data-vue="${v}">${nom}</button>`).join("")}
         </div>
+        <label class="interrupteur choix-furigana" hidden>
+          <input type="checkbox" id="choix-furigana" role="switch">
+          <span class="interrupteur-piste" aria-hidden="true"></span>
+          Furigana
+        </label>
         <label class="interrupteur choix-dessous" hidden>
           <input type="checkbox" id="choix-dessous" role="switch">
           <span class="interrupteur-piste" aria-hidden="true"></span>
@@ -391,6 +423,15 @@
           <section class="ma-traduction" id="ma-traduction" aria-labelledby="titre-traduction"></section>
         </div>${listeNotes()}`;
       texteJaponais = lignes[0].texte;
+      lignesFuri = null;
+      try {
+        const f = await compte.lireAvecCompte("/rest/v1/paroles?select=texte&titre=eq." + encodeURIComponent(PREFIXE_FURI + lignes[0].titre));
+        const l = f && f[0] ? lignesDe(f[0].texte) : [];
+        // Seulement si chaque ligne des paroles a sa ligne annotée
+        if (l.length && l.length === lignesDe(texteJaponais).length) lignesFuri = l;
+      } catch (e) { /* sans furigana */ }
+      document.querySelector(".choix-furigana").hidden = !lignesFuri;
+      afficherOriginal();
       appliquerVue();
       afficherTraduction(lignes[0].titre, false);
       document.title = lignes[0].titre + " — Paroles — Aimyon 文法";
@@ -429,7 +470,7 @@
     zone.innerHTML = `<p class="paroles-aide" role="status">Chargement…</p>`;
     try {
       const tout = await compte.lireAvecCompte("/rest/v1/paroles?select=titre,maj&order=titre");
-      titres = tout.map((l) => l.titre).filter((t) => !t.startsWith(PREFIXE_TRAD));
+      titres = tout.map((l) => l.titre).filter((t) => !t.startsWith(PREFIXE_TRAD) && !t.startsWith(PREFIXE_FURI));
       await importerTraductions(tout.filter((l) => l.titre.startsWith(PREFIXE_TRAD)));
     } catch (e) {
       if (!compte.connecte()) return horsConnexion();

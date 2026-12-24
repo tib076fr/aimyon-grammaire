@@ -24,7 +24,7 @@ const NOTES_CHANSONS = {
     { e: "ピストルの音", t: "Le pistolet du starter, qui donne le départ de la course." },
   ],
   "いつまでも": [
-    { e: "生物", t: "Ici, 生物 se lit sans doute なまもの (« denrées fraîches, périssables ») et non せいぶつ (« être vivant ») : 腐りやすい (« qui se gâte vite ») va avec les aliments." },
+    { e: "生物", t: "UtaTen donne la lecture せいぶつ (« être vivant »). Avec 腐りやすい (« qui se gâte vite »), le mot fait aussi penser à なまもの (« denrées périssables ») : lecture possible (non confirmée)." },
   ],
   "そんな風に生きている": [
     { t: "Jeu sur 風 : そんな風に (« de cette façon », littéralement « de ce vent ») et 風まかせ, 風に乗る (« s'en remettre au vent », « se laisser porter »)." },
