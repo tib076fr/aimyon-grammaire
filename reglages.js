@@ -10,6 +10,7 @@ const REGLAGES = {
 };
 const CLE_LANGUE = "aimyon-grammaire:langue";
 const CLE_TRADUCTIONS = "aimyon-grammaire:traductions-cachees"; // "1" = traductions floutées
+const CLE_NOEL = "aimyon-grammaire:noel"; // "non" = pas de thème de Noël le 25 décembre
 const CLE_TITRES_REGLAGE = "aimyon-grammaire:titres"; // "international" ou "original"
 // Apparence, lue par theme.js : nom du groupe de boutons radio -> valeur par défaut
 const APPARENCE = { mode: "auto", ambiance: "souci", taille: "normal", police: "gothique", presentation: "onglets" };
@@ -40,6 +41,7 @@ function afficherReglages() {
     document.getElementById(id).checked = lireReglage(cle) !== "1";
   }
   document.getElementById("reglage-traductions").checked = lireReglage(CLE_TRADUCTIONS) === "1";
+  document.getElementById("reglage-noel").checked = lireReglage(CLE_NOEL) !== "non";
   document.getElementById("reglage-titres").checked = lireReglage(CLE_TITRES_REGLAGE) === "international";
   for (const [nom, defaut] of Object.entries(APPARENCE)) {
     const valeur = lireReglage("aimyon-grammaire:" + nom) || defaut;
@@ -60,6 +62,10 @@ for (const { cle, id } of Object.values(REGLAGES)) {
 }
 document.getElementById("reglage-traductions").addEventListener("change", (e) => {
   annoncer(ecrireReglage(CLE_TRADUCTIONS, e.target.checked ? "1" : null));
+  window.appliquerApparence();
+});
+document.getElementById("reglage-noel").addEventListener("change", (e) => {
+  annoncer(ecrireReglage(CLE_NOEL, e.target.checked ? null : "non"));
   window.appliquerApparence();
 });
 document.getElementById("reglage-titres").addEventListener("change", (e) => {
@@ -83,6 +89,7 @@ document.getElementById("reglages-defaut").addEventListener("click", () => {
   ok = ecrireReglage(CLE_LANGUE, null) && ok;
   ok = ecrireReglage(CLE_TITRES_REGLAGE, null) && ok;
   ok = ecrireReglage(CLE_TRADUCTIONS, null) && ok;
+  ok = ecrireReglage(CLE_NOEL, null) && ok;
   for (const nom of Object.keys(APPARENCE)) ok = ecrireReglage("aimyon-grammaire:" + nom, null) && ok;
   window.appliquerApparence();
   appliquerFurigana(false);

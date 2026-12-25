@@ -8,6 +8,8 @@
 //    data-police     gothique | mincho
 //    data-presentation  onglets | deuxcol (fiches sur ordinateur)
 //    classe traductions-cachees : traductions des exemples floutées
+//    data-noel       présent le 25 décembre (date de l'appareil), sauf si
+//                    le réglage « Thème de Noël » est désactivé
 // ============================================================
 (function () {
   const racine = document.documentElement;
@@ -31,6 +33,8 @@
     racine.dataset.police = lire("police") === "mincho" ? "mincho" : "gothique";
     racine.dataset.presentation = lire("presentation") === "deuxcol" ? "deuxcol" : "onglets";
     racine.classList.toggle("traductions-cachees", lire("traductions-cachees") === "1");
+    const auj = new Date();
+    racine.toggleAttribute("data-noel", auj.getMonth() === 11 && auj.getDate() === 25 && lire("noel") !== "non");
     if (document.readyState !== "loading") majCouleurBarre();
   }
   appliquerApparence();
@@ -39,4 +43,6 @@
   // Un réglage changé dans un autre onglet s'applique ici aussi
   window.addEventListener("storage", appliquerApparence);
   window.appliquerApparence = appliquerApparence;
+  // Page restée ouverte à minuit : le thème de Noël arrive ou part
+  setInterval(appliquerApparence, 60000);
 })();

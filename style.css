@@ -816,6 +816,37 @@ main:focus { outline: none; }
   --accent: #ededed; --accent-doux: #2e2e2e; --bord: #333333; --sur-accent: #121212;
   --point: #ff8a7a; --fleur-ext: #d6d6d6; --fleur-int: #8a8a8a; --fleur-coeur: #ff8a7a;
 }
+/* Thème de Noël : posé par theme.js le 25 décembre, par-dessus l'ambiance
+   choisie (:not(#_) pour passer devant). Rouge houx, vert sapin, fleur
+   en poinsettia ; contrastes d'au moins 4,5:1 comme les autres ambiances. */
+:root[data-noel]:not(#_) {
+  --fond: #f7f5f0; --carte: #ffffff; --texte: #22201d; --discret: #5b554f;
+  --accent: #a3202c; --accent-doux: #f6e0e0; --bord: #e2dad0; --sur-accent: #ffffff;
+  --point: #1b6a43; --fleur-ext: #c62f3a; --fleur-int: #e85a62; --fleur-coeur: #d9a524;
+  --neige: #b9c7d2;
+}
+:root[data-noel][data-sombre]:not(#_) {
+  --fond: #151a17; --carte: #1e2520; --texte: #eef1ec; --discret: #a2ada4;
+  --accent: #f38c8c; --accent-doux: #3d2226; --bord: #2e3832; --sur-accent: #151a17;
+  --point: #7fd6a4; --fleur-ext: #d9404b; --fleur-int: #f07a80; --fleur-coeur: #e9bc45;
+  --neige: #ffffff;
+}
+/* Guirlande rouge et verte en haut de la page, neige légère derrière les cartes (décor seul) */
+:root[data-noel] body { border-top: 5px solid; border-image: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--carte) 24px 30px, var(--point) 30px 54px, var(--carte) 54px 60px) 5; }
+:root[data-noel] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.6;
+  background-image:
+    radial-gradient(circle, var(--neige) 0 2px, transparent 2.5px),
+    radial-gradient(circle, var(--neige) 0 1.5px, transparent 2px);
+  background-size: 160px 160px, 110px 110px;
+  background-position: 0 0, 55px 40px;
+  animation: neige 22s linear infinite;
+}
+.voeux-noel { display: none; }
+:root[data-noel] .voeux-noel { display: block; margin: 4px 0 0; color: var(--accent); font-weight: 600; }
+@keyframes neige { to { background-position: 40px 640px, 95px 480px; } }
+@media (prefers-reduced-motion: reduce) { :root[data-noel] body::after { animation: none; } }
+@media print { :root[data-noel] body::after { display: none; } }
 :root[data-sombre] { color-scheme: dark; }
 /* Texte plus grand */
 :root[data-taille="grand"] { --echelle: 1.15; }
